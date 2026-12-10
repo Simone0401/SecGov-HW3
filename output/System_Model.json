@@ -1,0 +1,1045 @@
+{
+  "nodes": [
+    {
+      "id": "internet",
+      "trusted": false,
+      "kind": "zone"
+    },
+    {
+      "id": "dmz",
+      "trusted": false,
+      "kind": "zone"
+    },
+    {
+      "id": "corp-lan",
+      "trusted": true,
+      "kind": "zone"
+    },
+    {
+      "id": "server-lan",
+      "trusted": true,
+      "kind": "zone"
+    },
+    {
+      "id": "dev-lan",
+      "trusted": true,
+      "kind": "zone"
+    },
+    {
+      "id": "db-zone",
+      "trusted": true,
+      "kind": "zone"
+    },
+    {
+      "id": "mgmt",
+      "trusted": true,
+      "kind": "zone"
+    },
+    {
+      "id": "H01",
+      "name": "web-shop",
+      "role": "Public e-commerce front end",
+      "zone": "dmz",
+      "data_assets": [
+        "catalogue",
+        "orders-cache"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 80,
+      "id": "H01/http",
+      "kind": "service"
+    },
+    {
+      "name": "https",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 443,
+      "id": "H01/https",
+      "kind": "service"
+    },
+    {
+      "id": "H02",
+      "name": "dns",
+      "role": "Public DNS",
+      "zone": "dmz",
+      "data_assets": [
+        "zone-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "dns",
+      "product": "BIND",
+      "version": "9.16.1",
+      "port": 53,
+      "id": "H02/dns",
+      "kind": "service"
+    },
+    {
+      "id": "H03",
+      "name": "mail-gw",
+      "role": "Mail gateway",
+      "zone": "dmz",
+      "data_assets": [
+        "mailboxes"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "smtp",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 25,
+      "id": "H03/smtp",
+      "kind": "service"
+    },
+    {
+      "name": "https",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 443,
+      "id": "H03/https",
+      "kind": "service"
+    },
+    {
+      "id": "H04",
+      "name": "vpn-gw",
+      "role": "Remote-access VPN",
+      "zone": "dmz",
+      "data_assets": [
+        "vpn-credentials"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "https",
+      "product": "Pulse Connect Secure",
+      "version": "9.0R3",
+      "port": 443,
+      "id": "H04/https",
+      "kind": "service"
+    },
+    {
+      "id": "H05",
+      "name": "ftp-partners",
+      "role": "Partner file exchange",
+      "zone": "dmz",
+      "data_assets": [
+        "partner-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "ftp",
+      "product": "vsftpd",
+      "version": "2.3.4",
+      "port": 21,
+      "id": "H05/ftp",
+      "kind": "service"
+    },
+    {
+      "id": "H06",
+      "name": "reverse-proxy",
+      "role": "Reverse proxy for intranet apps",
+      "zone": "dmz",
+      "data_assets": [],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "nginx",
+      "version": "1.22.1",
+      "port": 80,
+      "id": "H06/http",
+      "kind": "service"
+    },
+    {
+      "id": "H07",
+      "name": "ws-reception",
+      "role": "Corporate endpoint",
+      "zone": "corp-lan",
+      "data_assets": [
+        "user-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "smb",
+      "product": "SMBv1",
+      "version": "1.0",
+      "port": 445,
+      "id": "H07/smb",
+      "kind": "service"
+    },
+    {
+      "id": "H08",
+      "name": "ws-finance",
+      "role": "Corporate endpoint",
+      "zone": "corp-lan",
+      "data_assets": [
+        "user-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "rdp",
+      "product": "Microsoft RDP",
+      "version": "6.1",
+      "port": 3389,
+      "id": "H08/rdp",
+      "kind": "service"
+    },
+    {
+      "id": "H09",
+      "name": "ws-engineer",
+      "role": "Corporate endpoint",
+      "zone": "corp-lan",
+      "data_assets": [
+        "user-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "polkit",
+      "product": "polkit",
+      "version": "0.105",
+      "port": 0,
+      "id": "H09/polkit",
+      "kind": "service"
+    },
+    {
+      "id": "H10",
+      "name": "ws-hr",
+      "role": "Corporate endpoint",
+      "zone": "corp-lan",
+      "data_assets": [
+        "user-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "spooler",
+      "product": "Print Spooler",
+      "version": "10.0.18363",
+      "port": 445,
+      "id": "H10/spooler",
+      "kind": "service"
+    },
+    {
+      "id": "H11",
+      "name": "ws-admin",
+      "role": "Corporate endpoint",
+      "zone": "corp-lan",
+      "data_assets": [
+        "user-files",
+        "domain-admin-credentials-cached"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "sudo",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": 0,
+      "id": "H11/sudo",
+      "kind": "service"
+    },
+    {
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "id": "H11/ssh",
+      "kind": "service"
+    },
+    {
+      "id": "H12",
+      "name": "printer-floor2",
+      "role": "Corporate endpoint",
+      "zone": "corp-lan",
+      "data_assets": [
+        "user-files"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Embedded web UI",
+      "version": "1.0",
+      "port": 80,
+      "id": "H12/http",
+      "kind": "service"
+    },
+    {
+      "id": "H13",
+      "name": "dc01",
+      "role": "Domain controller",
+      "zone": "server-lan",
+      "data_assets": [
+        "ad-database",
+        "password-hashes"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "ldap",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 389,
+      "id": "H13/ldap",
+      "kind": "service"
+    },
+    {
+      "name": "smb",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 445,
+      "id": "H13/smb",
+      "kind": "service"
+    },
+    {
+      "name": "netlogon",
+      "product": "Netlogon",
+      "version": "2016",
+      "port": 445,
+      "id": "H13/netlogon",
+      "kind": "service"
+    },
+    {
+      "id": "H14",
+      "name": "fileserver",
+      "role": "File server",
+      "zone": "server-lan",
+      "data_assets": [
+        "shared-documents"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "smb",
+      "product": "Samba",
+      "version": "4.5.9",
+      "port": 445,
+      "id": "H14/smb",
+      "kind": "service"
+    },
+    {
+      "id": "H15",
+      "name": "wiki",
+      "role": "Intranet wiki",
+      "zone": "server-lan",
+      "data_assets": [
+        "internal-docs"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Atlassian Confluence",
+      "version": "7.18.0",
+      "port": 8090,
+      "id": "H15/http",
+      "kind": "service"
+    },
+    {
+      "id": "H16",
+      "name": "gitlab",
+      "role": "Source code and CI",
+      "zone": "server-lan",
+      "data_assets": [
+        "source-code",
+        "deploy-keys"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "https",
+      "product": "GitLab CE",
+      "version": "13.9.3",
+      "port": 443,
+      "id": "H16/https",
+      "kind": "service"
+    },
+    {
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "id": "H16/ssh",
+      "kind": "service"
+    },
+    {
+      "id": "H17",
+      "name": "app-server",
+      "role": "Business application backend",
+      "zone": "server-lan",
+      "data_assets": [
+        "session-data",
+        "db-credentials"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Apache Struts",
+      "version": "2.3.31",
+      "port": 8080,
+      "id": "H17/http",
+      "kind": "service"
+    },
+    {
+      "id": "H18",
+      "name": "backup",
+      "role": "Backup server",
+      "zone": "server-lan",
+      "data_assets": [
+        "db-backups"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "id": "H18/ssh",
+      "kind": "service"
+    },
+    {
+      "name": "kernel",
+      "product": "Linux kernel",
+      "version": "5.10.0",
+      "port": 0,
+      "id": "H18/kernel",
+      "kind": "service"
+    },
+    {
+      "id": "H19",
+      "name": "log-server",
+      "role": "Central logging",
+      "zone": "server-lan",
+      "data_assets": [
+        "audit-logs"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "logstash",
+      "product": "Apache Log4j2 (Logstash)",
+      "version": "2.14.1",
+      "port": 5044,
+      "id": "H19/logstash",
+      "kind": "service"
+    },
+    {
+      "id": "H20",
+      "name": "db-customers",
+      "role": "Customer database",
+      "zone": "db-zone",
+      "data_assets": [
+        "customer-pii",
+        "payment-tokens"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "mysql",
+      "product": "MySQL",
+      "version": "5.5.22",
+      "port": 3306,
+      "id": "H20/mysql",
+      "kind": "service"
+    },
+    {
+      "name": "kernel",
+      "product": "Linux kernel",
+      "version": "3.13",
+      "port": 0,
+      "id": "H20/kernel",
+      "kind": "service"
+    },
+    {
+      "id": "H21",
+      "name": "db-finance",
+      "role": "Finance database",
+      "zone": "db-zone",
+      "data_assets": [
+        "ledger",
+        "payroll"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "postgres",
+      "product": "PostgreSQL",
+      "version": "12.9",
+      "port": 5432,
+      "id": "H21/postgres",
+      "kind": "service"
+    },
+    {
+      "name": "polkit",
+      "product": "polkit",
+      "version": "0.105",
+      "port": 0,
+      "id": "H21/polkit",
+      "kind": "service"
+    },
+    {
+      "id": "H22",
+      "name": "db-hr",
+      "role": "HR database (fully patched)",
+      "zone": "db-zone",
+      "data_assets": [
+        "hr-records"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "postgres",
+      "product": "PostgreSQL",
+      "version": "15.4",
+      "port": 5432,
+      "id": "H22/postgres",
+      "kind": "service"
+    },
+    {
+      "id": "H23",
+      "name": "dev-ws1",
+      "role": "Developer workstation",
+      "zone": "dev-lan",
+      "data_assets": [
+        "source-checkouts"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Spring Framework on Tomcat",
+      "version": "5.3.17",
+      "port": 8080,
+      "id": "H23/http",
+      "kind": "service"
+    },
+    {
+      "id": "H24",
+      "name": "test-cms",
+      "role": "Test CMS",
+      "zone": "dev-lan",
+      "data_assets": [
+        "test-data"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Drupal",
+      "version": "8.4.5",
+      "port": 80,
+      "id": "H24/http",
+      "kind": "service"
+    },
+    {
+      "id": "H25",
+      "name": "ci-runner",
+      "role": "CI runner",
+      "zone": "dev-lan",
+      "data_assets": [
+        "deploy-keys"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "sudo",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": 0,
+      "id": "H25/sudo",
+      "kind": "service"
+    },
+    {
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "id": "H25/ssh",
+      "kind": "service"
+    },
+    {
+      "id": "H26",
+      "name": "jump-host",
+      "role": "Administrative jump host",
+      "zone": "mgmt",
+      "data_assets": [
+        "ssh-keys"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "7.7",
+      "port": 22,
+      "id": "H26/ssh",
+      "kind": "service"
+    },
+    {
+      "id": "H27",
+      "name": "monitoring",
+      "role": "Monitoring",
+      "zone": "mgmt",
+      "data_assets": [
+        "dashboards"
+      ],
+      "kind": "host"
+    },
+    {
+      "name": "http",
+      "product": "Grafana",
+      "version": "8.3.0",
+      "port": 3000,
+      "id": "H27/http",
+      "kind": "service"
+    },
+    {
+      "id": "ext-customer",
+      "name": "E1  Customer",
+      "kind": "external-entity",
+      "zone": "internet"
+    },
+    {
+      "id": "ext-partner",
+      "name": "E2  Business partner",
+      "kind": "external-entity",
+      "zone": "internet"
+    },
+    {
+      "id": "ext-employee",
+      "name": "E3  Remote employee",
+      "kind": "external-entity",
+      "zone": "internet"
+    }
+  ],
+  "edges": [
+    {
+      "src": "H01",
+      "dst": "dmz",
+      "kind": "located-in"
+    },
+    {
+      "src": "H01",
+      "dst": "H01/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H01",
+      "dst": "H01/https",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H02",
+      "dst": "dmz",
+      "kind": "located-in"
+    },
+    {
+      "src": "H02",
+      "dst": "H02/dns",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H03",
+      "dst": "dmz",
+      "kind": "located-in"
+    },
+    {
+      "src": "H03",
+      "dst": "H03/smtp",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H03",
+      "dst": "H03/https",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H04",
+      "dst": "dmz",
+      "kind": "located-in"
+    },
+    {
+      "src": "H04",
+      "dst": "H04/https",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H05",
+      "dst": "dmz",
+      "kind": "located-in"
+    },
+    {
+      "src": "H05",
+      "dst": "H05/ftp",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H06",
+      "dst": "dmz",
+      "kind": "located-in"
+    },
+    {
+      "src": "H06",
+      "dst": "H06/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H07",
+      "dst": "corp-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H07",
+      "dst": "H07/smb",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H08",
+      "dst": "corp-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H08",
+      "dst": "H08/rdp",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H09",
+      "dst": "corp-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H09",
+      "dst": "H09/polkit",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H10",
+      "dst": "corp-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H10",
+      "dst": "H10/spooler",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H11",
+      "dst": "corp-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H11",
+      "dst": "H11/sudo",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H11",
+      "dst": "H11/ssh",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H12",
+      "dst": "corp-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H12",
+      "dst": "H12/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H13",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H13",
+      "dst": "H13/ldap",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H13",
+      "dst": "H13/smb",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H13",
+      "dst": "H13/netlogon",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H14",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H14",
+      "dst": "H14/smb",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H15",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H15",
+      "dst": "H15/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H16",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H16",
+      "dst": "H16/https",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H16",
+      "dst": "H16/ssh",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H17",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H17",
+      "dst": "H17/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H18",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H18",
+      "dst": "H18/ssh",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H18",
+      "dst": "H18/kernel",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H19",
+      "dst": "server-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H19",
+      "dst": "H19/logstash",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H20",
+      "dst": "db-zone",
+      "kind": "located-in"
+    },
+    {
+      "src": "H20",
+      "dst": "H20/mysql",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H20",
+      "dst": "H20/kernel",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H21",
+      "dst": "db-zone",
+      "kind": "located-in"
+    },
+    {
+      "src": "H21",
+      "dst": "H21/postgres",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H21",
+      "dst": "H21/polkit",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H22",
+      "dst": "db-zone",
+      "kind": "located-in"
+    },
+    {
+      "src": "H22",
+      "dst": "H22/postgres",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H23",
+      "dst": "dev-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H23",
+      "dst": "H23/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H24",
+      "dst": "dev-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H24",
+      "dst": "H24/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H25",
+      "dst": "dev-lan",
+      "kind": "located-in"
+    },
+    {
+      "src": "H25",
+      "dst": "H25/sudo",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H25",
+      "dst": "H25/ssh",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H26",
+      "dst": "mgmt",
+      "kind": "located-in"
+    },
+    {
+      "src": "H26",
+      "dst": "H26/ssh",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "H27",
+      "dst": "mgmt",
+      "kind": "located-in"
+    },
+    {
+      "src": "H27",
+      "dst": "H27/http",
+      "kind": "hosts-service"
+    },
+    {
+      "src": "ext-customer",
+      "dst": "internet",
+      "kind": "located-in"
+    },
+    {
+      "src": "ext-partner",
+      "dst": "internet",
+      "kind": "located-in"
+    },
+    {
+      "src": "ext-employee",
+      "dst": "internet",
+      "kind": "located-in"
+    },
+    {
+      "id": "F1",
+      "src": "ext-customer",
+      "dst": "H01",
+      "protocol": "HTTPS",
+      "data": "orders",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F2",
+      "src": "H01",
+      "dst": "H17",
+      "protocol": "HTTP",
+      "data": "order-requests",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F3",
+      "src": "H17",
+      "dst": "H20",
+      "protocol": "MySQL",
+      "data": "customer-records",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F4",
+      "src": "H17",
+      "dst": "H21",
+      "protocol": "PostgreSQL",
+      "data": "invoices",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F5",
+      "src": "H18",
+      "dst": "H20",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F6",
+      "src": "H18",
+      "dst": "H21",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F7",
+      "src": "H18",
+      "dst": "H22",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F8",
+      "src": "ext-partner",
+      "dst": "H05",
+      "protocol": "FTP",
+      "data": "partner-files",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F9",
+      "src": "ext-employee",
+      "dst": "H04",
+      "protocol": "HTTPS",
+      "data": "vpn-session",
+      "kind": "data-flow"
+    },
+    {
+      "id": "F10",
+      "src": "H19",
+      "dst": "H27",
+      "protocol": "HTTP",
+      "data": "metrics",
+      "kind": "data-flow"
+    }
+  ]
+}

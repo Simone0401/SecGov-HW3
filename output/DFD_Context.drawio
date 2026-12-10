@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Level 0" id="acme-context">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1040" pageHeight="480" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ACME Retail Ltd. | Level 0 data flow diagram" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=29;fontColor=#1D2934;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="24" width="950" height="46" />
+        </mxCell>
+        <mxCell id="external" value="External entities" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#53616B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="99" width="220" height="32" />
+        </mxCell>
+        <mxCell id="trust" value="TB1 | Internet / ACME perimeter" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#53616B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="488" y="99" width="275" height="32" />
+        </mxCell>
+        <mxCell id="boundary" edge="1" parent="1" style="endArrow=none;startArrow=none;dashed=1;dashPattern=6 5;strokeWidth=2;strokeColor=#53616B;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="625" y="143" />
+            <mxPoint as="targetPoint" x="625" y="447" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P1" value="" style="ellipse;fillColor=#EFF5F7;strokeColor=#34596C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="710" y="175" width="302" height="242" />
+        </mxCell>
+        <mxCell id="process-label-0" value="P1" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;fontColor=#1D2934;fontStyle=1;spacing=0;connectable=0;" vertex="1" parent="P1" connectable="0">
+          <mxGeometry as="geometry" x="31.0" y="77.0" width="240" height="30" />
+        </mxCell>
+        <mxCell id="process-label-1" value="ACME Retail" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#1D2934;fontStyle=1;spacing=0;connectable=0;" vertex="1" parent="P1" connectable="0">
+          <mxGeometry as="geometry" x="31.0" y="102.0" width="240" height="30" />
+        </mxCell>
+        <mxCell id="process-label-2" value="information system" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#1D2934;fontStyle=0;spacing=0;connectable=0;" vertex="1" parent="P1" connectable="0">
+          <mxGeometry as="geometry" x="31.0" y="130.0" width="240" height="30" />
+        </mxCell>
+        <mxCell id="E1" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#1D2934;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="156" width="222" height="68" />
+        </mxCell>
+        <mxCell id="E1-name" value="E1  Customer" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#1D2934;fontStyle=1;spacing=0;connectable=0;" vertex="1" parent="E1" connectable="0">
+          <mxGeometry as="geometry" x="0.0" y="8.0" width="222" height="30" />
+        </mxCell>
+        <mxCell id="E1-id" value="ext-customer" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#53616B;fontStyle=0;spacing=0;connectable=0;" vertex="1" parent="E1" connectable="0">
+          <mxGeometry as="geometry" x="0.0" y="37.0" width="222" height="25" />
+        </mxCell>
+        <mxCell id="F1" edge="1" parent="1" source="E1" target="P1" style="exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.2588744717207412;entryY=0.06198347107438017;entryPerimeter=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#34596C;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="F1-data" value="F1  orders" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#1D2934;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="154" width="302" height="31" />
+        </mxCell>
+        <mxCell id="F1-protocol" value="HTTPS" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#53616B;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="192" width="302" height="26" />
+        </mxCell>
+        <mxCell id="E2" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#1D2934;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="262" width="222" height="68" />
+        </mxCell>
+        <mxCell id="E2-name" value="E2  Business partner" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#1D2934;fontStyle=1;spacing=0;connectable=0;" vertex="1" parent="E2" connectable="0">
+          <mxGeometry as="geometry" x="0.0" y="8.0" width="222" height="30" />
+        </mxCell>
+        <mxCell id="E2-id" value="ext-partner" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#53616B;fontStyle=0;spacing=0;connectable=0;" vertex="1" parent="E2" connectable="0">
+          <mxGeometry as="geometry" x="0.0" y="37.0" width="222" height="25" />
+        </mxCell>
+        <mxCell id="F8" edge="1" parent="1" source="E2" target="P1" style="exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#34596C;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="F8-data" value="F8  partner-files" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#1D2934;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="260" width="302" height="31" />
+        </mxCell>
+        <mxCell id="F8-protocol" value="FTP" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#53616B;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="298" width="302" height="26" />
+        </mxCell>
+        <mxCell id="E3" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#1D2934;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="42" y="368" width="222" height="68" />
+        </mxCell>
+        <mxCell id="E3-name" value="E3  Remote employee" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#1D2934;fontStyle=1;spacing=0;connectable=0;" vertex="1" parent="E3" connectable="0">
+          <mxGeometry as="geometry" x="0.0" y="8.0" width="222" height="30" />
+        </mxCell>
+        <mxCell id="E3-id" value="ext-employee" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#53616B;fontStyle=0;spacing=0;connectable=0;" vertex="1" parent="E3" connectable="0">
+          <mxGeometry as="geometry" x="0.0" y="37.0" width="222" height="25" />
+        </mxCell>
+        <mxCell id="F9" edge="1" parent="1" source="E3" target="P1" style="exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.2588744717207412;entryY=0.9380165289256198;entryPerimeter=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#34596C;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="F9-data" value="F9  vpn-session" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=20;fontColor=#1D2934;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="366" width="302" height="31" />
+        </mxCell>
+        <mxCell id="F9-protocol" value="HTTPS" style="text;html=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#53616B;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275" y="404" width="302" height="26" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
