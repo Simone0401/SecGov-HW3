@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACME Retail · STRIDE explorer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #132d37;
+      --muted: #4a636c;
+      --surface: #fff;
+      --line: #cbd9dc;
+      --accent: #087268;
+      --warm: #925521;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f7f7; color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1680px; margin: auto; padding: 25px clamp(14px, 3vw, 42px) 32px; }
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 36px); letter-spacing: -.025em; line-height: 1.2; }
+    h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+    p { margin: .4rem 0 .8rem; }
+    .intro { color: var(--muted); margin: .5rem 0 1.15rem; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+    .diagram, .inspector { min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
+    select, button { font: inherit; color: var(--ink); border: 1px solid #9db1b5; border-radius: 4px; background: white; }
+    select { max-width: min(250px, 100%); padding: 4px 7px; }
+    button { cursor: pointer; padding: 4px 9px; }
+    button:hover { background: #e5f1ee; }
+    label { cursor: pointer; }
+    :focus-visible { outline: 2px solid #125a8a; outline-offset: 3px; }
+    .viewport { overflow-x: auto; background: #fcfefe; }
+    .dfd { display: block; width: 100%; min-width: 890px; height: auto; }
+    .dfd text { font-family: system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: var(--ink); pointer-events: none; }
+    .dfd .zone { font-size: 20px; font-weight: 720; fill: #405e65; }
+    .dfd .boundary { stroke: #95a8ae; stroke-width: 1.6; stroke-dasharray: 6 6; pointer-events: none; }
+    .dfd .node, .dfd .rim { stroke: #416773; stroke-width: 2.2; fill: #e9f2f3; }
+    .dfd .rim { fill: #f2f8f8; }
+    .dfd .external { fill: white; }
+    .dfd .node-id { font-size: 19px; font-weight: 750; }
+    .dfd .node-name, .dfd .flow-protocol { font-size: 16px; }
+    .dfd .flow-id { font-size: 16px; font-weight: 700; }
+    .dfd .flow-label { fill: #fcfefe; }
+    .dfd .rail { stroke: #c5dcd7; stroke-width: 2; pointer-events: none; }
+    .dfd .trace { stroke-width: 2.8; stroke-dasharray: 8 7; pointer-events: none; }
+    .dfd .confirmed {
+      stroke: var(--accent);
+      animation: march .85s linear infinite paused;
+    }
+    [data-motion="on"] .confirmed { animation-play-state: running; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    .dfd .gap { stroke: var(--warm); stroke-dasharray: 4 5; }
+    .dfd .hit { stroke: transparent; stroke-width: 24; }
+    .dfd [data-element] { cursor: pointer; }
+    .dfd .wall-hit { fill: #fcfefe; stroke: transparent; }
+    .dfd .brick { fill: #a36350; stroke: #fcfefe; stroke-width: 1.5; pointer-events: none; }
+    .dfd .wall-label { font-size: 16px; font-weight: 750; }
+    .dfd .active .node, .dfd .active .wall-hit { fill: #d3eee7; stroke: var(--accent); stroke-width: 3.8; }
+    .dfd .active .trace { stroke-width: 5; }
+    .dfd .active .flow-label { fill: #d3eee7; stroke: var(--accent); stroke-width: 1; }
+    .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; color: var(--muted); padding: .65rem .85rem; border-top: 1px solid var(--line); font-size: 13px; }
+    .sample { display: inline-block; vertical-align: middle; width: 24px; margin-right: .4rem; border-top: 3px dashed var(--accent); }
+    .sample.gap { border-color: var(--warm); }
+    .sample.boundary { border-top: 2px dashed #82949b; }
+    .inspector { padding: .95rem 1rem; }
+    .inspector-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
+    #mode, .meta, .review, footer { color: var(--muted); font-size: 13px; }
+    #mode { font-weight: 650; }
+    .related { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 13px; margin: .55rem 0; }
+    .related button { padding: 1px 6px; }
+    #threats article { border-top: 1px solid var(--line); padding: .7rem 0 .3rem; }
+    .threat-kind { color: #155950; font-size: 13px; font-weight: 720; }
+    h3 { margin: 3px 0 6px; font-size: 15px; line-height: 1.4; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .55rem; margin: 0; font-size: 13px; }
+    dt { font-weight: 650; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    footer { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .75rem; }
+    footer a { color: #165c71; }
+    @media (min-width: 1260px) {
+      .workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+      .inspector { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ACME Retail · STRIDE explorer</h1>
+  <p class="intro">Hover over an element in the Level 1 DFD to inspect its threats. Click to keep the selection open, or press Escape to return to hover.</p>
+  <div class="workspace">
+    <section class="diagram" aria-label="Level 1 DFD">
+      <div class="toolbar">
+        <label>DFD element <select id="element-picker" aria-label="DFD element"></select></label>
+        <label><input id="motion" type="checkbox"> Animate flows</label>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="Scrollable diagram">
+        <svg class="dfd" viewBox="0 75 1620 645" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Level 1 data flow diagram"><defs><marker id="arrow-confirmed" markerWidth="10" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5.5 L0 11 Z" fill="#087268"/></marker><marker id="arrow-gap" markerWidth="10" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5.5 L0 11 Z" fill="#925521"/></marker></defs><line x1="315" y1="90" x2="315" y2="715" class="boundary"/><line x1="685" y1="90" x2="685" y2="715" class="boundary"/><line x1="1258" y1="90" x2="1258" y2="715" class="boundary"/><line x1="1258" y1="535" x2="1605" y2="535" class="boundary"/><text class="zone" x="1480" y="104">db-zone</text><text class="zone" x="523" y="104">dmz</text><text class="zone" x="135" y="104">Internet / external</text><text class="zone" x="1480" y="570">mgmt</text><text class="zone" x="893" y="104">server-lan</text><g data-element="F1" role="button" aria-label="F1  orders" aria-pressed="false" tabindex="0"><line x1="240" y1="170" x2="418" y2="170" class="rail"/><line x1="240" y1="170" x2="418" y2="170" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="240" y1="170" x2="418" y2="170" class="hit"/></g><g data-element="F2" role="button" aria-label="F2  order-requests" aria-pressed="false" tabindex="0"><line x1="628" y1="170" x2="788" y2="170" class="rail"/><line x1="628" y1="170" x2="788" y2="170" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="628" y1="170" x2="788" y2="170" class="hit"/></g><g data-element="F3" role="button" aria-label="F3  customer-records" aria-pressed="false" tabindex="0"><line x1="998" y1="170" x2="1375" y2="170" class="rail"/><line x1="998" y1="170" x2="1375" y2="170" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="998" y1="170" x2="1375" y2="170" class="hit"/></g><g data-element="F4" role="button" aria-label="F4  invoices" aria-pressed="false" tabindex="0"><line x1="981.722" y1="190.858" x2="1375" y2="283.315" class="rail"/><line x1="981.722" y1="190.858" x2="1375" y2="283.315" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="981.722" y1="190.858" x2="1375" y2="283.315" class="hit"/></g><g data-element="F5" role="button" aria-label="F5  db-backup" aria-pressed="false" tabindex="0"><line x1="962.014" y1="390.608" x2="1388.43" y2="209" class="rail"/><line x1="962.014" y1="390.608" x2="1388.43" y2="209" class="trace gap" marker-end="url(#arrow-gap)"/><line x1="962.014" y1="390.608" x2="1388.43" y2="209" class="hit"/></g><g data-element="F6" role="button" aria-label="F6  db-backup" aria-pressed="false" tabindex="0"><line x1="986.398" y1="402.18" x2="1375" y2="328.034" class="rail"/><line x1="986.398" y1="402.18" x2="1375" y2="328.034" class="trace gap" marker-end="url(#arrow-gap)"/><line x1="986.398" y1="402.18" x2="1375" y2="328.034" class="hit"/></g><g data-element="F7" role="button" aria-label="F7  db-backup" aria-pressed="false" tabindex="0"><line x1="996.887" y1="425.663" x2="1375" y2="446.276" class="rail"/><line x1="996.887" y1="425.663" x2="1375" y2="446.276" class="trace gap" marker-end="url(#arrow-gap)"/><line x1="996.887" y1="425.663" x2="1375" y2="446.276" class="hit"/></g><g data-element="F8" role="button" aria-label="F8  partner-files" aria-pressed="false" tabindex="0"><line x1="240" y1="360" x2="418" y2="360" class="rail"/><line x1="240" y1="360" x2="418" y2="360" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="240" y1="360" x2="418" y2="360" class="hit"/></g><g data-element="F9" role="button" aria-label="F9  vpn-session" aria-pressed="false" tabindex="0"><line x1="240" y1="500" x2="418" y2="500" class="rail"/><line x1="240" y1="500" x2="418" y2="500" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="240" y1="500" x2="418" y2="500" class="hit"/></g><g data-element="F10" role="button" aria-label="F10  metrics" aria-pressed="false" tabindex="0"><line x1="998" y1="650" x2="1375" y2="650" class="rail"/><line x1="998" y1="650" x2="1375" y2="650" class="trace confirmed" marker-end="url(#arrow-confirmed)"/><line x1="998" y1="650" x2="1375" y2="650" class="hit"/></g><g data-element="H01" role="button" aria-label="H01 web-shop" aria-pressed="false" tabindex="0"><ellipse class="node" cx="523" cy="170" rx="105" ry="39"/><text class="node-id" x="523" y="165">H01</text><text class="node-name" x="523" y="187">web-shop</text></g><g data-element="H04" role="button" aria-label="H04 vpn-gw" aria-pressed="false" tabindex="0"><ellipse class="node" cx="523" cy="500" rx="105" ry="39"/><text class="node-id" x="523" y="495">H04</text><text class="node-name" x="523" y="517">vpn-gw</text></g><g data-element="H05" role="button" aria-label="H05 ftp-partners" aria-pressed="false" tabindex="0"><ellipse class="node" cx="523" cy="360" rx="105" ry="39"/><text class="node-id" x="523" y="355">H05</text><text class="node-name" x="523" y="377">ftp-partners</text></g><g data-element="H17" role="button" aria-label="H17 app-server" aria-pressed="false" tabindex="0"><ellipse class="node" cx="893" cy="170" rx="105" ry="39"/><text class="node-id" x="893" y="165">H17</text><text class="node-name" x="893" y="187">app-server</text></g><g data-element="H18" role="button" aria-label="H18 backup" aria-pressed="false" tabindex="0"><ellipse class="node" cx="893" cy="420" rx="105" ry="39"/><text class="node-id" x="893" y="415">H18</text><text class="node-name" x="893" y="437">backup</text></g><g data-element="H19" role="button" aria-label="H19 log-server" aria-pressed="false" tabindex="0"><ellipse class="node" cx="893" cy="650" rx="105" ry="39"/><text class="node-id" x="893" y="645">H19</text><text class="node-name" x="893" y="667">log-server</text></g><g data-element="H20" role="button" aria-label="H20 db-customers" aria-pressed="false" tabindex="0"><path class="node" d="M1375 141 A105 10 0 0 1 1585 141 V199 A105 10 0 0 1 1375 199 Z"/><ellipse class="rim" cx="1480" cy="141" rx="105" ry="10"/><text class="node-id" x="1480" y="165">H20</text><text class="node-name" x="1480" y="187">db-customers</text></g><g data-element="H21" role="button" aria-label="H21 db-finance" aria-pressed="false" tabindex="0"><path class="node" d="M1375 279 A105 10 0 0 1 1585 279 V337 A105 10 0 0 1 1375 337 Z"/><ellipse class="rim" cx="1480" cy="279" rx="105" ry="10"/><text class="node-id" x="1480" y="303">H21</text><text class="node-name" x="1480" y="325">db-finance</text></g><g data-element="H22" role="button" aria-label="H22 db-hr" aria-pressed="false" tabindex="0"><path class="node" d="M1375 423 A105 10 0 0 1 1585 423 V481 A105 10 0 0 1 1375 481 Z"/><ellipse class="rim" cx="1480" cy="423" rx="105" ry="10"/><text class="node-id" x="1480" y="447">H22</text><text class="node-name" x="1480" y="469">db-hr</text></g><g data-element="H27" role="button" aria-label="H27 monitoring" aria-pressed="false" tabindex="0"><ellipse class="node" cx="1480" cy="650" rx="105" ry="39"/><text class="node-id" x="1480" y="645">H27</text><text class="node-name" x="1480" y="667">monitoring</text></g><g data-element="ext-customer" role="button" aria-label="E1  Customer ext-customer" aria-pressed="false" tabindex="0"><rect x="30" y="131" width="210" height="78" class="node external" rx="3"/><text class="node-id" x="135" y="165">E1  Customer</text><text class="node-name" x="135" y="187">ext-customer</text></g><g data-element="ext-employee" role="button" aria-label="E3  Remote employee ext-employee" aria-pressed="false" tabindex="0"><rect x="30" y="461" width="210" height="78" class="node external" rx="3"/><text class="node-id" x="135" y="495">E3  Remote employee</text><text class="node-name" x="135" y="517">ext-employee</text></g><g data-element="ext-partner" role="button" aria-label="E2  Business partner ext-partner" aria-pressed="false" tabindex="0"><rect x="30" y="321" width="210" height="78" class="node external" rx="3"/><text class="node-id" x="135" y="355">E2  Business partner</text><text class="node-name" x="135" y="377">ext-partner</text></g><g data-element="F1" class="label-target" aria-hidden="true"><rect x="281.56" y="125" width="102" height="38" rx="3" class="flow-label"/><text class="flow-id" x="332.56" y="139">F1  orders</text><text class="flow-protocol" x="332.56" y="156">HTTPS</text></g><g data-element="F2" class="label-target" aria-hidden="true"><rect x="624.2" y="125" width="174" height="38" rx="3" class="flow-label"/><text class="flow-id" x="711.2" y="139">F2  order-requests</text><text class="flow-protocol" x="711.2" y="156">HTTP</text></g><g data-element="F3" class="label-target" aria-hidden="true"><rect x="1060.34" y="151" width="192" height="38" rx="3" class="flow-label"/><text class="flow-id" x="1156.34" y="165">F3  customer-records</text><text class="flow-protocol" x="1156.34" y="182">MySQL</text></g><g data-element="F4" class="label-target" aria-hidden="true"><rect x="1055.44" y="203.293" width="120" height="38" rx="3" class="flow-label"/><text class="flow-id" x="1115.44" y="217.293">F4  invoices</text><text class="flow-protocol" x="1115.44" y="234.293">PostgreSQL</text></g><g data-element="F5" class="label-target" aria-hidden="true"><rect x="1025.44" y="317.125" width="129" height="38" rx="3" class="flow-label"/><text class="flow-id" x="1089.94" y="331.125">F5  db-backup</text><text class="flow-protocol" x="1089.94" y="348.125">SSH</text></g><g data-element="F6" class="label-target" aria-hidden="true"><rect x="1092.88" y="350.556" width="129" height="38" rx="3" class="flow-label"/><text class="flow-id" x="1157.38" y="364.556">F6  db-backup</text><text class="flow-protocol" x="1157.38" y="381.556">SSH</text></g><g data-element="F7" class="label-target" aria-hidden="true"><rect x="1091.19" y="415.321" width="129" height="38" rx="3" class="flow-label"/><text class="flow-id" x="1155.69" y="429.321">F7  db-backup</text><text class="flow-protocol" x="1155.69" y="446.321">SSH</text></g><g data-element="F8" class="label-target" aria-hidden="true"><rect x="250.06" y="315" width="165" height="38" rx="3" class="flow-label"/><text class="flow-id" x="332.56" y="329">F8  partner-files</text><text class="flow-protocol" x="332.56" y="346">FTP</text></g><g data-element="F9" class="label-target" aria-hidden="true"><rect x="259.06" y="455" width="147" height="38" rx="3" class="flow-label"/><text class="flow-id" x="332.56" y="469">F9  vpn-session</text><text class="flow-protocol" x="332.56" y="486">HTTPS</text></g><g data-element="F10" class="label-target" aria-hidden="true"><rect x="1134.04" y="631" width="120" height="38" rx="3" class="flow-label"/><text class="flow-id" x="1194.04" y="645">F10  metrics</text><text class="flow-protocol" x="1194.04" y="662">HTTP</text></g><g data-element="wall-dmz-server-lan" role="button" aria-label="Firewall dmz → server-lan" aria-pressed="false" tabindex="0"><rect x="645" y="233" width="80" height="68" rx="4" class="wall-hit"/><rect x="650" y="238" width="23" height="11" class="brick"/><rect x="673" y="238" width="24" height="11" class="brick"/><rect x="697" y="238" width="23" height="11" class="brick"/><rect x="650" y="249" width="12" height="11" class="brick"/><rect x="662" y="249" width="23" height="11" class="brick"/><rect x="685" y="249" width="23" height="11" class="brick"/><rect x="708" y="249" width="12" height="11" class="brick"/><rect x="650" y="260" width="23" height="11" class="brick"/><rect x="673" y="260" width="24" height="11" class="brick"/><rect x="697" y="260" width="23" height="11" class="brick"/><text class="wall-label" x="685" y="286">Firewall</text></g><g data-element="wall-internet-dmz" role="button" aria-label="Firewall internet → dmz" aria-pressed="false" tabindex="0"><rect x="275" y="233" width="80" height="68" rx="4" class="wall-hit"/><rect x="280" y="238" width="23" height="11" class="brick"/><rect x="303" y="238" width="24" height="11" class="brick"/><rect x="327" y="238" width="23" height="11" class="brick"/><rect x="280" y="249" width="12" height="11" class="brick"/><rect x="292" y="249" width="23" height="11" class="brick"/><rect x="315" y="249" width="23" height="11" class="brick"/><rect x="338" y="249" width="12" height="11" class="brick"/><rect x="280" y="260" width="23" height="11" class="brick"/><rect x="303" y="260" width="24" height="11" class="brick"/><rect x="327" y="260" width="23" height="11" class="brick"/><text class="wall-label" x="315" y="286">Firewall</text></g><g data-element="wall-server-lan-db-zone" role="button" aria-label="Firewall server-lan → db-zone" aria-pressed="false" tabindex="0"><rect x="1218" y="278" width="80" height="68" rx="4" class="wall-hit"/><rect x="1223" y="283" width="23" height="11" class="brick"/><rect x="1246" y="283" width="24" height="11" class="brick"/><rect x="1270" y="283" width="23" height="11" class="brick"/><rect x="1223" y="294" width="12" height="11" class="brick"/><rect x="1235" y="294" width="23" height="11" class="brick"/><rect x="1258" y="294" width="23" height="11" class="brick"/><rect x="1281" y="294" width="12" height="11" class="brick"/><rect x="1223" y="305" width="23" height="11" class="brick"/><rect x="1246" y="305" width="24" height="11" class="brick"/><rect x="1270" y="305" width="23" height="11" class="brick"/><text class="wall-label" x="1258" y="331">Firewall</text></g><g data-element="wall-server-lan-mgmt" role="button" aria-label="Firewall server-lan → mgmt" aria-pressed="false" tabindex="0"><rect x="1218" y="563" width="80" height="68" rx="4" class="wall-hit"/><rect x="1223" y="568" width="23" height="11" class="brick"/><rect x="1246" y="568" width="24" height="11" class="brick"/><rect x="1270" y="568" width="23" height="11" class="brick"/><rect x="1223" y="579" width="12" height="11" class="brick"/><rect x="1235" y="579" width="23" height="11" class="brick"/><rect x="1258" y="579" width="23" height="11" class="brick"/><rect x="1281" y="579" width="12" height="11" class="brick"/><rect x="1223" y="590" width="23" height="11" class="brick"/><rect x="1246" y="590" width="24" height="11" class="brick"/><rect x="1270" y="590" width="23" height="11" class="brick"/><text class="wall-label" x="1258" y="616">Firewall</text></g></svg>
+      </div>
+      <div class="legend">
+        <span><i class="sample"></i>Declared flow with inventoried service</span>
+        <span><i class="sample gap"></i>Unverified flow (F5–F7)</span>
+        <span><i class="sample boundary"></i>Trust boundary</span>
+      </div>
+    </section>
+    <section class="inspector" aria-label="STRIDE details">
+      <div class="inspector-header"><h2 id="element-name" aria-live="polite">DFD element</h2><span id="mode"></span></div>
+      <p class="meta" id="element-meta"></p>
+      <p class="review" id="element-review"></p>
+      <div class="related" id="related"></div>
+      <div id="threats"></div>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to inspect the diagram, or open the STRIDE table below.</p></noscript>
+  <footer>
+    <span>Animation shows flow direction in the model.</span>
+    <a href="STRIDE_Threats.csv">STRIDE table</a>
+    <a href="DFD_Coverage.csv">DFD coverage</a>
+    <a href="../task1/Reachability_Matrix.html">Firewall reachability matrix</a>
+  </footer>
+</main>
+<script id="data" type="application/json">{"elements": {"F1": {"title": "F1  orders", "kind": "Data flow", "meta": "ext-customer → H01 / HTTPS", "boundary": "internet → dmz", "related": ["ext-customer", "H01"], "review": "Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply."}, "F2": {"title": "F2  order-requests", "kind": "Data flow", "meta": "H01 → H17 / HTTP", "boundary": "dmz → server-lan", "related": ["H01", "H17"], "review": "Declared flow, destination service and allow rule agree."}, "F3": {"title": "F3  customer-records", "kind": "Data flow", "meta": "H17 → H20 / MySQL", "boundary": "server-lan → db-zone", "related": ["H17", "H20"], "review": "Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply."}, "F4": {"title": "F4  invoices", "kind": "Data flow", "meta": "H17 → H21 / PostgreSQL", "boundary": "server-lan → db-zone", "related": ["H17", "H21"], "review": "Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply."}, "F5": {"title": "F5  db-backup", "kind": "Data flow", "meta": "H18 → H20 / SSH", "boundary": "server-lan → db-zone", "related": ["H18", "H20"], "review": "Destination service absent from inventory. Transport threats excluded pending verification."}, "F6": {"title": "F6  db-backup", "kind": "Data flow", "meta": "H18 → H21 / SSH", "boundary": "server-lan → db-zone", "related": ["H18", "H21"], "review": "Destination service absent from inventory. Transport threats excluded pending verification."}, "F7": {"title": "F7  db-backup", "kind": "Data flow", "meta": "H18 → H22 / SSH", "boundary": "server-lan → db-zone", "related": ["H18", "H22"], "review": "Destination service absent from inventory. Transport threats excluded pending verification."}, "F8": {"title": "F8  partner-files", "kind": "Data flow", "meta": "ext-partner → H05 / FTP", "boundary": "internet → dmz", "related": ["ext-partner", "H05"], "review": "Declared flow, destination service and allow rule agree."}, "F9": {"title": "F9  vpn-session", "kind": "Data flow", "meta": "ext-employee → H04 / HTTPS", "boundary": "internet → dmz", "related": ["ext-employee", "H04"], "review": "Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply."}, "F10": {"title": "F10  metrics", "kind": "Data flow", "meta": "H19 → H27 / HTTP", "boundary": "server-lan → mgmt", "related": ["H19", "H27"], "review": "Declared flow, destination service and allow rule agree."}, "H01": {"title": "H01 / web-shop", "kind": "Process", "meta": "dmz", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H01", "related": ["F1", "F2"]}, "H04": {"title": "H04 / vpn-gw", "kind": "Process", "meta": "dmz", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H04", "related": ["F9"]}, "H05": {"title": "H05 / ftp-partners", "kind": "Process", "meta": "dmz", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H05", "related": ["F8"]}, "H17": {"title": "H17 / app-server", "kind": "Process", "meta": "server-lan", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H17", "related": ["F2", "F3", "F4"]}, "H18": {"title": "H18 / backup", "kind": "Process", "meta": "server-lan", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H18", "related": ["F5", "F6", "F7"]}, "H19": {"title": "H19 / log-server", "kind": "Process", "meta": "server-lan", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H19", "related": ["F10"]}, "H20": {"title": "H20 / db-customers", "kind": "Data store", "meta": "db-zone", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H20", "related": ["F3", "F5"]}, "H21": {"title": "H21 / db-finance", "kind": "Data store", "meta": "db-zone", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H21", "related": ["F4", "F6"]}, "H22": {"title": "H22 / db-hr", "kind": "Data store", "meta": "db-zone", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H22", "related": ["F7"]}, "H27": {"title": "H27 / monitoring", "kind": "Process", "meta": "mgmt", "review": "Host is an endpoint in the DFD. Review its function and inventory.", "threat_key": "H27", "related": ["F10"]}, "ext-customer": {"title": "E1  Customer / ext-customer", "kind": "External entity", "meta": "internet", "review": "Identity of the sender on a declared external flow.", "threat_key": "E1", "related": ["F1"]}, "ext-employee": {"title": "E3  Remote employee / ext-employee", "kind": "External entity", "meta": "internet", "review": "Identity of the sender on a declared external flow.", "threat_key": "E3", "related": ["F9"]}, "ext-partner": {"title": "E2  Business partner / ext-partner", "kind": "External entity", "meta": "internet", "review": "Identity of the sender on a declared external flow.", "threat_key": "E2", "related": ["F8"]}, "wall-dmz-server-lan": {"title": "Firewall", "kind": "Logical boundary", "meta": "dmz → server-lan", "review": "Select a crossing flow to review its STRIDE scenarios and feasibility.", "related": ["F2"]}, "wall-internet-dmz": {"title": "Firewall", "kind": "Logical boundary", "meta": "internet → dmz", "review": "Select a crossing flow to review its STRIDE scenarios and feasibility.", "related": ["F1", "F8", "F9"]}, "wall-server-lan-db-zone": {"title": "Firewall", "kind": "Logical boundary", "meta": "server-lan → db-zone", "review": "Select a crossing flow to review its STRIDE scenarios and feasibility.", "related": ["F3", "F4", "F5", "F6", "F7"]}, "wall-server-lan-mgmt": {"title": "Firewall", "kind": "Logical boundary", "meta": "server-lan → mgmt", "review": "Select a crossing flow to review its STRIDE scenarios and feasibility.", "related": ["F10"]}}, "threats": [{"id": "ST-F2-T", "element": "F2", "element_type": "Data flow", "stride_category": "Tampering", "violated_property": "Integrity", "description": "Alter order-requests in transit.", "trust_boundary": "dmz → server-lan", "evidence": "F2 H01 → H17 (HTTP/8080), R07", "precondition": "The stated protocol is used without a separate protected channel and an unauthorized party can modify traffic on the route.", "element_key": "F2"}, {"id": "ST-F2-I", "element": "F2", "element_type": "Data flow", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read order-requests in transit.", "trust_boundary": "dmz → server-lan", "evidence": "F2 H01 → H17 (HTTP/8080), R07", "precondition": "The stated protocol is used without a separate protected channel and an unauthorized party can observe traffic on the route.", "element_key": "F2"}, {"id": "ST-F8-T", "element": "F8", "element_type": "Data flow", "stride_category": "Tampering", "violated_property": "Integrity", "description": "Alter partner-files in transit.", "trust_boundary": "internet → dmz", "evidence": "F8 ext-partner → H05 (FTP/21), R05", "precondition": "The stated protocol is used without a separate protected channel and an unauthorized party can modify traffic on the route.", "element_key": "F8"}, {"id": "ST-F8-I", "element": "F8", "element_type": "Data flow", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read partner-files in transit.", "trust_boundary": "internet → dmz", "evidence": "F8 ext-partner → H05 (FTP/21), R05", "precondition": "The stated protocol is used without a separate protected channel and an unauthorized party can observe traffic on the route.", "element_key": "F8"}, {"id": "ST-F10-T", "element": "F10", "element_type": "Data flow", "stride_category": "Tampering", "violated_property": "Integrity", "description": "Alter metrics in transit.", "trust_boundary": "server-lan → mgmt", "evidence": "F10 H19 → H27 (HTTP/3000), R20", "precondition": "The stated protocol is used without a separate protected channel and an unauthorized party can modify traffic on the route.", "element_key": "F10"}, {"id": "ST-F10-I", "element": "F10", "element_type": "Data flow", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read metrics in transit.", "trust_boundary": "server-lan → mgmt", "evidence": "F10 H19 → H27 (HTTP/3000), R20", "precondition": "The stated protocol is used without a separate protected channel and an unauthorized party can observe traffic on the route.", "element_key": "F10"}, {"id": "ST-H01-F1-D", "element": "H01 web-shop", "element_type": "Process", "stride_category": "Denial of service", "violated_property": "Availability", "description": "Disrupt public e-commerce front end by exhausting service capacity.", "trust_boundary": "internet → dmz", "evidence": "F1 ext-customer → H01 (HTTPS/443), R01", "precondition": "Inbound load exceeds the capacity and any traffic limits.", "element_key": "H01"}, {"id": "ST-H01-F1-R", "element": "H01 web-shop", "element_type": "Process", "stride_category": "Repudiation", "violated_property": "Accountability / non-repudiation", "description": "Dispute who submitted or changed orders.", "trust_boundary": "internet → dmz", "evidence": "F1 ext-customer → H01 (HTTPS/443), R01", "precondition": "The receiving process lacks a durable link between the action and an authenticated identity.", "element_key": "H01"}, {"id": "ST-H04-F9-D", "element": "H04 vpn-gw", "element_type": "Process", "stride_category": "Denial of service", "violated_property": "Availability", "description": "Disrupt remote-access vpn by exhausting service capacity.", "trust_boundary": "internet → dmz", "evidence": "F9 ext-employee → H04 (HTTPS/443), R03", "precondition": "Inbound load exceeds the capacity and any traffic limits.", "element_key": "H04"}, {"id": "ST-H04-E", "element": "H04 vpn-gw", "element_type": "Process", "stride_category": "Elevation of privilege", "violated_property": "Authorization", "description": "A VPN session receives access beyond the user's assigned scope.", "trust_boundary": "internet → dmz, dmz → corp-lan", "evidence": "F9 ext-employee → H04 (HTTPS/443), R03, R11", "precondition": "VPN authorization and internal controls fail to enforce the user's allowed destinations.", "element_key": "H04"}, {"id": "ST-H05-F8-D", "element": "H05 ftp-partners", "element_type": "Process", "stride_category": "Denial of service", "violated_property": "Availability", "description": "Disrupt partner file exchange by exhausting service capacity.", "trust_boundary": "internet → dmz", "evidence": "F8 ext-partner → H05 (FTP/21), R05", "precondition": "Inbound load exceeds the capacity and any traffic limits.", "element_key": "H05"}, {"id": "ST-H05-F8-R", "element": "H05 ftp-partners", "element_type": "Process", "stride_category": "Repudiation", "violated_property": "Accountability / non-repudiation", "description": "Dispute who submitted or changed partner-files.", "trust_boundary": "internet → dmz", "evidence": "F8 ext-partner → H05 (FTP/21), R05", "precondition": "The receiving process lacks a durable link between the action and an authenticated identity.", "element_key": "H05"}, {"id": "ST-H17-F2-R", "element": "H17 app-server", "element_type": "Process", "stride_category": "Repudiation", "violated_property": "Accountability / non-repudiation", "description": "Dispute who submitted or changed order-requests.", "trust_boundary": "dmz → server-lan", "evidence": "F2 H01 → H17 (HTTP/8080), R07", "precondition": "The receiving process lacks a durable link between the action and an authenticated identity.", "element_key": "H17"}, {"id": "ST-H18-I", "element": "H18 backup", "element_type": "Process", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read database backups held by the backup server.", "trust_boundary": "Within the backup process", "evidence": "H18 inventory lists db-backups", "precondition": "An account with access to the server has excessive read access to existing backup copies.", "element_key": "H18"}, {"id": "ST-H19-R", "element": "H19 log-server", "element_type": "Process", "stride_category": "Repudiation", "violated_property": "Accountability / non-repudiation", "description": "Dispute an action after its audit record becomes unavailable.", "trust_boundary": "Within the logging process", "evidence": "H19 inventory lists audit-logs", "precondition": "The relevant records are missing, mutable or retained for too short a period.", "element_key": "H19"}, {"id": "ST-H20-I", "element": "H20 db-customers", "element_type": "Data store", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read protected records (customer-pii, payment-tokens).", "trust_boundary": "dmz → db-zone, server-lan → db-zone, mgmt → db-zone", "evidence": "mysql/3306, R10, R16, R25", "precondition": "A session on a permitted connection has excessive read access.", "element_key": "H20"}, {"id": "ST-H20-T", "element": "H20 db-customers", "element_type": "Data store", "stride_category": "Tampering", "violated_property": "Integrity", "description": "Change protected records (customer-pii, payment-tokens).", "trust_boundary": "dmz → db-zone, server-lan → db-zone, mgmt → db-zone", "evidence": "mysql/3306, R10, R16, R25", "precondition": "A session on a permitted connection has excessive write access.", "element_key": "H20"}, {"id": "ST-H21-I", "element": "H21 db-finance", "element_type": "Data store", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read protected records (ledger, payroll).", "trust_boundary": "server-lan → db-zone, mgmt → db-zone", "evidence": "postgres/5432, R17, R25", "precondition": "A session on a permitted connection has excessive read access.", "element_key": "H21"}, {"id": "ST-H21-T", "element": "H21 db-finance", "element_type": "Data store", "stride_category": "Tampering", "violated_property": "Integrity", "description": "Change protected records (ledger, payroll).", "trust_boundary": "server-lan → db-zone, mgmt → db-zone", "evidence": "postgres/5432, R17, R25", "precondition": "A session on a permitted connection has excessive write access.", "element_key": "H21"}, {"id": "ST-H22-I", "element": "H22 db-hr", "element_type": "Data store", "stride_category": "Information disclosure", "violated_property": "Confidentiality", "description": "Read protected records (hr-records).", "trust_boundary": "mgmt → db-zone", "evidence": "postgres/5432, R25", "precondition": "A session on a permitted connection has excessive read access.", "element_key": "H22"}, {"id": "ST-H22-T", "element": "H22 db-hr", "element_type": "Data store", "stride_category": "Tampering", "violated_property": "Integrity", "description": "Change protected records (hr-records).", "trust_boundary": "mgmt → db-zone", "evidence": "postgres/5432, R25", "precondition": "A session on a permitted connection has excessive write access.", "element_key": "H22"}, {"id": "ST-E1-F1-S", "element": "E1", "element_type": "External entity", "stride_category": "Spoofing", "violated_property": "Authenticity", "description": "Impersonate the sender of orders.", "trust_boundary": "internet → dmz", "evidence": "F1 ext-customer → H01 (HTTPS/443), R01", "precondition": "The receiver accepts a stolen, shared or insufficiently verified identity.", "element_key": "E1"}, {"id": "ST-E3-F9-S", "element": "E3", "element_type": "External entity", "stride_category": "Spoofing", "violated_property": "Authenticity", "description": "Impersonate the sender of vpn-session.", "trust_boundary": "internet → dmz", "evidence": "F9 ext-employee → H04 (HTTPS/443), R03", "precondition": "The receiver accepts a stolen, shared or insufficiently verified identity.", "element_key": "E3"}, {"id": "ST-E2-F8-S", "element": "E2", "element_type": "External entity", "stride_category": "Spoofing", "violated_property": "Authenticity", "description": "Impersonate the sender of partner-files.", "trust_boundary": "internet → dmz", "evidence": "F8 ext-partner → H05 (FTP/21), R05", "precondition": "The receiver accepts a stolen, shared or insufficiently verified identity.", "element_key": "E2"}]}</script>
+<script>
+  const { elements, threats } = JSON.parse(document.getElementById('data').textContent);
+  const diagram = document.querySelector('.dfd');
+  const picker = document.getElementById('element-picker');
+  const motion = document.getElementById('motion');
+  const readout = document.getElementById('threats');
+  const related = document.getElementById('related');
+  const marks = [...diagram.querySelectorAll('[data-element]')];
+  let selected = 'F2';
+  let pinned = false;
+
+  function append(parent, tag, content, className) {
+    const child = document.createElement(tag);
+    if (className) child.className = className;
+    child.textContent = content;
+    parent.append(child);
+    return child;
+  }
+
+  function threatCard(threat) {
+    const article = document.createElement('article');
+    append(article, 'div', threat.stride_category + ' / ' + threat.id, 'threat-kind');
+    append(article, 'h3', threat.description);
+    const notes = append(article, 'dl', '');
+    for (const [label, value] of [
+      ['Property', threat.violated_property], ['Boundary', threat.trust_boundary],
+      ['Evidence', threat.evidence], ['Requires', threat.precondition]
+    ]) {
+      append(notes, 'dt', label);
+      append(notes, 'dd', value);
+    }
+    return article;
+  }
+
+  function select(key, freeze = false) {
+    const item = elements[key];
+    selected = key;
+    pinned = freeze;
+    picker.value = key;
+    document.getElementById('element-name').textContent = item.title;
+    document.getElementById('mode').textContent = pinned ? 'Pinned' : '';
+    document.getElementById('element-meta').textContent =
+      [item.kind, item.meta, item.boundary].filter(Boolean).join(' / ');
+    document.getElementById('element-review').textContent = item.review;
+    related.replaceChildren();
+    if (item.related.length) append(related, 'span', item.kind === 'Data flow' ? 'Endpoints' : 'Flows');
+    for (const linked of item.related) {
+      const label = elements[linked].threat_key || linked;
+      const button = append(related, 'button', label);
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Inspect ' + elements[linked].title);
+      button.addEventListener('click', () => {
+        select(linked, true);
+        picker.focus({ preventScroll: true });
+      });
+    }
+    const scoped = threats.filter(row => row.element_key === (item.threat_key || key));
+    readout.replaceChildren(...scoped.map(threatCard));
+    if (!scoped.length && item.kind !== 'Logical boundary') {
+      append(readout, 'p', 'No STRIDE scenarios assigned directly to this element.', 'review');
+    }
+    for (const mark of marks) {
+      const active = mark.dataset.element === key;
+      mark.classList.toggle('active', active);
+      if (mark.getAttribute('role') === 'button') {
+        mark.setAttribute('aria-pressed', String(active && pinned));
+      }
+    }
+  }
+
+  for (const [key, element] of Object.entries(elements)) {
+    append(picker, 'option', element.title + (element.kind === 'Logical boundary' ? ' / ' + element.meta : '')).value = key;
+  }
+  for (const mark of marks) {
+    const key = mark.dataset.element;
+    mark.addEventListener('pointerenter', () => { if (!pinned && selected !== key) select(key); });
+    mark.addEventListener('focus', () => { if (!pinned && selected !== key) select(key); });
+    mark.addEventListener('click', () => select(key, !(pinned && selected === key)));
+    mark.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        select(key, !(pinned && selected === key));
+      }
+    });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pinned) select(selected);
+  });
+  picker.addEventListener('change', () => select(picker.value, true));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyMotion() { diagram.dataset.motion = motion.checked ? 'on' : 'off'; }
+  function applyPreference() {
+    motion.checked = !reducedMotion.matches;
+    applyMotion();
+  }
+  reducedMotion.addEventListener('change', applyPreference);
+  motion.addEventListener('change', applyMotion);
+  applyPreference();
+  select(selected);
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+element,element_type,basis
+F1,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
+F2,Data flow,"Declared flow, destination service and allow rule agree."
+F3,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
+F4,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
+F5,Data flow,Destination service absent from inventory. Transport threats excluded pending verification.
+F6,Data flow,Destination service absent from inventory. Transport threats excluded pending verification.
+F7,Data flow,Destination service absent from inventory. Transport threats excluded pending verification.
+F8,Data flow,"Declared flow, destination service and allow rule agree."
+F9,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
+F10,Data flow,"Declared flow, destination service and allow rule agree."
+H01,Process,Host is an endpoint in the DFD. Review its function and inventory.
+H04,Process,Host is an endpoint in the DFD. Review its function and inventory.
+H05,Process,Host is an endpoint in the DFD. Review its function and inventory.
+H17,Process,Host is an endpoint in the DFD. Review its function and inventory.
+H18,Process,Host is an endpoint in the DFD. Review its function and inventory.
+H19,Process,Host is an endpoint in the DFD. Review its function and inventory.
+H20,Data store,Host is an endpoint in the DFD. Review its function and inventory.
+H21,Data store,Host is an endpoint in the DFD. Review its function and inventory.
+H22,Data store,Host is an endpoint in the DFD. Review its function and inventory.
+H27,Process,Host is an endpoint in the DFD. Review its function and inventory.
+E1,External entity,Identity of the sender on a declared external flow.
+E3,External entity,Identity of the sender on a declared external flow.
+E2,External entity,Identity of the sender on a declared external flow.
