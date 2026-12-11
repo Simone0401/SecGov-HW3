@@ -1,6 +1,6 @@
 # HW3 · ACME Retail threat model
 
-Argento Simone and Christian Capitani worked together on the analysis. The opening section of the [report](output/HW3_ACME_Retail.pdf) gives the responsibilities for each task.
+Argento Simone and Capitani Christian worked together on the analysis. The opening section of the [report](output/HW3_ACME_Retail.pdf) gives the responsibilities for each task.
 
 ## Submission layout
 
@@ -11,22 +11,22 @@ Argento Simone and Christian Capitani worked together on the analysis. The openi
 
 ## Read the results
 
-Download or clone the full repository. Open [output/index.html](output/index.html) in a browser to read the [report PDF](output/HW3_ACME_Retail.pdf) and browse the results. The HTML pages run offline and open directly from disk.
+We recommend reading the report in a browser so you can follow its links to the interactive diagrams and tables.
 
-<details>
-<summary>Follow the links from inside the PDF in Firefox</summary>
+### Open the PDF with working links
 
-Firefox's PDF viewer disables the relative HTML links when the PDF is opened directly from disk. The browser views themselves work from the results index. [Mozilla's issue report](https://bugzilla.mozilla.org/show_bug.cgi?id=1678914)
+1. Download or clone the full repository. Open a terminal in the project folder that contains `network.json` and `output/`.
+2. With Python 3 installed, run the following command and leave the terminal open.
 
-To follow links from within the PDF, run this from the HW3 checkout with Python 3. It serves only the output folder on this computer and works offline.
+   ~~~bash
+   python3 -m http.server 8765 --bind 127.0.0.1 --directory output
+   ~~~
 
-~~~bash
-python3 -m http.server 8765 --bind 127.0.0.1 --directory output
-~~~
+3. In Firefox or another browser, open [the report at 127.0.0.1:8765](http://127.0.0.1:8765/HW3_ACME_Retail.pdf). Follow the links inside the report to open its diagrams and tables. When you finish, press Ctrl+C in the terminal.
 
-Open the [local PDF](http://127.0.0.1:8765/HW3_ACME_Retail.pdf) in Firefox. Keep the terminal open while reading. Press Ctrl+C there to stop the server.
+The server runs on your computer and works offline. Firefox disables the relative HTML links when the PDF is opened directly from disk. [Mozilla's issue report](https://bugzilla.mozilla.org/show_bug.cgi?id=1678914)
 
-</details>
+You can also open the [report PDF](output/HW3_ACME_Retail.pdf) and the [results index](output/index.html) separately from disk. The index opens all interactive views without a server.
 
 | What to inspect | Browser view |
 | --- | --- |
@@ -86,6 +86,12 @@ TEXINPUTS="$hw3_report:" latexmk -pdf -interaction=nonstopmode -halt-on-error -o
 cp "$hw3_report/hw3.pdf" output/HW3_ACME_Retail.pdf
 ~~~
 
+If the results are published on GitHub Pages, pass `--results-base` to the table generator before running latexmk. Use the HTTPS directory that contains the published `index.html`. This compiles direct links to the browser views, including when a reader opens the downloaded PDF from disk.
+
+~~~bash
+python -B -m script.report_tables --results-base https://simone0401.github.io/SecGov-HW3/output/ "$hw3_report/hw3_results.tex"
+~~~
+
 ## Inputs and outputs by task
 
 | Task | Inputs and scripts | Supporting files |
@@ -96,7 +102,7 @@ cp "$hw3_report/hw3.pdf" output/HW3_ACME_Retail.pdf
 | 4 · Risk | [Finding conditions and CVSS snapshot](data/task4/), [AG](script/task4/) | [Full graph](output/task4/Full_Control_Graph.png), [goal graph](output/task4/Attack_Graph.png) and [Task 4 outputs](output/task4/) |
 | 5 · Mitigations | Risk model, mitigation catalogue in network.json, [residual review](data/task5/) and [MITIGATE](script/task5/) | [Task 5 outputs](output/task5/) |
 
-The [assignment](3-multi-step-HW.pdf) lists task requirements on slides 6–10 and the submission format on slides 11–12. The report uses the DFD notation and decomposition from the course slides *Introduction to Threat Modelling* and the elicitation approach from *STRIDE, Attack Trees and Attack Libraries*. The reachability layout and risk calculation reference [Attack Graphs](3-multi-step.pdf), slides 26 and 66–68. The report lists data sources and software versions.
+The course assignment *Threat Modeling, HW3* lists task requirements on slides 6–10 and the submission format on slides 11–12. The report uses the DFD notation and decomposition from *Introduction to Threat Modelling* and the elicitation approach from *STRIDE, Attack Trees and Attack Libraries*. The reachability layout and risk calculation reference *Attack Graphs*, slides 26 and 66–68. The report lists the data sources and software versions.
 
 <details>
 <summary>What each CSV contains</summary>

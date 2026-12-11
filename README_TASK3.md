@@ -1,6 +1,6 @@
 # HW3 · Task 3 — Mapping alle librerie di attacco
 
-Il Task 3 collega le vulnerabilità inventariate in ACME Retail a debolezze, pattern, tecniche e tattiche standard. La CVE identifica la vulnerabilità specifica, la CWE il tipo di debolezza e CAPEC il pattern. In ATT&CK, la tecnica descrive il comportamento e la tattica il suo obiettivo. Per ogni voce il risultato permette di risalire alle fonti, vedere i riferimenti candidati e capire perché è stata selezionata una tecnica o perché il mapping è rimasto aperto. [Consegna HW3, slide 8](3-multi-step-HW.pdf)
+Il Task 3 collega le vulnerabilità inventariate in ACME Retail a debolezze, pattern, tecniche e tattiche standard, secondo la slide 8 della consegna. La CVE identifica la vulnerabilità specifica, la CWE il tipo di debolezza e CAPEC il pattern. In ATT&CK, la tecnica descrive il comportamento e la tattica il suo obiettivo. Per ogni voce il risultato permette di risalire alle fonti, vedere i riferimenti candidati e capire perché è stata selezionata una tecnica o perché il mapping è rimasto aperto.
 
 Il risultato copre **18 CVE distinte su 22 (81,8%)** e **20 associazioni host–CVE su 24 (83,3%)**. Le quattro CVE aperte conservano una motivazione nel CSV. Anche le due misconfigurazioni dello scenario hanno un'associazione, conteggiata a parte rispetto alla copertura CVE.
 
