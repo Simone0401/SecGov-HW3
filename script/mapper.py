@@ -14,7 +14,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
-from loader import BASE, ModelError, load_network
+from task1.loader import BASE, ModelError, load_network
 
 
 DATA = BASE / "data" / "task3"

@@ -19,7 +19,7 @@ Il mapper fissa URL, nomi e SHA-256 dei tre cataloghi MITRE in `CATALOGUES`. Al 
 
 ## Come viene prodotto il mapping
 
-1. **Caricamento dell'inventario.** Il mapper riusa il loader del Task 1 e associa ogni CVE o misconfigurazione al servizio indicato per l'host. Produce una riga per occorrenza. Se una CVE compare su due host, le due righe mantengono le rispettive evidenze. [Loader](script/loader.py)
+1. **Caricamento dell'inventario.** Il mapper riusa il loader del Task 1 e associa ogni CVE o misconfigurazione al servizio indicato per l'host. Produce una riga per occorrenza. Se una CVE compare su due host, le due righe mantengono le rispettive evidenze. [Loader](script/task1/loader.py)
 2. **Primo collegamento CVE → CWE.** Per ciascuna CVE vengono lette le attribuzioni presenti nello snapshot NVD, con fonte e ruolo `Primary` o `Secondary`. `weakness_evidence` conserva le attribuzioni originali. `cwe_ids` contiene le debolezze distinte e valide in CWE 5.0. Un valore come `NVD-CWE-noinfo` resta visibile come spiegazione del dato mancante e non genera riferimenti CAPEC.
 3. **Ricerca dei candidati CWE → CAPEC → ATT&CK.** Il mapper trova i pattern CAPEC collegati direttamente alle CWE e segue solo i riferimenti tassonomici ATT&CK che risolvono a una tecnica Enterprise attiva. `related_capec` include anche i pattern privi di riferimenti ATT&CK. `catalogue_candidates` riporta le coppie CAPEC–tecnica disponibili per la revisione.
 4. **Verifica nel contesto di ACME.** Il mapper confronta zona, host di destinazione e porta del servizio con le regole direzionali, tenendo conto dei wildcard. `policy_scope` vale `public` per gli ingressi da Internet, `internal` per quelli da altri host aziendali, `local` per i servizi con porta inventariata `0` e `unlisted` in assenza di una regola in ingresso. Una voce può avere sia `internal` sia `public`. `firewall_rules` riporta le regole corrispondenti nell'ordine di `network.json`. Quando la tecnica selezionata richiede un tipo di esposizione, il mapper verifica quel requisito prima di assegnarla.
@@ -75,4 +75,4 @@ cp "$report_dir/task3.pdf" output/task3/Task_3_Attack_Library_Mapping.pdf
 
 I quattro test del Task 3 verificano la copertura di inventario e snapshot, la conservazione dei candidati scartati, il requisito di esposizione per una classificazione pubblica e il conteggio delle tecniche distinte. Durante lo sviluppo, una seconda esecuzione con gli stessi input ha prodotto CSV e PNG identici. [Test del Task 3](test/test_task3.py)
 
-La suite generale include un test preesistente del Task 1 che cerca i DFD sotto `output/`. I diagrammi sono archiviati in `output/task1/`, quindi quel test restituisce un errore di percorso. Il comando qui sopra esegue la suite del Task 3.
+I test dei cinque task si possono eseguire insieme seguendo il [README principale](README.md).

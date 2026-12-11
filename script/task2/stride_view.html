@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACME Retail · STRIDE explorer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #132d37;
+      --muted: #4a636c;
+      --surface: #fff;
+      --line: #cbd9dc;
+      --accent: #087268;
+      --warm: #925521;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f7f7; color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1680px; margin: auto; padding: 25px clamp(14px, 3vw, 42px) 32px; }
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 36px); letter-spacing: -.025em; line-height: 1.2; }
+    h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+    p { margin: .4rem 0 .8rem; }
+    .intro { color: var(--muted); margin: .5rem 0 1.15rem; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+    .diagram, .inspector { min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1rem; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
+    select, button { font: inherit; color: var(--ink); border: 1px solid #9db1b5; border-radius: 4px; background: white; }
+    select { max-width: min(250px, 100%); padding: 4px 7px; }
+    button { cursor: pointer; padding: 4px 9px; }
+    button:hover { background: #e5f1ee; }
+    label { cursor: pointer; }
+    :focus-visible { outline: 2px solid #125a8a; outline-offset: 3px; }
+    .viewport { overflow-x: auto; background: #fcfefe; }
+    .dfd { display: block; width: 100%; min-width: 890px; height: auto; }
+    .dfd text { font-family: system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: var(--ink); pointer-events: none; }
+    .dfd .zone { font-size: 20px; font-weight: 720; fill: #405e65; }
+    .dfd .boundary { stroke: #95a8ae; stroke-width: 1.6; stroke-dasharray: 6 6; pointer-events: none; }
+    .dfd .node, .dfd .rim { stroke: #416773; stroke-width: 2.2; fill: #e9f2f3; }
+    .dfd .rim { fill: #f2f8f8; }
+    .dfd .external { fill: white; }
+    .dfd .node-id { font-size: 19px; font-weight: 750; }
+    .dfd .node-name, .dfd .flow-protocol { font-size: 16px; }
+    .dfd .flow-id { font-size: 16px; font-weight: 700; }
+    .dfd .flow-label { fill: #fcfefe; }
+    .dfd .rail { stroke: #c5dcd7; stroke-width: 2; pointer-events: none; }
+    .dfd .trace { stroke-width: 2.8; stroke-dasharray: 8 7; pointer-events: none; }
+    .dfd .confirmed {
+      stroke: var(--accent);
+      animation: march .85s linear infinite paused;
+    }
+    [data-motion="on"] .confirmed { animation-play-state: running; }
+    @keyframes march { to { stroke-dashoffset: -15; } }
+    .dfd .gap { stroke: var(--warm); stroke-dasharray: 4 5; }
+    .dfd .hit { stroke: transparent; stroke-width: 24; }
+    .dfd [data-element] { cursor: pointer; }
+    .dfd .wall-hit { fill: #fcfefe; stroke: transparent; }
+    .dfd .brick { fill: #a36350; stroke: #fcfefe; stroke-width: 1.5; pointer-events: none; }
+    .dfd .wall-label { font-size: 16px; font-weight: 750; }
+    .dfd .active .node, .dfd .active .wall-hit { fill: #d3eee7; stroke: var(--accent); stroke-width: 3.8; }
+    .dfd .active .trace { stroke-width: 5; }
+    .dfd .active .flow-label { fill: #d3eee7; stroke: var(--accent); stroke-width: 1; }
+    .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; color: var(--muted); padding: .65rem .85rem; border-top: 1px solid var(--line); font-size: 13px; }
+    .sample { display: inline-block; vertical-align: middle; width: 24px; margin-right: .4rem; border-top: 3px dashed var(--accent); }
+    .sample.gap { border-color: var(--warm); }
+    .sample.boundary { border-top: 2px dashed #82949b; }
+    .inspector { padding: .95rem 1rem; }
+    .inspector-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
+    #mode, .meta, .review, footer { color: var(--muted); font-size: 13px; }
+    #mode { font-weight: 650; }
+    .related { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 13px; margin: .55rem 0; }
+    .related button { padding: 1px 6px; }
+    #threats article { border-top: 1px solid var(--line); padding: .7rem 0 .3rem; }
+    .threat-kind { color: #155950; font-size: 13px; font-weight: 720; }
+    .example { margin: 4px 0 9px; font-size: 14px; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .55rem; margin: 0; font-size: 13px; }
+    dt { font-weight: 650; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    footer { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .75rem; }
+    footer a { color: #165c71; }
+    @media (min-width: 1260px) {
+      .workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+      .inspector { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ACME Retail · STRIDE explorer</h1>
+  <p class="intro">Hover over an element in the Level 1 DFD to inspect its threats. Click to keep the selection open, or press Escape to return to hover.</p>
+  <div class="workspace">
+    <section class="diagram" aria-label="Level 1 DFD">
+      <div class="toolbar">
+        <label>DFD element <select id="element-picker" aria-label="DFD element"></select></label>
+        <label><input id="motion" type="checkbox"> Animate flows</label>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="Scrollable diagram">
+        <!-- DFD -->
+      </div>
+      <div class="legend">
+        <span><i class="sample"></i>Declared flow with inventoried service</span>
+        <span><i class="sample gap"></i>Unverified flow (F5–F7)</span>
+        <span><i class="sample boundary"></i>Trust boundary</span>
+      </div>
+    </section>
+    <section class="inspector" aria-label="STRIDE details">
+      <div class="inspector-header"><h2 id="element-name" aria-live="polite">DFD element</h2><span id="mode"></span></div>
+      <p class="meta" id="element-meta"></p>
+      <p class="review" id="element-review"></p>
+      <div class="related" id="related"></div>
+      <div id="threats"></div>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to inspect the diagram, or open the STRIDE table below.</p></noscript>
+  <footer>
+    <span>Animation shows flow direction in the model.</span>
+    <a href="STRIDE_Threats.csv">STRIDE table</a>
+    <a href="DFD_Coverage.csv">DFD coverage</a>
+    <a href="../task1/Reachability_Matrix.html">Firewall reachability matrix</a>
+  </footer>
+</main>
+<script id="data" type="application/json"><!-- DATA --></script>
+<script>
+  const { elements, threats } = JSON.parse(document.getElementById('data').textContent);
+  const diagram = document.querySelector('.dfd');
+  const picker = document.getElementById('element-picker');
+  const motion = document.getElementById('motion');
+  const readout = document.getElementById('threats');
+  const related = document.getElementById('related');
+  const marks = [...diagram.querySelectorAll('[data-element]')];
+  let selected = 'F2';
+  let pinned = false;
+
+  function append(parent, tag, content, className) {
+    const child = document.createElement(tag);
+    if (className) child.className = className;
+    child.textContent = content;
+    parent.append(child);
+    return child;
+  }
+
+  function threatCard(threat) {
+    const article = document.createElement('article');
+    append(article, 'div', threat.stride_category + ' / ' + threat.id, 'threat-kind');
+    const example = append(article, 'p', '', 'example');
+    append(example, 'strong', 'Example. ');
+    example.append(document.createTextNode(threat.description));
+    const notes = append(article, 'dl', '');
+    for (const [label, value] of [
+      ['Property', threat.violated_property], ['Boundary', threat.trust_boundary],
+      ['Evidence', threat.evidence], ['Requires', threat.precondition]
+    ]) {
+      append(notes, 'dt', label);
+      append(notes, 'dd', value);
+    }
+    return article;
+  }
+
+  function select(key, freeze = false) {
+    const item = elements[key];
+    selected = key;
+    pinned = freeze;
+    picker.value = key;
+    document.getElementById('element-name').textContent = item.title;
+    document.getElementById('mode').textContent = pinned ? 'Pinned' : '';
+    document.getElementById('element-meta').textContent =
+      [item.kind, item.meta, item.boundary].filter(Boolean).join(' / ');
+    document.getElementById('element-review').textContent = item.review;
+    related.replaceChildren();
+    if (item.related.length) append(related, 'span', item.kind === 'Data flow' ? 'Endpoints' : 'Flows');
+    for (const linked of item.related) {
+      const label = elements[linked].threat_key || linked;
+      const button = append(related, 'button', label);
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Inspect ' + elements[linked].title);
+      button.addEventListener('click', () => {
+        select(linked, true);
+        picker.focus({ preventScroll: true });
+      });
+    }
+    const scoped = threats.filter(row => row.element_key === (item.threat_key || key));
+    readout.replaceChildren(...scoped.map(threatCard));
+    if (!scoped.length && item.kind !== 'Logical boundary') {
+      append(readout, 'p', 'No STRIDE scenarios assigned directly to this element.', 'review');
+    }
+    for (const mark of marks) {
+      const active = mark.dataset.element === key;
+      mark.classList.toggle('active', active);
+      if (mark.getAttribute('role') === 'button') {
+        mark.setAttribute('aria-pressed', String(active && pinned));
+      }
+    }
+  }
+
+  for (const [key, element] of Object.entries(elements)) {
+    append(picker, 'option', element.title + (element.kind === 'Logical boundary' ? ' / ' + element.meta : '')).value = key;
+  }
+  for (const mark of marks) {
+    const key = mark.dataset.element;
+    mark.addEventListener('pointerenter', () => { if (!pinned && selected !== key) select(key); });
+    mark.addEventListener('focus', () => { if (!pinned && selected !== key) select(key); });
+    mark.addEventListener('click', () => select(key, !(pinned && selected === key)));
+    mark.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        select(key, !(pinned && selected === key));
+      }
+    });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pinned) select(selected);
+  });
+  picker.addEventListener('change', () => select(picker.value, true));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyMotion() { diagram.dataset.motion = motion.checked ? 'on' : 'off'; }
+  function applyPreference() {
+    motion.checked = !reducedMotion.matches;
+    applyMotion();
+  }
+  reducedMotion.addEventListener('change', applyPreference);
+  motion.addEventListener('change', applyMotion);
+  applyPreference();
+  select(selected);
+</script>
+</body>
+</html>

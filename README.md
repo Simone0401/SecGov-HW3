@@ -1,29 +1,46 @@
-# HW3 · Task 1 — ACME Retail system model
+# HW3 · ACME Retail threat model
 
-**Argento Simone** · Individual submission
+**Argento Simone** · Tasks 1 and 2
 
-Run the following commands from `Homeworks/H3`. The loader, matrix and checks use the Python standard library. The DFD renderer uses Pillow 12.3.0.
+**Christian Capitani** · Task 3
+
+Run the commands below from `Homeworks/H3`. The core analysis uses the Python standard library. The DFD renderer uses Pillow 12.3.0. The heatmap and risk graph use Matplotlib 3.10.8.
+
+| Task | Inputs | Scripts | Outputs |
+| --- | --- | --- | --- |
+| 1 · System model | [Shared network configuration](network.json) | [script/task1/](script/task1/) | [output/task1/](output/task1/) |
+| 2 · STRIDE | [Shared network configuration](network.json) and [Task 1 system model](output/task1/System_Model.json) | [script/task2/](script/task2/) | [output/task2/](output/task2/) |
+| 3 · Mapping | [NVD snapshot and scenario review](data/task3/) and three pinned MITRE catalogues | [mapper.py](script/mapper.py) | [output/task3/](output/task3/) |
+
+The shared input is kept at the project root. Task 2 checks that the Task 1 graph still matches that input.
+
+## Task 1 · System model
 
 ```bash
 python3 -m pip install Pillow==12.3.0
-python3 script/loader.py
-python3 script/dfd_level1.py
-python3 script/reachability.py
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test -v
+python3 script/task1/loader.py
+python3 script/task1/dfd_level1.py
+python3 script/task1/reachability.py
 ```
 
-| File | Purpose |
-| --- | --- |
-| [Task 1 report](output/Task_1_System_Model.pdf) | Security goals, model decisions, assumptions and diagrams |
-| [System model](output/System_Model.json) | Graph of zone membership, host services and declared data flows |
-| [Level 0](output/DFD_Level_0.png) | Overview of the ten declared flows. The drawing is editable in diagrams.net via [DFD_Level_0.drawio](output/DFD_Level_0.drawio). |
-| [Level 1](output/DFD_Level_1.png) | Generated view with logical firewall markers. Editable in [DFD_Level_1.drawio](output/DFD_Level_1.drawio). |
-| [Context diagram](output/DFD_Context.png) | Optional view of the three flows that enter ACME from the Internet |
-| [Reachability matrix](output/Reachability_Matrix.html) | Open locally in a browser. Hover over a cell, tap it or select it with the keyboard to read its rules and ports. |
+- [Task 1 report](output/task1/Task_1_System_Model.pdf) covers the security goals, assumptions and diagrams.
+- [System model](output/task1/System_Model.json) contains the graph of zones, hosts, services and declared flows.
+- [Level 0](output/task1/DFD_Level_0.png) and [Level 1](output/task1/DFD_Level_1.png) show the ten declared flows. The editable files are [DFD_Level_0.drawio](output/task1/DFD_Level_0.drawio) and [DFD_Level_1.drawio](output/task1/DFD_Level_1.drawio). The [context diagram](output/task1/DFD_Context.png) shows the three external flows.
+- [Reachability matrix](output/task1/Reachability_Matrix.html) opens locally in a browser. Hover over a cell, tap it or select it with the keyboard to read its rules and ports.
 
-The matrix uses the directional policy in `network.firewall_rules`. Port numbers come from each rule’s `ports` field. A blank cell means no explicit allow rule matches. A diagonal 1 represents the host itself. This is a policy model. A permitted port may have no listening service.
+The matrix reads ports from `network.firewall_rules`. A blank cell means no explicit allow rule matches. A diagonal 1 represents the host itself. This is a policy model. A permitted port may have no listening service. The Level 1 renderer keeps fixed page coordinates for the supplied hosts and derives flows and firewall markers from the configuration. If new endpoints are added, it reports which ones need coordinates.
 
-The supplied `network.json` is the input in all three commands. The renderer uses fixed page coordinates for the supplied hosts and computes the flows and firewall markers from the input. If new flow endpoints are added, the renderer reports which ones need page coordinates. The editable L0 is a separate file and the generation commands leave it in place.
+## Task 2 · STRIDE
+
+```bash
+python3 -m script.task2.stride
+python3 -m script.task2.stride_view
+```
+
+- [Interactive STRIDE explorer](output/task2/STRIDE_DFD.html) opens offline. Hover over a Level 1 element to see its threats and evidence. Click to pin the selection and press Escape to release it. Dashed arrows show direction. F5–F7 stay still because the destination SSH service is unverified.
+- [Threat table](output/task2/STRIDE_Threats.csv) gives a concrete ACME example in the `description` column, with the security property, boundary, evidence and precondition.
+- [DFD coverage](output/task2/DFD_Coverage.csv) records the elements reviewed and any gaps that limit the analysis.
+- [Task 2 report](output/task2/Task_2_STRIDE.pdf) explains the scope and the five priority threats.
 
 ## Task 3 · Mapping to attack libraries
 
@@ -47,3 +64,10 @@ The inputs are ATT&CK Enterprise STIX 2.1 v20.1, CAPEC 3.9, CWE 5.0 and the vers
 | [ATT&CK tactic heatmap](output/task3/ATTACK_Tactic_Heatmap.png) and [counts](output/task3/ATTACK_Tactics.csv) | Distinct techniques for CVEs alone and for all findings |
 
 Build the [LaTeX report](report/task3.tex) from the repository root with `latexmk -pdf -outdir=/tmp report/task3.tex` after regenerating the heatmap.
+
+
+## Sanity checks
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test -v
+```

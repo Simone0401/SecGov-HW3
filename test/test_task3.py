@@ -7,7 +7,7 @@ import unittest
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "script"))
 
-from loader import load_network
+from task1.loader import load_network
 from mapper import Catalogues, cve_coverage, mapping_row, read_json, tactic_counts
 
 

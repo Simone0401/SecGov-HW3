@@ -6,7 +6,7 @@ import unittest
 from xml.etree import ElementTree
 
 BASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BASE / "script"))
+sys.path.insert(0, str(BASE / "script" / "task1"))
 
 from loader import ModelError, load_network, system_graph, validate
 from reachability import generate
@@ -65,7 +65,7 @@ class SystemModelTests(unittest.TestCase):
     def test_dfd_has_all_flows_and_only_l1_has_firewall_symbols(self):
         for level in (0, 1):
             with self.subTest(level=level):
-                drawing = ElementTree.parse(BASE / "output" / f"DFD_Level_{level}.drawio")
+                drawing = ElementTree.parse(BASE / "output" / "task1" / f"DFD_Level_{level}.drawio")
                 cells = {cell.get("id"): cell for cell in drawing.findall(".//mxCell")}
                 for flow in self.data["network"]["data_flows"]:
                     edge = cells[flow["id"]]

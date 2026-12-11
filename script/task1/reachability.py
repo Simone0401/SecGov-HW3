@@ -2,7 +2,7 @@
 from html import escape
 from itertools import groupby
 
-from loader import BASE, ModelError, load_network
+from loader import BASE, ModelError, load_network, matching_rules
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,14 +79,12 @@ def generate(network):
 
     def entry(src, dst):
         details = []
-        for i, rule in enumerate(rules, 1):
-            if (rule["src_zone"] in ("*", src[0]) and rule["src_host"] in ("*", src[1])
-                and rule["dst_zone"] in ("*", dst[0]) and rule["dst_host"] in ("*", dst[1])):
-                ports = sorted({p for p in rule["ports"] if p > 0})
-                if ports:
-                    details.append(f"R{i:02} · ALLOW · {rule['src_zone']}/{rule['src_host']} → "
-                                   f"{rule['dst_zone']}/{rule['dst_host']} · "
-                                   f"{'Port' if len(ports)==1 else 'Ports'} {', '.join(map(str, ports))}")
+        for i, rule in matching_rules(rules, src, dst):
+            ports = sorted({p for p in rule["ports"] if p > 0})
+            if ports:
+                details.append(f"R{i:02} · ALLOW · {rule['src_zone']}/{rule['src_host']} → "
+                               f"{rule['dst_zone']}/{rule['dst_host']} · "
+                               f"{'Port' if len(ports)==1 else 'Ports'} {', '.join(map(str, ports))}")
         if src == dst:
             details.insert(0, "Same host. The diagonal is 1 by convention.")
         if details:
@@ -124,7 +122,7 @@ def generate(network):
 if __name__ == "__main__":
     try:
         data = load_network()
-        out = BASE / "output"
+        out = BASE / "output" / "task1"
         out.mkdir(exist_ok=True)
         (out / "Reachability_Matrix.html").write_text(generate(data["network"]), encoding="utf-8")
     except (ModelError, OSError) as error:

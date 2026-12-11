@@ -1,14 +1,12 @@
 """Render ACME's declared application flows in the Level 1 DFD (Python + Pillow)."""
-from pathlib import Path
 import math
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
 
-from loader import EXTERNAL, ModelError, load_network
+from loader import BASE, EXTERNAL, ModelError, load_network
 
-BASE = Path(__file__).resolve().parents[1]
-OUT = BASE / "output"
+OUT = BASE / "output" / "task1"
 W, H, SCALE = 1620, 770, 2
 INK, BLUE, GREY = "#1D2934", "#34596C", "#53616B"
 SIZE = (210, 78)

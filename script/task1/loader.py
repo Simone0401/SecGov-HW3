@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[2]
 EXTERNAL = {"ext-customer": "E1  Customer", "ext-partner": "E2  Business partner",
             "ext-employee": "E3  Remote employee"}
 PRIVILEGES = {"none", "user", "root"}
@@ -143,6 +143,15 @@ def load_network(path=BASE / "network.json"):
         raise ModelError(f"{path}:{error.lineno}:{error.colno}: {error.msg}") from error
 
 
+def matching_rules(rules, source, destination):
+    """Yield rule numbers and rules for a directional pair of (zone, host) tuples."""
+    for number, rule in enumerate(rules, 1):
+        if (rule["src_zone"] in ("*", source[0]) and rule["src_host"] in ("*", source[1])
+            and rule["dst_zone"] in ("*", destination[0])
+            and rule["dst_host"] in ("*", destination[1])):
+            yield number, rule
+
+
 def system_graph(network):
     nodes, edges = [], []
     for zone in network["zones"]:
@@ -166,7 +175,7 @@ def system_graph(network):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path, default=BASE / "network.json")
-    parser.add_argument("--output", type=Path, default=BASE / "output" / "System_Model.json")
+    parser.add_argument("--output", type=Path, default=BASE / "output" / "task1" / "System_Model.json")
     args = parser.parse_args()
     try:
         data = load_network(args.input)

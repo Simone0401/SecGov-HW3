@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\hypersetup{pdftitle={ACME Retail Ltd. | HW3 Task 2},pdfauthor={Argento Simone}}
+\begin{document}
+{\Large\bfseries ACME Retail Ltd.\par}
+{\large HW3 Threat Modeling --- Task 2: Threat Elicitation\par}
+Argento Simone \hfill Security Governance, AY 2026--27
+
+\section{Scope and method}
+The review covers 23 elements in the Level 1 DFD and records 24 scenarios across all six STRIDE categories. For threats that depend on a connection, I checked the listed destination service and the directional firewall rule. Each row gives a concrete example for ACME and states the conditions it depends on.
+
+F5--F7 remain open: the firewall permits port 22, while the database inventory lists no SSH service. I excluded threats specific to those transfers pending verification. Backup copies listed on H18 remain in scope. The domain controller remains relevant to G2 and appears in the asset inventory. None of the declared DFD flows use it.
+
+\section{Five priorities}
+I prioritized these scenarios by business impact and the evidence that the affected service or flow is exposed. The order is qualitative.
+
+\textbf{1. Customer records exposed (ST-H20-I).}
+The customer database holds personal data and payment tokens (G1). The firewall permits MySQL on port 3306 from the application server, and the database inventory lists that service. Disclosure becomes feasible if a database session on a permitted connection has excessive read access. Review database grants and limit the application account to the records it needs.
+
+\textbf{2. VPN access exceeds the assigned scope (ST-H04-E).}
+Remote employees connect to H04 through F9 on HTTPS/443. A separate rule permits connections from H04 to the corporate network. A VPN session could reach resources outside the user's role if VPN authorization and downstream controls fail to enforce that role. Verify role-based route and service restrictions with representative accounts.
+
+\textbf{3. Order requests altered in transit (ST-F2-T).}
+F2 crosses from H01 in the DMZ to H17 in the server zone over HTTP/8080. The destination service and rule both match. If the connection lacks integrity protection and someone can alter its traffic, H17 could receive a different order quantity from the one the customer submitted. Verify the protection of the backend channel and the application's validation of transactions.
+
+\textbf{4. Public checkout becomes unavailable (ST-H01-F1-D).}
+The public firewall allows HTTPS/443 to the web shop on F1. Traffic beyond the service's capacity or limits could prevent customers from placing orders. Check capacity under peak load and verify that ingress traffic controls protect checkout.
+
+\textbf{5. Partner files disclosed in transit (ST-F8-I).}
+F8 carries partner files from the Internet to the DMZ. The destination lists FTP and the firewall permits port 21. Files could be read by a party able to observe the connection if the transfer uses plain FTP without a protected channel. Verify the transport configuration and require encrypted file transfer.
+
+\small
+\textbf{Sources.} ACME Retail network configuration v1.0, Task 1 system model and Level 1 DFD, HW3 instructions slide 7.
+
+\textbf{Use of AI.} AI assistance was used to implement and check the STRIDE rules and draft the discussion.
+\end{document}
