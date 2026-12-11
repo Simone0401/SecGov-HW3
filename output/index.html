@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HW3 results · ACME Retail</title>
+<style>
+  :root { color-scheme: light; --ink: #1d2b33; --muted: #4a6069; --line: #cdd9dc; --accent: #145e55; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f9fa; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 76rem; margin: auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+  h1, h2 { line-height: 1.2; margin-bottom: .6rem; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); }
+  h2 { font-size: 1.3rem; margin-top: 2rem; }
+  p { max-width: 76ch; }
+  a { color: var(--accent); text-underline-offset: .15em; }
+  a:hover { color: #0c403a; }
+  :focus-visible { outline: 2px solid #185a8b; outline-offset: 3px; }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; }
+  nav, .links, .status { color: var(--muted); font-size: .9rem; }
+  section { scroll-margin-top: 1rem; }
+  .table { overflow-x: auto; border: 1px solid var(--line); background: white; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: .65rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { background: #eaf1f2; font-weight: 650; }
+  tbody tr:nth-child(even) { background: #fbfcfc; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td:empty::after { content: "—"; color: var(--muted); }
+  tbody th { min-width: 7rem; }
+  td:last-child { min-width: 10rem; }
+  .number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .short { white-space: nowrap; }
+  details { margin-top: .35rem; }
+  summary { cursor: pointer; color: var(--accent); }
+  dl { margin: .45rem 0; }
+  dd { margin: 0 0 .45rem; overflow-wrap: anywhere; }
+  dt { font-weight: 650; }
+  .filter { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: .85rem 0; }
+  label { display: grid; gap: .2rem; font-size: .9rem; }
+  input, select { font: inherit; max-width: 100%; padding: .35rem .5rem; border: 1px solid #91a7ad; background: white; color: var(--ink); }
+  .status { margin: 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { th, td { padding: .5rem; } }
+  @media print { .filter, nav { display: none; } body { background: white; } }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Review pages"></nav>
+<h1>HW3 results</h1>
+<p>Open any result below in your browser. The pages work offline.</p><dl><dt><a href="HW3_ACME_Retail.pdf">Report PDF</a></dt><dd>Scope, five tasks, findings and decisions.</dd><dt><a href="task1/Reachability_Matrix.html">Firewall reachability</a></dt><dd>Hover over a cell or use the keyboard to read its rules and ports.</dd><dt><a href="task2/STRIDE_DFD.html">STRIDE DFD</a></dt><dd>Hover over an element to read the assessment and examples. Click to keep it selected.</dd><dt><a href="task3/Attack_Library_Review.html">Attack-library mapping</a></dt><dd>Search decisions by asset or finding and read why a CVE was left open.</dd><dt><a href="task4/Attack_Graph_Explorer.html">Risk graph</a></dt><dd>Select a scenario and goal to inspect paths and scores.</dd><dt><a href="task5/Mitigation_Comparison.html">Mitigation comparison</a></dt><dd>Compare the two budgets, critical controls and sensitivity runs.</dd><dt><a href="task5/Residual_STRIDE.html">Residual risk</a></dt><dd>Read the proposed treatment and verification evidence for each threat.</dd></dl>
+</main>
+<script>
+for (const filter of document.querySelectorAll('.filter')) {
+  const section = filter.closest('section');
+  const input = filter.querySelector('input');
+  const select = filter.querySelector('select');
+  const rows = [...section.querySelectorAll('tbody tr')];
+  const status = filter.querySelector('[role=status]');
+  function update() {
+    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const row of rows) {
+      const text = row.textContent.toLowerCase();
+      const matches = !select || !select.value || select.value === row.dataset.category;
+      row.hidden = !matches || !terms.every(term => text.includes(term));
+      shown += Number(!row.hidden);
+    }
+    status.textContent = shown ? shown + ' of ' + rows.length + ' rows' : 'No matching rows';
+  }
+  input.addEventListener('input', update);
+  select?.addEventListener('change', update);
+  update();
+}
+</script>
+</body>
+</html>

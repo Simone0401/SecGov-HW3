@@ -1,15 +1,47 @@
 # HW3 · ACME Retail threat model
 
-Argento Simone is responsible for Tasks 1, 2, 4 and 5 and the final report. Christian Capitani prepared the Task 3 mapping.
+Argento Simone and Christian Capitani worked together on the analysis. The opening section of the [report](output/HW3_ACME_Retail.pdf) gives the responsibilities for each task.
 
-- [Report PDF](output/HW3_ACME_Retail.pdf)
-- [Firewall reachability matrix](output/task1/Reachability_Matrix.html) · Hover over a cell or use the keyboard to read its allow rules and ports.
-- [Interactive STRIDE DFD](output/task2/STRIDE_DFD.html) · Hover over a diagram element to read its STRIDE assessment and checks. Click to keep the panel open. Press Escape to release it.
-- [Risk graph explorer](output/task4/Attack_Graph_Explorer.html) · Select a starting condition and goal, then choose a path to inspect its MTAO, likelihood, impact and risk. The graph highlights up to three paths for the current selection.
+## Submission layout
 
-Open the HTML files in any recent browser after cloning or downloading the repository. They run offline. The Level 0 PNG is an AI-assisted functional draft. The assignment's manual export is pending.
+- [output/](output/) contains the single submission PDF and the results for each task.
+- [script/](script/) contains LOADER, STRIDE, MAPPER, AG and MITIGATE.
+- [test/](test/) contains the sanity tests.
+- This README explains how to open the results and reproduce the project.
+
+## Read the results
+
+Download or clone the full repository. Open [output/index.html](output/index.html) in a browser to read the [report PDF](output/HW3_ACME_Retail.pdf) and browse the results. The HTML pages run offline and open directly from disk.
+
+<details>
+<summary>Follow the links from inside the PDF in Firefox</summary>
+
+Firefox's PDF viewer disables the relative HTML links when the PDF is opened directly from disk. The browser views themselves work from the results index. [Mozilla's issue report](https://bugzilla.mozilla.org/show_bug.cgi?id=1678914)
+
+To follow links from within the PDF, run this from the HW3 checkout with Python 3. It serves only the output folder on this computer and works offline.
+
+~~~bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory output
+~~~
+
+Open the [local PDF](http://127.0.0.1:8765/HW3_ACME_Retail.pdf) in Firefox. Keep the terminal open while reading. Press Ctrl+C there to stop the server.
+
+</details>
+
+| What to inspect | Browser view |
+| --- | --- |
+| Which rule and port allow a connection | [Firewall reachability](output/task1/Reachability_Matrix.html) · Hover over a cell or focus it with the keyboard. |
+| How a threat applies to a DFD element | [Interactive STRIDE DFD](output/task2/STRIDE_DFD.html) · Hover for the assessment and examples. Click to keep the selection open. |
+| Why a finding was mapped or a CVE left open | [Attack-library mapping](output/task3/Attack_Library_Review.html) · Search by CVE, host or technique and expand supporting evidence. |
+| Which paths qualify for an attacker goal | [Risk graph](output/task4/Attack_Graph_Explorer.html) · Filter by starting condition and goal, then select a path to inspect its metrics. |
+| How the two budgets compare | [Mitigation comparison](output/task5/Mitigation_Comparison.html) · Compare the baseline, the portfolios, the critical findings and the sensitivity runs. |
+| Which threats still need treatment | [Residual risk](output/task5/Residual_STRIDE.html) · Read the response, responsible role and evidence to check for each threat. |
+
+The Level 0 PNG is an AI-assisted functional draft. The assignment's manual export is pending.
 
 ## Reproduce the results
+
+The commands below regenerate the diagrams, threat assessments, mappings, goal paths and mitigation comparisons from the project data. They also regenerate the browser views, run the sanity tests and rebuild the PDF. You can run MITIGATE separately to evaluate a different subset of the supplied measures.
 
 Run from the root of the HW3 checkout, where **network.json** is located. Use Python 3.14, curl for the first catalogue download, and TeX Live with latexmk and pdflatex to rebuild the PDF. The build was verified with Python 3.14.6, Pillow 13.0.0, Matplotlib 3.10.8 and TeX Live 2024.
 
@@ -39,6 +71,7 @@ python -B -m script.task4.ag
 python -B -m script.task4.risk_view
 
 python -B -m script.task5.mitigate
+python -B -m script.review_views
 python -B -m unittest discover -s test -v
 ~~~
 
@@ -55,15 +88,42 @@ cp "$hw3_report/hw3.pdf" output/HW3_ACME_Retail.pdf
 
 ## Inputs and outputs by task
 
-| Task | Inputs and scripts | Outputs and checks |
+| Task | Inputs and scripts | Supporting files |
 | --- | --- | --- |
 | 1 · System model | [Network configuration](network.json), [functional DFD design](data/task1/dfd_design.json), [LOADER and renderer](script/task1/) | [Context](output/task1/DFD_Context.png), [Level 0 draft](output/task1/DFD_Level_0.png), [editable Level 0](output/task1/DFD_Level_0.drawio), [Level 1](output/task1/DFD_Level_1.png), [system graph](output/task1/System_Model.json), [Level 1 model](output/task1/DFD_Model.json) and [reachability](output/task1/Reachability_Matrix.html). Tests verify flow direction and balancing across the diagrams. |
-| 2 · Elicitation | Level 1 model and [STRIDE](script/task2/) | [Six-category assessment](output/task2/STRIDE_Matrix.csv) with *# Checks* for each X, [threat scenarios](output/task2/STRIDE_Threats.csv), and [coverage](output/task2/DFD_Coverage.csv). The report discusses the five priority scenarios. |
-| 3 · Mapping | [NVD snapshot and scenario review](data/task3/), [MAPPER](script/task3/) and [pinned catalogue notes](README_TASK3.md) | [Mapping](output/task3/Attack_Library_Mapping.csv), [mapped and unmapped CVEs](output/task3/CVE_Coverage.csv) and [ATT&CK heatmap](output/task3/ATTACK_Tactic_Heatmap.png). |
-| 4 · Risk | [Finding conditions and CVSS snapshot](data/task4/), [AG](script/task4/) | [Full graph](output/task4/Full_Control_Graph.png), [goal graph](output/task4/Attack_Graph.png), [reviewed assumptions](output/task4/Model_Assumptions.csv), [ranked paths](output/task4/Paths.csv) and [counts, timings and scores](output/task4/Goal_Risk.csv). |
-| 5 · Mitigations | Risk model, mitigation catalogue in network.json, [residual review](data/task5/) and [MITIGATE](script/task5/) | [Budget comparison](output/task5/Budget_Comparison.csv), [results by scenario](output/task5/Budget_By_Scenario.csv), [critical controls](output/task5/Critical_Controls.csv), [sensitivity](output/task5/Sensitivity.csv), [service continuity](output/task5/Flow_Compatibility.csv) and [residual scenarios](output/task5/Residual_STRIDE.csv). |
+| 2 · Elicitation | Level 1 model and [STRIDE](script/task2/) | [Task 2 outputs](output/task2/) |
+| 3 · Mapping | [NVD snapshot and scenario review](data/task3/), [MAPPER](script/task3/) and [pinned catalogue notes](README_TASK3.md) | [Task 3 outputs](output/task3/) and [ATT&CK heatmap](output/task3/ATTACK_Tactic_Heatmap.png) |
+| 4 · Risk | [Finding conditions and CVSS snapshot](data/task4/), [AG](script/task4/) | [Full graph](output/task4/Full_Control_Graph.png), [goal graph](output/task4/Attack_Graph.png) and [Task 4 outputs](output/task4/) |
+| 5 · Mitigations | Risk model, mitigation catalogue in network.json, [residual review](data/task5/) and [MITIGATE](script/task5/) | [Task 5 outputs](output/task5/) |
 
 The [assignment](3-multi-step-HW.pdf) lists task requirements on slides 6–10 and the submission format on slides 11–12. The report uses the DFD notation and decomposition from the course slides *Introduction to Threat Modelling* and the elicitation approach from *STRIDE, Attack Trees and Attack Libraries*. The reachability layout and risk calculation reference [Attack Graphs](3-multi-step.pdf), slides 26 and 66–68. The report lists data sources and software versions.
+
+<details>
+<summary>What each CSV contains</summary>
+
+The CSVs are the underlying tables. Use them to verify a row or reuse the data in a spreadsheet.
+
+| File | One row means |
+| --- | --- |
+| [STRIDE_Matrix.csv](output/task2/STRIDE_Matrix.csv) | One DFD element, its six STRIDE marks and reasons, and the examples in *# Checks*. |
+| [STRIDE_Threats.csv](output/task2/STRIDE_Threats.csv) | One plausible threat, including its conditions, evidence and business example. |
+| [DFD_Coverage.csv](output/task2/DFD_Coverage.csv) | One element covered by the review, with its description and, for flows, the evidence status. |
+| [Attack_Library_Mapping.csv](output/task3/Attack_Library_Mapping.csv) | One host finding and the catalogue decision, including alternatives and sources. |
+| [CVE_Coverage.csv](output/task3/CVE_Coverage.csv) | One distinct CVE, its mapped occurrences and any reason it remained open. |
+| [ATTACK_Tactics.csv](output/task3/ATTACK_Tactics.csv) | One ATT&CK tactic, with counts and IDs of the distinct techniques behind the heatmap. |
+| [Paths.csv](output/task4/Paths.csv) | One qualifying path, its sequence of states and the four risk metrics. |
+| [Goal_Risk.csv](output/task4/Goal_Risk.csv) | One scenario and goal, with path count, maximum risk and enumeration time. |
+| [Model_Assumptions.csv](output/task4/Model_Assumptions.csv) | One reviewed finding or trust condition, with required access, resulting capability and inclusion decision. |
+| [Budget_Comparison.csv](output/task5/Budget_Comparison.csv) | One baseline or budget/algorithm result, including spent amount, measures, risk and surviving paths. |
+| [Budget_By_Scenario.csv](output/task5/Budget_By_Scenario.csv) | One portfolio, scenario and goal, with surviving paths and maximum risk. |
+| [Critical_Controls.csv](output/task5/Critical_Controls.csv) | One transition or grouped finding, with the number of paths its removal would break. |
+| [Single_Mitigation_Effects.csv](output/task5/Single_Mitigation_Effects.csv) | One measure applied on its own, with cost and changes in paths and risk. |
+| [Sensitivity.csv](output/task5/Sensitivity.csv) | One changed assumption or goal threshold and the resulting scores and counts. |
+| [Search_Time.csv](output/task5/Search_Time.csv) | One budget and the measured greedy and exact search times, with the exact search size. |
+| [Residual_STRIDE.csv](output/task5/Residual_STRIDE.csv) | One STRIDE scenario, its residual treatment, owner role and verification evidence. |
+| [Flow_Compatibility.csv](output/task5/Flow_Compatibility.csv) | One proposed measure and the legitimate flows or service checks to review before deployment. |
+
+</details>
 
 ### Inspect a specific portfolio
 

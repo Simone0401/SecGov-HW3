@@ -38,6 +38,8 @@ Il tag STRIDE segue la proprietà direttamente coinvolta nel caso specifico. L'a
 
 ## Come leggere i risultati
 
+La pagina HTML permette di cercare una CVE, un host o una tecnica, filtrare le decisioni e aprire le fonti della singola riga. La sezione sulla copertura mostra anche i motivi dei casi rimasti aperti. [Mapping e copertura nel browser](output/task3/Attack_Library_Review.html)
+
 | Artefatto | Cosa contiene |
 | --- | --- |
 | [Attack_Library_Mapping.csv](output/task3/Attack_Library_Mapping.csv) | 26 righe di inventario, una per ciascuna delle 24 associazioni host–CVE e delle due misconfigurazioni. È il punto di partenza per verificare una decisione sulla singola voce. |
@@ -45,7 +47,7 @@ Il tag STRIDE segue la proprietà direttamente coinvolta nel caso specifico. L'a
 | [ATTACK_Tactics.csv](output/task3/ATTACK_Tactics.csv) e [heatmap](output/task3/ATTACK_Tactic_Heatmap.png) | Conteggio e identificatori delle tecniche distinte per ciascuna delle 15 tattiche Enterprise, da Reconnaissance a Impact. |
 | [Relazione HW3](output/HW3_ACME_Retail.pdf) | La sezione Task 3 riporta decisioni, copertura, casi aperti, regola STRIDE, heatmap e fonti. |
 
-Per verificare le quattro CVE aperte, filtrare `status=unmapped` nel CSV di copertura. Per **CVE-2011-2523** l'inventario indica una versione FTP, mentre NVD circoscrive il caso a una specifica distribuzione alterata. Per **CVE-2012-2122** il pattern CAPEC-115 è pertinente all'aggiramento dell'autenticazione, ma il suo riferimento T1548 descrive meccanismi di elevazione dei privilegi e la voce riguarda il login al database. Per **CVE-2018-7600** e **CVE-2022-22965** i riferimenti diretti portano a comportamenti diversi da quelli documentati e la policy di ACME non elenca regole di ingresso per i servizi interessati. [Copertura e motivazioni](output/task3/CVE_Coverage.csv)
+Per verificare le quattro CVE aperte, selezionare **Unmapped** nella sezione *CVE coverage*. Per **CVE-2011-2523** l'inventario indica una versione FTP, mentre NVD circoscrive il caso a una specifica distribuzione alterata. Per **CVE-2012-2122** il pattern CAPEC-115 è pertinente all'aggiramento dell'autenticazione, ma il suo riferimento T1548 descrive meccanismi di elevazione dei privilegi e la voce riguarda il login al database. Per **CVE-2018-7600** e **CVE-2022-22965** i riferimenti diretti portano a comportamenti diversi da quelli documentati e la policy di ACME non elenca regole di ingresso per i servizi interessati. [Copertura e motivazioni](output/task3/Attack_Library_Review.html#coverage)
 
 La heatmap ha una colonna per le sole CVE e una che include anche MC1 e MC2. Conta l'ID di ogni tecnica una volta per tattica, anche quando compare su più host. Le nove occorrenze associate a T1210, per esempio, valgono **1** nella riga *Lateral Movement*. Una tecnica può comparire in più tattiche se così la classifica il bundle. Nel complesso le CVE rappresentano **5 tecniche distinte**, che diventano **7** includendo le misconfigurazioni. Uno zero indica che nessuna tecnica selezionata è associata alla tattica. [Dati della heatmap](output/task3/ATTACK_Tactics.csv)
 

@@ -25,7 +25,7 @@ td:focus-visible{outline:2px solid #132c48;outline-offset:-2px}th.mark{backgroun
 </style></head><body><main>
 <h1>ACME Retail Ltd. | Reachability matrix</h1>
 <p>Read from the source on the left to the destination at the top. A 1 means the firewall permits a direct connection on at least one port. Along the diagonal, 1 means the host itself. EXT stands for the Internet.</p>
-<p class="controls">Hover over any cell to read its firewall rules and ports above the grid. Tap a cell on a touchscreen. With the keyboard, press Tab to enter the grid and use the arrow keys.</p>
+<p class="controls"><a href="../index.html">All results</a> · Hover over any cell to read its firewall rules and ports above the grid. Tap a cell on a touchscreen. With the keyboard, press Tab to enter the grid and use the arrow keys.</p>
 <div id="inspector" role="status" aria-live="polite" aria-atomic="true"><div id="pair">Firewall rule</div><div id="rule">Choose a source and destination in the matrix.</div></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Scrollable reachability matrix"><table aria-label="Direct reachability by source and destination"><thead><tr><th class="corner" rowspan="2" colspan="2">Source ↓ / Destination →</th>"""
 

@@ -10,6 +10,7 @@
 \graphicspath{{output/task1/}{output/task3/}{output/task4/}}
 \hypersetup{pdftitle={ACME Retail | HW3 Threat Modelling},pdfauthor={Argento Simone and Christian Capitani}}
 \input{hw3_results.tex}
+\newcommand{\resultlink}[2]{\href{./#1}{\underline{#2}}}
 
 \begin{document}
 \begin{center}
@@ -23,18 +24,31 @@
 \end{center}
 
 \section{Group members and contributions}
-\textbf{Argento Simone} is responsible for the system model, STRIDE review, risk analysis, mitigation comparison and final report.
+We worked together on the analysis. The table identifies the lead for each part of the submission.
 
-\textbf{Christian Capitani} prepared the Task 3 mapping, including the review of catalogue candidates, CVE coverage and the ATT\&CK heatmap.
+{\small
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}XX@{}}
+\toprule Task & Argento Simone & Christian Capitani\\\midrule
+1. System model & Loader, DFDs and security goals & Firewall reachability and policy evidence\\
+2. STRIDE & Elicitation rules and assessment matrix & STRIDE examples and review of the five priority threats\\
+3. Mapping & Consistency with ACME's DFD and STRIDE results & CWE, CAPEC and ATT\&CK mappings, coverage and heatmap\\
+4. Risk & MultiGraph, path enumeration and scoring & Review of privilege and trust assumptions\\
+5. Mitigations & Greedy and exact budget comparison & Residual risk treatment and service continuity checks\\
+\bottomrule
+\end{tabularx}
+}
 
-Generative AI assisted with the DFD drafts, scripts, checks and report editing. The repository includes an editable AI-assisted Level 0 draft. The manual Level 0 required by the assignment still needs the author's hand-drawn or manually laid out export.
+Generative AI assisted with the DFD drafts, scripts, checks and report editing. The editable Level 0 is an AI-assisted draft. The author still needs to draw the manual version.
 
 \section{Project repository}
 \url{https://github.com/Simone0401/SecGov-HW3}
 
-The README links the DFDs, reachability matrix, STRIDE and risk explorers. It gives the commands to run the five task scripts, check the outputs and compile this report. The revision is on \texttt{hw3/revisione-consegna}.
+Open \texttt{output/index.html} for the \resultlink{index.html}{browser results}. In Firefox, open this PDF over local HTTP to follow its links. The README gives the command and the build steps. The revision is on \texttt{hw3/revisione-consegna}.
 
+{\small
+\setlength{\parskip}{0pt}
 \tableofcontents
+}
 \clearpage
 
 \section{Task 1. System model}
@@ -53,7 +67,7 @@ Checkout & Preserve order integrity and availability. Quantity changes cause inc
 \bottomrule
 \end{tabularx}
 
-Reachability follows the layout in \textit{Attack Graphs}, slide 26. Read source hosts by row and destinations by column. We assume default deny where no rule matches, including within a zone. The diagonal marks identity. Hover over a cell or give it keyboard focus to see the matching rules and ports. R07 allows H01 to reach H17 on 8080. The reverse cell is blank.
+Reachability follows the layout in \textit{Attack Graphs}, slide 26. Read source hosts by row and destinations by column. We assume default deny where no rule matches, including within a zone. The diagonal marks identity. R07 allows H01 to reach H17 on 8080. The reverse cell is blank. Hover over either cell or give it keyboard focus in the \resultlink{task1/Reachability_Matrix.html}{reachability matrix}.
 
 F5--F7 illustrate the limits of policy evidence. The declared protocol is SSH and a rule allows port 22, but none of the three target DB hosts lists SSH. The diagram retains the declared direction and marks the services as unverified. The assignment's overview labels the DB zone as fully patched. For per-host conclusions, we use the detailed inventory, which lists findings on H20 and H21 and none on H22.
 
@@ -93,7 +107,7 @@ ST-F8-I & The partner receiver lists FTP and the firewall permits it on F8. If i
 \bottomrule
 \end{tabularx}
 
-The service and policy evidence place these flows in scope. The consequence and the remaining conditions determine priority. H13 has a separate role in G2 through the inventory and the trust relationships. The DFD scope gives no listed business exchange to H13. In the interactive DFD, hover to inspect all six evaluations for an element, or click to keep the panel open. Animated arrows mark declared flows with a listed service and a matching rule.
+The service and policy evidence place these flows in scope. The consequence and the remaining conditions determine priority. H13 has a separate role in G2 through the inventory and the trust relationships. The DFD scope gives no listed business exchange to H13. In the \resultlink{task2/STRIDE_DFD.html}{STRIDE explorer}, hover to inspect an element or click to keep the panel open. Animated arrows mark declared flows with a listed service and a matching rule.
 
 \clearpage
 \section{Task 3. Mapping to attack libraries}
@@ -118,7 +132,7 @@ CVE-2022-22965 & Candidate references cover artefact concealment. Deployment pre
 \small Figure 4. Distinct techniques per tactic in ATT\&CK Enterprise v20.1.
 \end{center}
 
-The CVE mappings represent five distinct techniques. The configuration findings bring that total to seven. The heatmap counts each technique once in a tactic, even if several hosts share that technique.
+The CVE mappings represent five distinct techniques. The configuration findings bring that total to seven. The heatmap counts each technique once in a tactic, even if several hosts share that technique. See \resultlink{task3/Attack_Library_Review.html}{mapping decisions and CVE coverage}.
 
 \clearpage
 \section{Task 4. Attack graph and risk}
@@ -137,7 +151,7 @@ We compute mean time to the attack objective as $t=\sum 1/\lambda$, with $\lambd
 \begin{center}
 \includegraphics[width=.93\linewidth]{Attack_Graph.png}
 
-\small Figure 5. The three highest-ranked paths in the goal-relevant view. The explorer shows the four scores for each path and changes the highlight with the scenario and goal filters.
+\small Figure 5. The three highest-ranked paths in the goal-relevant view. Use the \resultlink{task4/Attack_Graph_Explorer.html}{risk graph explorer} to filter by scenario and goal and inspect the four scores for each path.
 \end{center}
 
 \clearpage
@@ -156,7 +170,9 @@ Paths are shown in goal order. M06 addresses the H17 finding, M07 addresses the 
 
 Removing the H13 finding interrupts 19 of the 23 baseline paths. The most influential individual edges tie at 12 interrupted paths. Several findings share a CVSS base score of 10.0. Patching the public VPN finding alone leaves the goal paths intact in this model, where its reviewed consequence is disclosure. H13 takes priority because it lies on more paths to the goal.
 
-With the conditional Exchange relay disabled, 11 baseline paths remain. Testing G1 at the read threshold gives 28 G1 paths and a maximum risk of 0.870. The selected portfolio removes the goal paths in both sensitivity runs. The residual review still calls for reducing excessive database grants, VPN scope, order channel tampering, checkout overload, partner file exposure and missing audit evidence. It records an owner role and verification evidence for all 27 scenarios. For example, M04 requires a successful partner transfer over SFTP before ACME retires the FTP service on F8.
+With the conditional Exchange relay disabled, 11 baseline paths remain. Testing G1 at the read threshold gives 28 G1 paths and a maximum risk of 0.870. The selected portfolio removes the goal paths in both runs. See the \resultlink{task5/Mitigation_Comparison.html}{budget and sensitivity tables}.
+
+The residual review calls for reducing excessive database grants, VPN scope, order channel tampering, checkout overload, partner file exposure and missing audit evidence. For example, M04 requires a successful partner transfer over SFTP before ACME retires the FTP service on F8. See the \resultlink{task5/Residual_STRIDE.html}{treatments, owner roles and evidence to verify}.
 
 \clearpage
 \section{Data sources and software}
