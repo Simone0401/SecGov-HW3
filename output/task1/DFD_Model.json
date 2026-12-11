@@ -1,0 +1,621 @@
+{
+  "nodes": {
+    "ext-customer": {
+      "name": "Customer",
+      "code": "E1",
+      "kind": "External entity",
+      "zone": "internet",
+      "xy": [
+        135,
+        155
+      ]
+    },
+    "ext-partner": {
+      "name": "Business partner",
+      "code": "E2",
+      "kind": "External entity",
+      "zone": "internet",
+      "xy": [
+        135,
+        575
+      ]
+    },
+    "ext-employee": {
+      "name": "Remote employee",
+      "code": "E3",
+      "kind": "External entity",
+      "zone": "internet",
+      "xy": [
+        135,
+        770
+      ]
+    },
+    "H01": {
+      "name": "Receive orders",
+      "code": "1.1",
+      "kind": "Process",
+      "host": "H01",
+      "zone": "dmz",
+      "parent": "P1",
+      "xy": [
+        510,
+        155
+      ]
+    },
+    "H17": {
+      "name": "Process orders",
+      "code": "1.2",
+      "kind": "Process",
+      "host": "H17",
+      "zone": "server-lan",
+      "parent": "P1",
+      "xy": [
+        875,
+        155
+      ]
+    },
+    "H05": {
+      "name": "Receive partner files",
+      "code": "2.1",
+      "kind": "Process",
+      "host": "H05",
+      "zone": "dmz",
+      "parent": "P2",
+      "xy": [
+        510,
+        575
+      ]
+    },
+    "H04": {
+      "name": "Authorize VPN sessions",
+      "code": "3.1",
+      "kind": "Process",
+      "host": "H04",
+      "zone": "dmz",
+      "parent": "P3",
+      "xy": [
+        510,
+        770
+      ]
+    },
+    "H18": {
+      "name": "Coordinate backups",
+      "code": "4.1",
+      "kind": "Process",
+      "host": "H18",
+      "zone": "server-lan",
+      "parent": "P4",
+      "xy": [
+        875,
+        352
+      ]
+    },
+    "H19": {
+      "name": "Collect metrics",
+      "code": "5.1",
+      "kind": "Process",
+      "host": "H19",
+      "zone": "server-lan",
+      "parent": "P5",
+      "xy": [
+        875,
+        770
+      ]
+    },
+    "H27": {
+      "name": "Present dashboards",
+      "code": "5.2",
+      "kind": "Process",
+      "host": "H27",
+      "zone": "mgmt",
+      "parent": "P5",
+      "xy": [
+        1420,
+        770
+      ]
+    },
+    "H20": {
+      "name": "Serve customer data",
+      "code": "6.1",
+      "kind": "Process",
+      "host": "H20",
+      "zone": "db-zone",
+      "parent": "P6",
+      "xy": [
+        1420,
+        155
+      ]
+    },
+    "H21": {
+      "name": "Serve finance data",
+      "code": "6.2",
+      "kind": "Process",
+      "host": "H21",
+      "zone": "db-zone",
+      "parent": "P6",
+      "xy": [
+        1420,
+        330
+      ]
+    },
+    "H22": {
+      "name": "Serve HR data",
+      "code": "6.3",
+      "kind": "Process",
+      "host": "H22",
+      "zone": "db-zone",
+      "parent": "P6",
+      "xy": [
+        1420,
+        520
+      ]
+    },
+    "S-H05": {
+      "name": "Partner files",
+      "code": "S-H05",
+      "kind": "Data store",
+      "host": "H05",
+      "zone": "dmz",
+      "assets": [
+        "partner-files"
+      ],
+      "xy": [
+        510,
+        675
+      ]
+    },
+    "S-H18": {
+      "name": "Backup copies",
+      "code": "S-H18",
+      "kind": "Data store",
+      "host": "H18",
+      "zone": "server-lan",
+      "assets": [
+        "db-backups"
+      ],
+      "xy": [
+        875,
+        505
+      ]
+    },
+    "S-H19": {
+      "name": "Audit logs",
+      "code": "S-H19",
+      "kind": "Data store",
+      "host": "H19",
+      "zone": "server-lan",
+      "assets": [
+        "audit-logs"
+      ],
+      "xy": [
+        875,
+        900
+      ]
+    },
+    "S-H20": {
+      "name": "Customer records",
+      "code": "S-H20",
+      "kind": "Data store",
+      "host": "H20",
+      "zone": "db-zone",
+      "assets": [
+        "customer-pii",
+        "payment-tokens"
+      ],
+      "xy": [
+        1780,
+        155
+      ]
+    },
+    "S-H21": {
+      "name": "Finance records",
+      "code": "S-H21",
+      "kind": "Data store",
+      "host": "H21",
+      "zone": "db-zone",
+      "assets": [
+        "ledger",
+        "payroll"
+      ],
+      "xy": [
+        1780,
+        330
+      ]
+    },
+    "S-H22": {
+      "name": "HR records",
+      "code": "S-H22",
+      "kind": "Data store",
+      "host": "H22",
+      "zone": "db-zone",
+      "assets": [
+        "hr-records"
+      ],
+      "xy": [
+        1780,
+        520
+      ]
+    },
+    "S-H27": {
+      "name": "Dashboards",
+      "code": "S-H27",
+      "kind": "Data store",
+      "host": "H27",
+      "zone": "mgmt",
+      "assets": [
+        "dashboards"
+      ],
+      "xy": [
+        1780,
+        770
+      ]
+    }
+  },
+  "flows": [
+    {
+      "id": "F1",
+      "src": "ext-customer",
+      "dst": "H01",
+      "protocol": "HTTPS",
+      "data": "orders",
+      "status": "confirmed",
+      "basis": "ext-customer → H01 (HTTPS/443), R01",
+      "refs": [
+        "F1"
+      ],
+      "boundary": "internet → dmz",
+      "label_xy": [
+        322,
+        128
+      ]
+    },
+    {
+      "id": "F2",
+      "src": "H01",
+      "dst": "H17",
+      "protocol": "HTTP",
+      "data": "order-requests",
+      "status": "confirmed",
+      "basis": "H01 → H17 (HTTP/8080), R07",
+      "refs": [
+        "F2"
+      ],
+      "boundary": "dmz → server-lan",
+      "label_xy": [
+        689,
+        128
+      ]
+    },
+    {
+      "id": "F3",
+      "src": "H17",
+      "dst": "H20",
+      "protocol": "MySQL",
+      "data": "customer-records",
+      "status": "confirmed",
+      "basis": "H17 → H20 (MySQL/3306), R16",
+      "refs": [
+        "F3"
+      ],
+      "boundary": "server-lan → db-zone",
+      "label_xy": [
+        1160,
+        129
+      ]
+    },
+    {
+      "id": "F4",
+      "src": "H17",
+      "dst": "H21",
+      "protocol": "PostgreSQL",
+      "data": "invoices",
+      "status": "confirmed",
+      "basis": "H17 → H21 (PostgreSQL/5432), R17",
+      "refs": [
+        "F4"
+      ],
+      "boundary": "server-lan → db-zone",
+      "label_xy": [
+        1165,
+        216
+      ]
+    },
+    {
+      "id": "F5",
+      "src": "H18",
+      "dst": "H20",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "status": "gap",
+      "basis": "Destination service absent from inventory.",
+      "refs": [
+        "F5"
+      ],
+      "boundary": "server-lan → db-zone",
+      "label_xy": [
+        1065,
+        269
+      ]
+    },
+    {
+      "id": "F6",
+      "src": "H18",
+      "dst": "H21",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "status": "gap",
+      "basis": "Destination service absent from inventory.",
+      "refs": [
+        "F6"
+      ],
+      "boundary": "server-lan → db-zone",
+      "label_xy": [
+        1165,
+        333
+      ]
+    },
+    {
+      "id": "F7",
+      "src": "H18",
+      "dst": "H22",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "status": "gap",
+      "basis": "Destination service absent from inventory.",
+      "refs": [
+        "F7"
+      ],
+      "boundary": "server-lan → db-zone",
+      "label_xy": [
+        1150,
+        432
+      ]
+    },
+    {
+      "id": "F8",
+      "src": "ext-partner",
+      "dst": "H05",
+      "protocol": "FTP",
+      "data": "partner-files",
+      "status": "confirmed",
+      "basis": "ext-partner → H05 (FTP/21), R05",
+      "refs": [
+        "F8"
+      ],
+      "boundary": "internet → dmz",
+      "label_xy": [
+        323,
+        549
+      ]
+    },
+    {
+      "id": "F9",
+      "src": "ext-employee",
+      "dst": "H04",
+      "protocol": "HTTPS",
+      "data": "vpn-session",
+      "status": "confirmed",
+      "basis": "ext-employee → H04 (HTTPS/443), R03",
+      "refs": [
+        "F9"
+      ],
+      "boundary": "internet → dmz",
+      "label_xy": [
+        323,
+        744
+      ]
+    },
+    {
+      "id": "F10",
+      "src": "H19",
+      "dst": "H27",
+      "protocol": "HTTP",
+      "data": "metrics",
+      "status": "confirmed",
+      "basis": "H19 → H27 (HTTP/3000), R20",
+      "refs": [
+        "F10"
+      ],
+      "boundary": "server-lan → mgmt",
+      "label_xy": [
+        1165,
+        745
+      ]
+    },
+    {
+      "id": "A01",
+      "src": "H01",
+      "dst": "ext-customer",
+      "data": "Order receipt",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Expected outcome of submitting an order.",
+      "refs": [
+        "A01"
+      ],
+      "boundary": "dmz → internet",
+      "label_xy": [
+        322,
+        181
+      ]
+    },
+    {
+      "id": "A02",
+      "src": "H05",
+      "dst": "ext-partner",
+      "data": "Transfer outcome",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Expected status returned to the file sender.",
+      "refs": [
+        "A02"
+      ],
+      "boundary": "dmz → internet",
+      "label_xy": [
+        323,
+        602
+      ]
+    },
+    {
+      "id": "A03",
+      "src": "H04",
+      "dst": "ext-employee",
+      "data": "Session outcome",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Expected outcome of a VPN session request.",
+      "refs": [
+        "A03"
+      ],
+      "boundary": "dmz → internet",
+      "label_xy": [
+        323,
+        799
+      ]
+    },
+    {
+      "id": "A04",
+      "src": "S-H18",
+      "dst": "H18",
+      "data": "Retained backup set",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Assume the backup process reads existing copies when managing retention.",
+      "refs": [
+        "A04"
+      ],
+      "boundary": "Within server-lan",
+      "label_xy": [
+        965,
+        429
+      ]
+    },
+    {
+      "id": "A05",
+      "src": "S-H19",
+      "dst": "H19",
+      "data": "Audit records",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Assume metrics can be derived from locally held audit records.",
+      "refs": [
+        "A05"
+      ],
+      "boundary": "Within server-lan",
+      "label_xy": [
+        790,
+        832
+      ]
+    },
+    {
+      "id": "A06",
+      "src": "H27",
+      "dst": "S-H27",
+      "data": "Dashboard metrics",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Assume Grafana updates the inventoried dashboards from the supplied metrics.",
+      "refs": [
+        "A06"
+      ],
+      "boundary": "Within mgmt",
+      "label_xy": [
+        1600,
+        743
+      ]
+    },
+    {
+      "id": "A07",
+      "src": "H20",
+      "dst": "S-H20",
+      "data": "Customer record request",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Logical access to the inventoried customer data. Operation and permissions are unspecified.",
+      "refs": [
+        "A07"
+      ],
+      "boundary": "Within db-zone",
+      "label_xy": [
+        1600,
+        128
+      ]
+    },
+    {
+      "id": "A08",
+      "src": "H21",
+      "dst": "S-H21",
+      "data": "Finance record request",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Logical access to the inventoried finance data. Operation and permissions are unspecified.",
+      "refs": [
+        "A08"
+      ],
+      "boundary": "Within db-zone",
+      "label_xy": [
+        1600,
+        305
+      ]
+    },
+    {
+      "id": "A09",
+      "src": "H22",
+      "dst": "S-H22",
+      "data": "HR record request",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Logical role supported by the inventory. No operating network flow to the HR service is established here.",
+      "refs": [
+        "A09"
+      ],
+      "boundary": "Within db-zone",
+      "label_xy": [
+        1600,
+        496
+      ]
+    },
+    {
+      "id": "A10",
+      "src": "H17",
+      "dst": "H01",
+      "data": "Processing outcome",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Expected application response to the order request.",
+      "refs": [
+        "A10"
+      ],
+      "boundary": "server-lan → dmz",
+      "label_xy": [
+        689,
+        181
+      ]
+    },
+    {
+      "id": "A11",
+      "src": "H05",
+      "dst": "S-H05",
+      "data": "Received partner file",
+      "protocol": "Logical",
+      "status": "assumed",
+      "basis": "Assume received files persist in the inventoried data asset.",
+      "refs": [
+        "A11"
+      ],
+      "boundary": "Within dmz",
+      "label_xy": [
+        613,
+        628
+      ]
+    }
+  ],
+  "activities": {
+    "P1": "Process orders",
+    "P2": "Exchange partner files",
+    "P3": "Provide remote access",
+    "P4": "Manage backups",
+    "P5": "Monitor operations",
+    "P6": "Serve business data"
+  }
+}

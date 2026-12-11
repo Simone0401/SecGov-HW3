@@ -62,6 +62,7 @@
     .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; color: var(--muted); padding: .65rem .85rem; border-top: 1px solid var(--line); font-size: 13px; }
     .sample { display: inline-block; vertical-align: middle; width: 24px; margin-right: .4rem; border-top: 3px dashed var(--accent); }
     .sample.gap { border-color: var(--warm); }
+    .sample.assumed { border-color: #647483; }
     .sample.boundary { border-top: 2px dashed #82949b; }
     .inspector { padding: .95rem 1rem; }
     .inspector-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
@@ -81,6 +82,15 @@
       .workspace { grid-template-columns: minmax(0, 1fr) 300px; }
       .inspector { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
     }
+    .dfd .assumed { stroke: #647483; stroke-dasharray: 4 6; }
+    .criteria { border-collapse: collapse; width: 100%; margin: .75rem 0 1.1rem; font-size: .82rem; }
+    .criteria th, .criteria td { border-bottom: 1px solid #dfe5e7; padding: .4rem; text-align: left; vertical-align: top; }
+    .criteria td:nth-child(2) { white-space: nowrap; font-weight: 700; }
+    #assessments [data-mark="X"] { color: #0a6c58; }
+    #assessments [data-mark="?"] { color: #925521; }
+    .marks { display: flex; flex-wrap: wrap; gap: .3rem; margin: .7rem 0 .45rem; }
+    .marks span { background: #edf2f2; padding: .15rem .35rem; font-size: .79rem; white-space: nowrap; }
+    #assessments summary { font-size: .82rem; cursor: pointer; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -99,6 +109,7 @@
       <div class="legend">
         <span><i class="sample"></i>Declared flow with inventoried service</span>
         <span><i class="sample gap"></i>Unverified flow (F5–F7)</span>
+        <span><i class="sample assumed"></i>Assumed logical exchange</span>
         <span><i class="sample boundary"></i>Trust boundary</span>
       </div>
     </section>
@@ -107,20 +118,22 @@
       <p class="meta" id="element-meta"></p>
       <p class="review" id="element-review"></p>
       <div class="related" id="related"></div>
+      <div id="assessments"></div>
       <div id="threats"></div>
     </section>
   </div>
   <noscript><p>Enable JavaScript to inspect the diagram, or open the STRIDE table below.</p></noscript>
   <footer>
-    <span>Animation shows flow direction in the model.</span>
-    <a href="STRIDE_Threats.csv">STRIDE table</a>
+    <span>Animated arrows follow declared flows with a listed service and a matching rule.</span>
+    <a href="STRIDE_Matrix.csv">STRIDE matrix</a>
+    <a href="STRIDE_Threats.csv">Threat details</a>
     <a href="DFD_Coverage.csv">DFD coverage</a>
     <a href="../task1/Reachability_Matrix.html">Firewall reachability matrix</a>
   </footer>
 </main>
 <script id="data" type="application/json"><!-- DATA --></script>
 <script>
-  const { elements, threats } = JSON.parse(document.getElementById('data').textContent);
+  const { elements, threats, evaluations } = JSON.parse(document.getElementById('data').textContent);
   const diagram = document.querySelector('.dfd');
   const picker = document.getElementById('element-picker');
   const motion = document.getElementById('motion');
@@ -165,10 +178,32 @@
     document.getElementById('element-meta').textContent =
       [item.kind, item.meta, item.boundary].filter(Boolean).join(' / ');
     document.getElementById('element-review').textContent = item.review;
+    const assessments = document.getElementById('assessments');
+    assessments.replaceChildren();
+    if (evaluations[key]) {
+      const marks = append(assessments, 'div', '', 'marks');
+      const details = append(assessments, 'details', '');
+      append(details, 'summary', 'Reasons for each mark');
+      const table = append(details, 'table', '', 'criteria');
+      const heading = table.createTHead().insertRow();
+      for (const label of ['Category', 'Mark', 'Basis']) {
+        append(heading, 'th', label).scope = 'col';
+      }
+      const body = table.createTBody();
+      for (const evaluation of evaluations[key]) {
+        const mark = append(marks, 'span', evaluation.letter + ' ' + evaluation.mark);
+        mark.dataset.mark = evaluation.mark;
+        mark.title = evaluation.category + '. ' + evaluation.basis;
+        const row = body.insertRow();
+        append(row, 'th', evaluation.letter + ' · ' + evaluation.category).scope = 'row';
+        append(row, 'td', evaluation.mark).dataset.mark = evaluation.mark;
+        append(row, 'td', evaluation.basis);
+      }
+    }
     related.replaceChildren();
     if (item.related.length) append(related, 'span', item.kind === 'Data flow' ? 'Endpoints' : 'Flows');
     for (const linked of item.related) {
-      const label = elements[linked].threat_key || linked;
+      const label = elements[linked].title.split(' / ')[0];
       const button = append(related, 'button', label);
       button.type = 'button';
       button.setAttribute('aria-label', 'Inspect ' + elements[linked].title);
@@ -177,11 +212,10 @@
         picker.focus({ preventScroll: true });
       });
     }
-    const scoped = threats.filter(row => row.element_key === (item.threat_key || key));
-    readout.replaceChildren(...scoped.map(threatCard));
-    if (!scoped.length && item.kind !== 'Logical boundary') {
-      append(readout, 'p', 'No STRIDE scenarios assigned directly to this element.', 'review');
-    }
+    const scoped = threats.filter(row => row.element_key === key);
+    readout.replaceChildren();
+    if (scoped.length) append(readout, 'h3', '# Checks');
+    readout.append(...scoped.map(threatCard));
     for (const mark of marks) {
       const active = mark.dataset.element === key;
       mark.classList.toggle('active', active);

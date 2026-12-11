@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 import sys
 import unittest
@@ -5,8 +6,8 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from script.task1.loader import load_network
-from script.task4.ag import DATA, analyse, goal_reached, read_json
-from script.task5.mitigate import compare, critical_items, evaluate, prepare
+from script.task4.ag import DATA, analyse, goal_reached, precondition, read_json
+from script.task5.mitigate import compare, critical_items, evaluate, flow_compatibility, prepare, residual_review
 
 
 class RiskAndMitigationTests(unittest.TestCase):
@@ -39,6 +40,27 @@ class RiskAndMitigationTests(unittest.TestCase):
         self.assertLess(edr.objective, baseline.objective)
         self.assertEqual(ids.risk, baseline.risk)
         self.assertEqual(ids.surviving, baseline.surviving)
+
+    def test_scope_and_residual_follow_the_reviewed_evidence(self):
+        self.assertFalse(precondition(("H20", "read"), "H20", "user"))
+        self.assertFalse(precondition(("H20", "user"), "H20", "user", channel=False))
+        self.assertTrue(precondition(("H20", "user"), "H20", "user"))
+        self.assertTrue(all(row["precondition"] and row["basis"] for row in self.review))
+        self.assertTrue(all(edge.basis for edge in self.edges.values()))
+        self.assertNotIn("T3", {edge.reference for edge in self.edges.values()})
+        base = DATA.parents[1]
+        with (base / "output/task2/STRIDE_Threats.csv").open(encoding="utf-8") as csvfile:
+            threats = list(csv.DictReader(csvfile))
+        with (base / "data/task5/residual_review.csv").open(encoding="utf-8") as csvfile:
+            reviewed = list(csv.DictReader(csvfile))
+        result = residual_review(threats, reviewed)
+        self.assertEqual({row["threat"] for row in result}, {row["id"] for row in threats})
+        self.assertTrue(all(row["validation_evidence"] and row["treatment"] for row in result))
+        with self.assertRaisesRegex(ValueError, "coverage differs"):
+            residual_review(threats, reviewed[1:])
+        checks = {row["mitigation"]: row for row in flow_compatibility(self.data, self.zones)}
+        self.assertEqual(checks["M04"]["declared_flows_to_retest"], "F8")
+        self.assertEqual(checks["M10"]["declared_flows_blocked"], "")
 
     def test_both_budgets_and_critical_finding(self):
         for budget in (74010,148020):

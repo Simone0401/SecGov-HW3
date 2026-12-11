@@ -5,9 +5,9 @@ from dataclasses import dataclass
 import itertools
 import json
 import math
-import shutil
 import time
 
+from script.task1.dfd_model import flow_evidence
 from script.task1.loader import BASE, load_network
 from script.task4.ag import DATA, Transition, RiskPath, analyse, read_json, write_csv
 
@@ -139,6 +139,52 @@ def critical_items(paths, transitions):
     return sorted(rows, key=lambda row: (-row["paths_broken"], row["kind"], row["item"]))
 
 
+def flow_compatibility(data, zones):
+    """Review policy removals against declared business traffic before deployment."""
+    network = data["network"]
+    hosts = {host["id"]: host for host in network["hosts"]}
+    notes = {
+        "M04": ("F8", "Retire FTP after partners can authenticate, transfer a file and receive a receipt on SFTP."),
+        "M06": ("F2", "Verify portal-to-application order processing after the application patch."),
+        "M07": ("", "Verify secure-channel compatibility of approved domain clients before completing enforcement."),
+        "M10": ("F2, F3", "The removed H01-to-H20 rule is outside F1–F10. Verify the supported application route."),
+        "M11": ("", "Confirm dependencies of corp-lan users on affected server ports before segmenting."),
+        "M13": ("F9", "Verify each VPN role can still reach its approved destinations after the downstream policy change."),
+        "M14": ("", "The structured scope is all-hosts. Confirm intended host coverage against the server-only wording."),
+        "M17": ("", "Confirm approved jump-host operators can still authenticate using the retained method."),
+    }
+    permitted = []
+    for flow in network["data_flows"]:
+        status, _ = flow_evidence(flow, hosts, network["firewall_rules"])
+        if status != "confirmed":
+            continue
+        service = flow["protocol"].lower()
+        service = "postgres" if service == "postgresql" else service
+        port = next(s["port"] for s in hosts[flow["dst"]]["services"] if s["name"] == service)
+        permitted.append((flow["id"], flow["src"], flow["dst"], port))
+
+    results = []
+    for action in data["mitigations"]:
+        ident = action["id"]
+        blocked = [key for key, src, dst, port in permitted
+                   if any(a in (src, zones.get(src, "internet")) and b in (dst, zones[dst]) and p == port
+                          for a, b, p in action.get("flows", []))]
+        context, validation = notes.get(ident, ("", "Check service continuity and the stated control objective."))
+        results.append({"mitigation": ident, "declared_flows_blocked": ", ".join(blocked),
+                        "declared_flows_to_retest": context, "validation": validation})
+    return results
+
+
+def residual_review(threats, reviewed):
+    expected = {row["id"] for row in threats}
+    supplied = {row["threat"] for row in reviewed}
+    if expected != supplied or len(supplied) != len(reviewed):
+        raise ValueError(f"Residual review coverage differs from STRIDE: {sorted(expected ^ supplied)}")
+    by_id = {row["threat"]: row for row in reviewed}
+    return [{**by_id[row["id"]], "element": row["element_key"], "category": row["stride_category"],
+             "scenario": row["description"]} for row in threats]
+
+
 def run():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--portfolio", nargs="*", help="evaluate any subset of the input mitigation IDs")
@@ -166,12 +212,24 @@ def run():
     rows = []
     trials = []
     sensitivity = []
+    cases = []
+    scenario_filters = {
+        scenario["id"]: Action("scope", 0, sum(1 << i for i, path in enumerate(paths)
+                                             if path.scenario != scenario["id"]), 1.0)
+        for scenario in data["attacker_scenarios"]
+    }
 
     def record(label, budget, result):
         rows.append({"method": label, "budget": budget, "spent": result.cost,
                      "mitigations": " ".join(result.ids), "total_risk": result.objective,
                      **{goal+"_risk": risk for goal, risk in zip(goals, result.risk)},
                      **{goal+"_paths": count for goal, count in zip(goals,result.surviving)}})
+        selected = [catalogue[key] for key in result.ids]
+        for scenario, scope in scenario_filters.items():
+            result_for_scenario = evaluate(paths, goals, [*selected, scope], floor)
+            for goal, risk, count in zip(goals, result_for_scenario.risk, result_for_scenario.surviving):
+                cases.append({"method": label, "scenario": scenario, "goal": goal,
+                              "path_count": count, "max_risk": risk})
 
     record("baseline", "", baseline)
     for fraction in (30,60):
@@ -211,10 +269,10 @@ def run():
     with residual.open(encoding="utf-8", newline="") as stream:
         reviewed = list(csv.DictReader(stream))
     with (BASE / "output" / "task2" / "STRIDE_Threats.csv").open(encoding="utf-8", newline="") as stream:
-        threat_ids = {row["id"] for row in csv.DictReader(stream)}
-    if unknown := {row["threat"] for row in reviewed} - threat_ids:
-        raise ValueError(f"Unknown STRIDE references in residual review: {sorted(unknown)}")
-    shutil.copyfile(residual, OUTPUT / "Residual_STRIDE.csv")
+        threats = list(csv.DictReader(stream))
+    write_csv(OUTPUT / "Residual_STRIDE.csv", residual_review(threats, reviewed))
+    write_csv(OUTPUT / "Flow_Compatibility.csv", flow_compatibility(data, zones))
+    write_csv(OUTPUT / "Budget_By_Scenario.csv", cases)
     write_csv(OUTPUT / "Budget_Comparison.csv", rows)
     write_csv(OUTPUT / "Search_Time.csv", trials)
     write_csv(OUTPUT / "Critical_Controls.csv", critical_items(paths, edges))

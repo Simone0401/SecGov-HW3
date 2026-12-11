@@ -15,7 +15,7 @@ Il risultato copre **18 CVE distinte su 22 (81,8%)** e **20 associazioni host–
 | [MITRE ATT&CK Enterprise v20.1](https://github.com/mitre-attack/attack-stix-data/blob/master/index.md) | Bundle STIX 2.1 per verificare tecniche, sottotecniche e procedure e ricavare le tattiche nell'ordine della matrice Enterprise. |
 | [Revisione dello scenario](data/task3/mapping_review.json) | Decisioni motivate per ogni CVE e misconfigurazione. Il file contiene la tecnica selezionata, il tag STRIDE, l'eventuale requisito di esposizione e il riferimento alla procedura o al pattern quando applicabile. |
 
-Il mapper fissa URL, nomi e SHA-256 dei tre cataloghi MITRE in `CATALOGUES`. Al momento dell'esecuzione verifica i file locali e può scaricare quelli mancanti. Lo snapshot NVD salvato nel repository permette di ripetere l'analisi anche se nel frattempo cambiano le attribuzioni delle CWE nell'API. [Mapper](script/mapper.py) · [Documentazione dell'API NVD](https://nvd.nist.gov/developers/vulnerabilities)
+Il mapper fissa URL, nomi e SHA-256 dei tre cataloghi MITRE in `CATALOGUES`. Al momento dell'esecuzione verifica i file locali e può scaricare quelli mancanti. Lo snapshot NVD salvato nel repository permette di ripetere l'analisi anche se nel frattempo cambiano le attribuzioni delle CWE nell'API. [Mapper](script/task3/mapper.py) · [Documentazione dell'API NVD](https://nvd.nist.gov/developers/vulnerabilities)
 
 ## Come viene prodotto il mapping
 
@@ -43,7 +43,7 @@ Il tag STRIDE segue la proprietà direttamente coinvolta nel caso specifico. L'a
 | [Attack_Library_Mapping.csv](output/task3/Attack_Library_Mapping.csv) | 26 righe di inventario, una per ciascuna delle 24 associazioni host–CVE e delle due misconfigurazioni. È il punto di partenza per verificare una decisione sulla singola voce. |
 | [CVE_Coverage.csv](output/task3/CVE_Coverage.csv) | 22 righe, una per CVE distinta, con gli host interessati, il numero di occorrenze mappate, le tecniche e il motivo delle occorrenze rimaste aperte. Una CVE conta come mappata se ha almeno un'occorrenza mappata. |
 | [ATTACK_Tactics.csv](output/task3/ATTACK_Tactics.csv) e [heatmap](output/task3/ATTACK_Tactic_Heatmap.png) | Conteggio e identificatori delle tecniche distinte per ciascuna delle 15 tattiche Enterprise, da Reconnaissance a Impact. |
-| [Report PDF](output/task3/Task_3_Attack_Library_Mapping.pdf) e [sorgente LaTeX](report/task3.tex) | Sintesi delle decisioni, copertura, motivazioni dei casi aperti, regola STRIDE, heatmap, fonti e dichiarazione d'uso dell'IA. |
+| [Relazione HW3](output/HW3_ACME_Retail.pdf) | La sezione Task 3 riporta decisioni, copertura, casi aperti, regola STRIDE, heatmap e fonti. |
 
 Per verificare le quattro CVE aperte, filtrare `status=unmapped` nel CSV di copertura. Per **CVE-2011-2523** l'inventario indica una versione FTP, mentre NVD circoscrive il caso a una specifica distribuzione alterata. Per **CVE-2012-2122** il pattern CAPEC-115 è pertinente all'aggiramento dell'autenticazione, ma il suo riferimento T1548 descrive meccanismi di elevazione dei privilegi e la voce riguarda il login al database. Per **CVE-2018-7600** e **CVE-2022-22965** i riferimenti diretti portano a comportamenti diversi da quelli documentati e la policy di ACME non elenca regole di ingresso per i servizi interessati. [Copertura e motivazioni](output/task3/CVE_Coverage.csv)
 
@@ -53,25 +53,17 @@ La heatmap ha una colonna per le sole CVE e una che include anche MC1 e MC2. Con
 
 ## Come riprodurre il Task 3
 
-Dal root del repository, con Python, `curl` e accesso ai cataloghi MITRE. La versione verificata è Python 3.14.0 con Matplotlib 3.10.8. L'ambiente virtuale e i cataloghi si possono tenere fuori dal repository.
+Dal root del repository, con Python, `curl` e accesso ai cataloghi MITRE. La versione verificata è Python 3.14.6 con Matplotlib 3.10.8. L'ambiente virtuale e i cataloghi si possono tenere fuori dal repository.
 
 ```bash
 python3 -m venv /tmp/acme-hw3-task3-venv
 source /tmp/acme-hw3-task3-venv/bin/activate
 python -m pip install matplotlib==3.10.8
-python -B script/mapper.py --download --catalog-dir /tmp/acme-hw3-catalogues
+python -B -m script.task3.mapper --download --catalog-dir /tmp/acme-hw3-catalogues
 python -B -m unittest discover -s test -p 'test_task3.py' -v
 ```
 
 Il mapper stampa `CVE coverage: 18/22 (81.8%)` e aggiorna i tre CSV e la heatmap in `output/task3/`. Con i cataloghi già disponibili, si può omettere `--download` per eseguire il mapping offline. Per confrontare una rigenerazione con gli artefatti versionati, si può aggiungere `--output /tmp/acme-hw3-task3-check`.
-
-Per ricostruire il PDF dopo aver generato la heatmap, usare `latexmk` con una distribuzione LaTeX.
-
-```bash
-report_dir=$(mktemp -d)
-latexmk -pdf -outdir="$report_dir" report/task3.tex
-cp "$report_dir/task3.pdf" output/task3/Task_3_Attack_Library_Mapping.pdf
-```
 
 I quattro test del Task 3 verificano la copertura di inventario e snapshot, la conservazione dei candidati scartati, il requisito di esposizione per una classificazione pubblica e il conteggio delle tecniche distinte. Durante lo sviluppo, una seconda esecuzione con gli stessi input ha prodotto CSV e PNG identici. [Test del Task 3](test/test_task3.py)
 

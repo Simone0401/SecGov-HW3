@@ -44,7 +44,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B002",
@@ -60,7 +61,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B003",
@@ -76,7 +78,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B004",
@@ -92,7 +95,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B005",
@@ -108,7 +112,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B006",
@@ -124,7 +129,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B007",
@@ -140,7 +146,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B008",
@@ -156,7 +163,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B009",
@@ -172,7 +180,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B010",
@@ -188,7 +197,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B011",
@@ -204,7 +214,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B012",
@@ -220,7 +231,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B013",
@@ -236,7 +248,8 @@
       "reference": "H01/CVE-2021-41773",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Use the file disclosure consequence. CGI configuration is unresolved."
     },
     {
       "id": "B014",
@@ -252,7 +265,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B015",
@@ -268,7 +282,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B016",
@@ -284,7 +299,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B017",
@@ -300,7 +316,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B018",
@@ -316,7 +333,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B019",
@@ -332,7 +350,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B020",
@@ -348,7 +367,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B021",
@@ -364,7 +384,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B022",
@@ -380,7 +401,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B023",
@@ -396,7 +418,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B024",
@@ -412,7 +435,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B025",
@@ -428,7 +452,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B026",
@@ -444,7 +469,8 @@
       "reference": "H03/CVE-2021-26855",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
     },
     {
       "id": "B027",
@@ -460,7 +486,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B028",
@@ -476,7 +503,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B029",
@@ -492,7 +520,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B030",
@@ -508,7 +537,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B031",
@@ -524,7 +554,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B032",
@@ -540,7 +571,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B033",
@@ -556,7 +588,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B034",
@@ -572,7 +605,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B035",
@@ -588,7 +622,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B036",
@@ -604,7 +639,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B037",
@@ -620,7 +656,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B038",
@@ -636,7 +673,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B039",
@@ -652,7 +690,8 @@
       "reference": "H04/CVE-2019-11510",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. File disclosure alone does not establish a VPN session or OS privileges."
     },
     {
       "id": "B040",
@@ -668,7 +707,8 @@
       "reference": "H07/CVE-2017-0144",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B041",
@@ -684,7 +724,8 @@
       "reference": "H07/CVE-2017-0144",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B042",
@@ -700,7 +741,8 @@
       "reference": "H07/CVE-2017-0144",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B043",
@@ -716,7 +758,8 @@
       "reference": "H07/CVE-2017-0144",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B044",
@@ -732,7 +775,8 @@
       "reference": "H07/CVE-2017-0144",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B045",
@@ -748,7 +792,8 @@
       "reference": "H07/CVE-2017-0144",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B046",
@@ -764,7 +809,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B047",
@@ -780,7 +826,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B048",
@@ -796,7 +843,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B049",
@@ -812,7 +860,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B050",
@@ -828,7 +877,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B051",
@@ -844,7 +894,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B052",
@@ -860,7 +911,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B053",
@@ -876,7 +928,8 @@
       "reference": "H08/CVE-2019-0708",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 3389
+      "port": 3389,
+      "basis": "Permitted connection to rdp/3389; an eligible source capability. The course scenario assumes loss of effective service control if this weakness is applicable."
     },
     {
       "id": "B054",
@@ -892,7 +945,8 @@
       "reference": "H09/CVE-2021-4034",
       "rate": 0.218978102189781,
       "impact": 1.6800000000000002,
-      "port": 0
+      "port": 0,
+      "basis": "user on H09. An existing host session is required. Model the local authorization failure as administrative access."
     },
     {
       "id": "B055",
@@ -908,7 +962,8 @@
       "reference": "H10/CVE-2021-34527",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to spooler/445; an eligible source capability. A compromised service is modelled with ordinary host access as a conservative abstraction."
     },
     {
       "id": "B056",
@@ -924,7 +979,8 @@
       "reference": "H10/CVE-2021-34527",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to spooler/445; an eligible source capability. A compromised service is modelled with ordinary host access as a conservative abstraction."
     },
     {
       "id": "B057",
@@ -940,7 +996,8 @@
       "reference": "H10/CVE-2021-34527",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to spooler/445; an eligible source capability. A compromised service is modelled with ordinary host access as a conservative abstraction."
     },
     {
       "id": "B058",
@@ -956,7 +1013,8 @@
       "reference": "H10/CVE-2021-34527",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to spooler/445; an eligible source capability. A compromised service is modelled with ordinary host access as a conservative abstraction."
     },
     {
       "id": "B059",
@@ -972,7 +1030,8 @@
       "reference": "H10/CVE-2021-34527",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to spooler/445; an eligible source capability. A compromised service is modelled with ordinary host access as a conservative abstraction."
     },
     {
       "id": "B060",
@@ -988,7 +1047,8 @@
       "reference": "H10/CVE-2021-34527",
       "rate": 0.340632603406326,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to spooler/445; an eligible source capability. A compromised service is modelled with ordinary host access as a conservative abstraction."
     },
     {
       "id": "B061",
@@ -1004,7 +1064,8 @@
       "reference": "H11/CVE-2021-3156",
       "rate": 0.218978102189781,
       "impact": 1.6800000000000002,
-      "port": 0
+      "port": 0,
+      "basis": "user on H11. An existing host session is required. Model the local sudo privilege failure as administrative access."
     },
     {
       "id": "B062",
@@ -1020,7 +1081,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B063",
@@ -1036,7 +1098,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B064",
@@ -1052,7 +1115,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B065",
@@ -1068,7 +1132,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B066",
@@ -1084,7 +1149,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B067",
@@ -1100,7 +1166,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B068",
@@ -1116,7 +1183,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B069",
@@ -1132,7 +1200,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B070",
@@ -1148,7 +1217,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B071",
@@ -1164,7 +1234,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B072",
@@ -1180,7 +1251,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B073",
@@ -1196,7 +1268,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B074",
@@ -1212,7 +1285,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B075",
@@ -1228,7 +1302,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B076",
@@ -1244,7 +1319,8 @@
       "reference": "H13/CVE-2020-1472",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to netlogon/445; an eligible source capability. Model loss of domain-level authorization as administrative control in the domain goal."
     },
     {
       "id": "B077",
@@ -1260,7 +1336,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B078",
@@ -1276,7 +1353,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B079",
@@ -1292,7 +1370,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B080",
@@ -1308,7 +1387,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B081",
@@ -1324,7 +1404,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B082",
@@ -1340,7 +1421,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B083",
@@ -1356,7 +1438,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B084",
@@ -1372,7 +1455,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B085",
@@ -1388,7 +1472,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B086",
@@ -1404,7 +1489,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B087",
@@ -1420,7 +1506,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B088",
@@ -1436,7 +1523,8 @@
       "reference": "H14/CVE-2017-7494",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 445
+      "port": 445,
+      "basis": "Permitted connection to smb/445; an eligible source capability. Conditional on the relevant share permissions. They are unspecified in the inventory."
     },
     {
       "id": "B089",
@@ -1452,7 +1540,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B090",
@@ -1468,7 +1557,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B091",
@@ -1484,7 +1574,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B092",
@@ -1500,7 +1591,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B093",
@@ -1516,7 +1608,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B094",
@@ -1532,7 +1625,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B095",
@@ -1548,7 +1642,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B096",
@@ -1564,7 +1659,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B097",
@@ -1580,7 +1676,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B098",
@@ -1596,7 +1693,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B099",
@@ -1612,7 +1710,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B100",
@@ -1628,7 +1727,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B101",
@@ -1644,7 +1744,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B102",
@@ -1660,7 +1761,8 @@
       "reference": "H15/CVE-2022-26134",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8090
+      "port": 8090,
+      "basis": "Permitted connection to http/8090; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B103",
@@ -1676,7 +1778,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B104",
@@ -1692,7 +1795,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B105",
@@ -1708,7 +1812,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B106",
@@ -1724,7 +1829,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B107",
@@ -1740,7 +1846,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B108",
@@ -1756,7 +1863,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B109",
@@ -1772,7 +1880,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B110",
@@ -1788,7 +1897,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B111",
@@ -1804,7 +1914,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B112",
@@ -1820,7 +1931,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B113",
@@ -1836,7 +1948,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B114",
@@ -1852,7 +1965,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B115",
@@ -1868,7 +1982,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B116",
@@ -1884,7 +1999,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B117",
@@ -1900,7 +2016,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B118",
@@ -1916,7 +2033,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B119",
@@ -1932,7 +2050,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B120",
@@ -1948,7 +2067,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B121",
@@ -1964,7 +2084,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B122",
@@ -1980,7 +2101,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B123",
@@ -1996,7 +2118,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B124",
@@ -2012,7 +2135,8 @@
       "reference": "H16/CVE-2021-22205",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 443
+      "port": 443,
+      "basis": "Permitted connection to https/443; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B125",
@@ -2028,7 +2152,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B126",
@@ -2044,7 +2169,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B127",
@@ -2060,7 +2186,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B128",
@@ -2076,7 +2203,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B129",
@@ -2092,7 +2220,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B130",
@@ -2108,7 +2237,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B131",
@@ -2124,7 +2254,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B132",
@@ -2140,7 +2271,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B133",
@@ -2156,7 +2288,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B134",
@@ -2172,7 +2305,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B135",
@@ -2188,7 +2322,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B136",
@@ -2204,7 +2339,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B137",
@@ -2220,7 +2356,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B138",
@@ -2236,7 +2373,8 @@
       "reference": "H17/CVE-2017-5638",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 8080
+      "port": 8080,
+      "basis": "Permitted connection to http/8080; an eligible source capability. Model effective application control as ordinary host access for the scenario."
     },
     {
       "id": "B139",
@@ -2252,7 +2390,8 @@
       "reference": "H18/CVE-2022-0847",
       "rate": 0.218978102189781,
       "impact": 1.6800000000000002,
-      "port": 0
+      "port": 0,
+      "basis": "user on H18. An existing host session is required. The model assumes a successful local kernel privilege change grants host administration."
     },
     {
       "id": "B140",
@@ -2268,7 +2407,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B141",
@@ -2284,7 +2424,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B142",
@@ -2300,7 +2441,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B143",
@@ -2316,7 +2458,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B144",
@@ -2332,7 +2475,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B145",
@@ -2348,7 +2492,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B146",
@@ -2364,7 +2509,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B147",
@@ -2380,7 +2526,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B148",
@@ -2396,7 +2543,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B149",
@@ -2412,7 +2560,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B150",
@@ -2428,7 +2577,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B151",
@@ -2444,7 +2594,8 @@
       "reference": "H19/CVE-2021-44228",
       "rate": 0.4744525547445255,
       "impact": 1.6800000000000002,
-      "port": 5044
+      "port": 5044,
+      "basis": "Permitted connection to logstash/5044; an eligible source capability. Conditional on the affected logging component processing relevant input."
     },
     {
       "id": "B152",
@@ -2460,7 +2611,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B153",
@@ -2476,7 +2628,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B154",
@@ -2492,7 +2645,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B155",
@@ -2508,7 +2662,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B156",
@@ -2524,7 +2679,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B157",
@@ -2540,7 +2696,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B158",
@@ -2556,7 +2713,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B159",
@@ -2572,7 +2730,8 @@
       "reference": "H20/CVE-2012-2122",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "Permitted connection to mysql/3306; an eligible source capability. Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
     },
     {
       "id": "B160",
@@ -2588,7 +2747,8 @@
       "reference": "H20/CVE-2016-5195",
       "rate": 0.121654501216545,
       "impact": 1.6800000000000002,
-      "port": 0
+      "port": 0,
+      "basis": "user on H20. An existing host session is required. The model assumes a successful local kernel privilege change grants host administration."
     },
     {
       "id": "B161",
@@ -2604,7 +2764,8 @@
       "reference": "H21/CVE-2021-4034",
       "rate": 0.218978102189781,
       "impact": 1.6800000000000002,
-      "port": 0
+      "port": 0,
+      "basis": "user on H21. An existing host session is required. Model the local authorization failure as administrative access."
     },
     {
       "id": "B162",
@@ -2620,7 +2781,8 @@
       "reference": "H25/CVE-2021-3156",
       "rate": 0.218978102189781,
       "impact": 1.6800000000000002,
-      "port": 0
+      "port": 0,
+      "basis": "user on H25. An existing host session is required. Model the local sudo privilege failure as administrative access."
     },
     {
       "id": "B163",
@@ -2636,7 +2798,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B164",
@@ -2652,7 +2815,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B165",
@@ -2668,7 +2832,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B166",
@@ -2684,7 +2849,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B167",
@@ -2700,7 +2866,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B168",
@@ -2716,7 +2883,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B169",
@@ -2732,7 +2900,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B170",
@@ -2748,7 +2917,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B171",
@@ -2764,7 +2934,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B172",
@@ -2780,7 +2951,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B173",
@@ -2796,7 +2968,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B174",
@@ -2812,7 +2985,8 @@
       "reference": "H26/CVE-2018-15473",
       "rate": 0.4744525547445255,
       "impact": 0.22,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted connection to ssh/22; an eligible source capability. Account enumeration supplies information without assigning host control."
     },
     {
       "id": "B175",
@@ -2828,7 +3002,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B176",
@@ -2844,7 +3019,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B177",
@@ -2860,7 +3036,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B178",
@@ -2876,7 +3053,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B179",
@@ -2892,7 +3070,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B180",
@@ -2908,7 +3087,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B181",
@@ -2924,7 +3104,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B182",
@@ -2940,7 +3121,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B183",
@@ -2956,7 +3138,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B184",
@@ -2972,7 +3155,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B185",
@@ -2988,7 +3172,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B186",
@@ -3004,7 +3189,8 @@
       "reference": "MC2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "Permitted internal connection to ssh/22. The relevant account control must be ineffective."
     },
     {
       "id": "B187",
@@ -3020,7 +3206,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B188",
@@ -3036,7 +3223,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B189",
@@ -3052,7 +3240,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B190",
@@ -3068,7 +3257,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B191",
@@ -3084,7 +3274,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B192",
@@ -3100,7 +3291,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B193",
@@ -3116,7 +3308,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B194",
@@ -3132,7 +3325,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B195",
@@ -3148,7 +3342,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B196",
@@ -3164,7 +3359,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B197",
@@ -3180,7 +3376,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B198",
@@ -3196,7 +3393,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B199",
@@ -3212,7 +3410,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B200",
@@ -3228,7 +3427,8 @@
       "reference": "H27/CVE-2021-43798",
       "rate": 0.4744525547445255,
       "impact": 0.56,
-      "port": 3000
+      "port": 3000,
+      "basis": "Permitted connection to http/3000; an eligible source capability. The reviewed consequence is file disclosure."
     },
     {
       "id": "B201",
@@ -3244,7 +3444,8 @@
       "reference": "T1",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "user on H26; inventoried service and allow rule on port 22. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B202",
@@ -3260,7 +3461,8 @@
       "reference": "T1",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 22
+      "port": 22,
+      "basis": "user on H26; inventoried service and allow rule on port 22. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B203",
@@ -3276,7 +3478,8 @@
       "reference": "T5",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 443
+      "port": 443,
+      "basis": "user on H25; inventoried service and allow rule on port 443. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B204",
@@ -3292,7 +3495,8 @@
       "reference": "T5",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 443
+      "port": 443,
+      "basis": "user on H25; inventoried service and allow rule on port 443. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B205",
@@ -3308,7 +3512,8 @@
       "reference": "T6",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 389
+      "port": 389,
+      "basis": "root on H11; inventoried service and allow rule on port 389. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B206",
@@ -3324,7 +3529,8 @@
       "reference": "T9",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "user on H17; inventoried service and allow rule on port 3306. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B207",
@@ -3340,7 +3546,8 @@
       "reference": "T9",
       "rate": 0.25,
       "impact": 0.56,
-      "port": 3306
+      "port": 3306,
+      "basis": "user on H17; inventoried service and allow rule on port 3306. Declared reliance, inventoried service and directional permission agree."
     },
     {
       "id": "B208",
@@ -3356,7 +3563,8 @@
       "reference": "A1",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 5432
+      "port": 5432,
+      "basis": "user on H17; inventoried service and allow rule on port 5432. F4 and STRIDE ST-H21-I. Assume the authorized application session can read broader finance data than intended."
     },
     {
       "id": "B209",
@@ -3372,7 +3580,8 @@
       "reference": "A1",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 5432
+      "port": 5432,
+      "basis": "user on H17; inventoried service and allow rule on port 5432. F4 and STRIDE ST-H21-I. Assume the authorized application session can read broader finance data than intended."
     },
     {
       "id": "B210",
@@ -3388,7 +3597,8 @@
       "reference": "A2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 5432
+      "port": 5432,
+      "basis": "user on H26; inventoried service and allow rule on port 5432. Management ingress and STRIDE ST-H21-I. Assume an overly broad database role on an allowed management session."
     },
     {
       "id": "B211",
@@ -3404,7 +3614,8 @@
       "reference": "A2",
       "rate": 0.2,
       "impact": 0.56,
-      "port": 5432
+      "port": 5432,
+      "basis": "user on H26; inventoried service and allow rule on port 5432. Management ingress and STRIDE ST-H21-I. Assume an overly broad database role on an allowed management session."
     }
   ],
   "paths": [

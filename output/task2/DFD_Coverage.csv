@@ -1,24 +1,42 @@
-element,element_type,basis
-F1,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
-F2,Data flow,"Declared flow, destination service and allow rule agree."
-F3,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
-F4,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
-F5,Data flow,Destination service absent from inventory. Transport threats excluded pending verification.
-F6,Data flow,Destination service absent from inventory. Transport threats excluded pending verification.
-F7,Data flow,Destination service absent from inventory. Transport threats excluded pending verification.
-F8,Data flow,"Declared flow, destination service and allow rule agree."
-F9,Data flow,Service and allow rule agree. Evaluate endpoint threats separately. The transport rule for cleartext HTTP and FTP does not apply.
-F10,Data flow,"Declared flow, destination service and allow rule agree."
-H01,Process,Host is an endpoint in the DFD. Review its function and inventory.
-H04,Process,Host is an endpoint in the DFD. Review its function and inventory.
-H05,Process,Host is an endpoint in the DFD. Review its function and inventory.
-H17,Process,Host is an endpoint in the DFD. Review its function and inventory.
-H18,Process,Host is an endpoint in the DFD. Review its function and inventory.
-H19,Process,Host is an endpoint in the DFD. Review its function and inventory.
-H20,Data store,Host is an endpoint in the DFD. Review its function and inventory.
-H21,Data store,Host is an endpoint in the DFD. Review its function and inventory.
-H22,Data store,Host is an endpoint in the DFD. Review its function and inventory.
-H27,Process,Host is an endpoint in the DFD. Review its function and inventory.
-E1,External entity,Identity of the sender on a declared external flow.
-E3,External entity,Identity of the sender on a declared external flow.
-E2,External entity,Identity of the sender on a declared external flow.
+element,element_type,label,status,basis
+ext-customer,External entity,E1 Customer,,internet · internet
+ext-partner,External entity,E2 Business partner,,internet · internet
+ext-employee,External entity,E3 Remote employee,,internet · internet
+H01,Process,1.1 Receive orders,,H01 · dmz
+H17,Process,1.2 Process orders,,H17 · server-lan
+H05,Process,2.1 Receive partner files,,H05 · dmz
+H04,Process,3.1 Authorize VPN sessions,,H04 · dmz
+H18,Process,4.1 Coordinate backups,,H18 · server-lan
+H19,Process,5.1 Collect metrics,,H19 · server-lan
+H27,Process,5.2 Present dashboards,,H27 · mgmt
+H20,Process,6.1 Serve customer data,,H20 · db-zone
+H21,Process,6.2 Serve finance data,,H21 · db-zone
+H22,Process,6.3 Serve HR data,,H22 · db-zone
+S-H05,Data store,S-H05 Partner files,,H05 · dmz
+S-H18,Data store,S-H18 Backup copies,,H18 · server-lan
+S-H19,Data store,S-H19 Audit logs,,H19 · server-lan
+S-H20,Data store,S-H20 Customer records,,H20 · db-zone
+S-H21,Data store,S-H21 Finance records,,H21 · db-zone
+S-H22,Data store,S-H22 HR records,,H22 · db-zone
+S-H27,Data store,S-H27 Dashboards,,H27 · mgmt
+F1,Data flow,F1 orders,confirmed,"ext-customer → H01 (HTTPS/443), R01"
+F2,Data flow,F2 order-requests,confirmed,"H01 → H17 (HTTP/8080), R07"
+F3,Data flow,F3 customer-records,confirmed,"H17 → H20 (MySQL/3306), R16"
+F4,Data flow,F4 invoices,confirmed,"H17 → H21 (PostgreSQL/5432), R17"
+F5,Data flow,F5 db-backup,gap,Destination service absent from inventory.
+F6,Data flow,F6 db-backup,gap,Destination service absent from inventory.
+F7,Data flow,F7 db-backup,gap,Destination service absent from inventory.
+F8,Data flow,F8 partner-files,confirmed,"ext-partner → H05 (FTP/21), R05"
+F9,Data flow,F9 vpn-session,confirmed,"ext-employee → H04 (HTTPS/443), R03"
+F10,Data flow,F10 metrics,confirmed,"H19 → H27 (HTTP/3000), R20"
+A01,Data flow,A01 Order receipt,assumed,Expected outcome of submitting an order.
+A02,Data flow,A02 Transfer outcome,assumed,Expected status returned to the file sender.
+A03,Data flow,A03 Session outcome,assumed,Expected outcome of a VPN session request.
+A04,Data flow,A04 Retained backup set,assumed,Assume the backup process reads existing copies when managing retention.
+A05,Data flow,A05 Audit records,assumed,Assume metrics can be derived from locally held audit records.
+A06,Data flow,A06 Dashboard metrics,assumed,Assume Grafana updates the inventoried dashboards from the supplied metrics.
+A07,Data flow,A07 Customer record request,assumed,Logical access to the inventoried customer data. Operation and permissions are unspecified.
+A08,Data flow,A08 Finance record request,assumed,Logical access to the inventoried finance data. Operation and permissions are unspecified.
+A09,Data flow,A09 HR record request,assumed,Logical role supported by the inventory. No operating network flow to the HR service is established here.
+A10,Data flow,A10 Processing outcome,assumed,Expected application response to the order request.
+A11,Data flow,A11 Received partner file,assumed,Assume received files persist in the inventoried data asset.

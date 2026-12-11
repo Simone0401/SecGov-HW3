@@ -243,7 +243,7 @@
       const included = filtered.filter(path => path.edges.some(id => ids.has(id)));
       title(edges.length === 1 ? 'Transition ' + edges[0].id : edges.length + ' parallel transitions');
       html(pane, 'p', stateLabel(edges[0].source) + ' → ' + stateLabel(edges[0].target), 'route-text');
-      fields(edges.map(edge => [edge.id, edge.kind + ' / ' + edge.reference]));
+      fields(edges.map(edge => [edge.id, edge.kind + ' / ' + edge.reference + '. ' + edge.basis]));
       if (included.length) {
         html(pane, 'h3', 'Paths using this connection');
         for (const path of included) button(pane, path.id, () => showPath(path.id), 'table-button');

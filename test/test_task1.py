@@ -10,6 +10,7 @@ sys.path.insert(0, str(BASE / "script" / "task1"))
 
 from loader import ModelError, load_network, system_graph, validate
 from reachability import generate
+from script.task1.dfd_model import level1
 
 
 class MatrixCells(HTMLParser):
@@ -62,17 +63,45 @@ class SystemModelTests(unittest.TestCase):
         self.assertIn("Same host", cells["H20", "H20"]["data-detail"])
         self.assertIn("No allow rule", cells["H01", "H02"]["data-detail"])
 
-    def test_dfd_has_all_flows_and_only_l1_has_firewall_symbols(self):
-        for level in (0, 1):
-            with self.subTest(level=level):
-                drawing = ElementTree.parse(BASE / "output" / "task1" / f"DFD_Level_{level}.drawio")
-                cells = {cell.get("id"): cell for cell in drawing.findall(".//mxCell")}
-                for flow in self.data["network"]["data_flows"]:
-                    edge = cells[flow["id"]]
-                    self.assertEqual((edge.get("source"), edge.get("target")), (flow["src"], flow["dst"]))
-                    self.assertIn(flow["data"], edge.get("value"))
-                    self.assertIn(flow["protocol"], edge.get("value"))
-                self.assertEqual(sum(cell.get("value") == "Firewall" for cell in cells.values()), level * 4)
+    def test_dfd_balances_parent_flows_and_preserves_the_declared_direction(self):
+        model = level1(self.data["network"])
+        nodes = model["nodes"]
+
+        def drawing(stem):
+            root = ElementTree.parse(BASE / "output" / "task1" / f"{stem}.drawio")
+            return {cell.get("id"): cell for cell in root.findall(".//mxCell")}
+
+        def crossings(cells):
+            return {key: (cell.get("source"), cell.get("target"), cell.get("value"))
+                    for cell in cells.values() if cell.get("flowRefs")
+                    for key in cell.get("flowRefs").split(",")}
+
+        context, overview, detail = (drawing(stem) for stem in
+                                    ("DFD_Context", "DFD_Level_0", "DFD_Level_1"))
+        projected = {}
+        external = {}
+        for flow in model["flows"]:
+            key, src, dst = (flow[k] for k in ("id", "src", "dst"))
+            self.assertEqual(crossings(detail)[key][:2], (src, dst))
+            self.assertIn(flow["data"], detail[key].get("value"))
+            if flow["status"] != "assumed":
+                self.assertIn(flow["protocol"], detail[key].get("value"))
+            parent_src, parent_dst = (nodes[k].get("parent", k) for k in (src, dst))
+            if parent_src != parent_dst:
+                projected[key] = (parent_src, parent_dst)
+            if any(nodes[k]["kind"] == "External entity" for k in (src, dst)):
+                external[key] = tuple(k if nodes[k]["kind"] == "External entity" else "P0" for k in (src, dst))
+        self.assertEqual(projected, {key: value[:2] for key, value in crossings(overview).items()})
+        self.assertEqual(external, {key: value[:2] for key, value in crossings(context).items()})
+        self.assertEqual(set(crossings(detail)) - set(crossings(overview)), {"F2", "F10", "A10"})
+        self.assertEqual(sum(c.get("value") == "Firewall" for c in detail.values()), 4)
+        self.assertFalse(any(c.get("value") == "Firewall" for c in overview.values()))
+        for level in (context, overview):
+            edges = crossings(level).values()
+            for key, cell in level.items():
+                if "doubleEllipse" in cell.get("style", ""):
+                    self.assertTrue(any(src == key for src, _, _ in edges))
+                    self.assertTrue(any(dst == key for _, dst, _ in edges))
 
 
 if __name__ == "__main__":

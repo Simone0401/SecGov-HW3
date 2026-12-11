@@ -1,0 +1,19 @@
+mitigation,declared_flows_blocked,declared_flows_to_retest,validation
+M01,,,Check service continuity and the stated control objective.
+M02,,,Check service continuity and the stated control objective.
+M03,,,Check service continuity and the stated control objective.
+M04,,F8,"Retire FTP after partners can authenticate, transfer a file and receive a receipt on SFTP."
+M05,,,Check service continuity and the stated control objective.
+M06,,F2,Verify portal-to-application order processing after the application patch.
+M07,,,Verify secure-channel compatibility of approved domain clients before completing enforcement.
+M08,,,Check service continuity and the stated control objective.
+M09,,,Check service continuity and the stated control objective.
+M10,,"F2, F3",The removed H01-to-H20 rule is outside F1–F10. Verify the supported application route.
+M11,,,Confirm dependencies of corp-lan users on affected server ports before segmenting.
+M12,,,Check service continuity and the stated control objective.
+M13,,F9,Verify each VPN role can still reach its approved destinations after the downstream policy change.
+M14,,,The structured scope is all-hosts. Confirm intended host coverage against the server-only wording.
+M15,,,Check service continuity and the stated control objective.
+M16,,,Check service continuity and the stated control objective.
+M17,,,Confirm approved jump-host operators can still authenticate using the retained method.
+M18,,,Check service continuity and the stated control objective.

@@ -4,7 +4,6 @@ from collections import defaultdict, deque
 from dataclasses import asdict, dataclass
 import json
 import math
-from pathlib import Path
 import time
 
 from script.task1.loader import BASE, load_network, matching_rules
@@ -26,6 +25,7 @@ class Transition:
     rate: float
     impact: float
     port: int = 0
+    basis: str = ""
 
 
 @dataclass(frozen=True)
@@ -41,6 +41,8 @@ class RiskPath:
     def metrics(self, effort_floor, time_factor=1.0):
         mt = sum(duration * (time_factor if adjustable else 1.0)
                  for duration, adjustable in self.score_times)
+        if not 0 < effort_floor < mt:
+            raise ValueError(f"{self.id}: likelihood requires 0 < minimum effort < path effort")
         likelihood = -20.0 * math.log1p(-effort_floor / mt) / math.log(10.0)
         return mt, likelihood, self.impact, likelihood * self.impact
 
@@ -58,14 +60,20 @@ def write_csv(path, rows, fields=None):
         writer.writerows(rows)
 
 
-def precondition(state, source_host, minimum):
-    """Apply the privilege threshold in the current capability state."""
+def precondition(state, source_host, minimum=None, *, channel=True):
+    """Gate the transition on the current access and, when needed, the service and policy."""
     host, held = state
-    return host == source_host and PRIVILEGE.get(held, 0) >= PRIVILEGE[minimum]
+    if not channel or host != source_host:
+        return False
+    if minimum is not None:
+        return PRIVILEGE.get(held, 0) >= PRIVILEGE[minimum]
+    return held in {*PRIVILEGE, "relay", "outside"}
 
 
 def postcondition(host, granted):
-    """Record the resulting capability without converting a read into a host session."""
+    """Record the scoped capability established by the reviewed condition."""
+    if granted not in {*PRIVILEGE, "read", "relay", "information"}:
+        raise ValueError(f"{host}: unsupported postcondition {granted!r}")
     return host, granted
 
 
@@ -75,8 +83,12 @@ def build_model(network, policy, scores):
     service_ports = {key: {s["port"] for s in host["services"] if s["port"]}
                      for key, host in hosts.items()}
     states = [OUTSIDE] + [(host, access) for host in hosts for access in ("user", "root")]
-    states += [(key, "relay") for key, (outcome, _) in policy["remote_outcomes"].items()
-               if outcome == "relay"]
+    conditions = policy["finding_conditions"]
+    expected = {f"{host['id']}/{item['cve']}" for host in hosts.values() for item in host["vulnerabilities"]}
+    if conditions.keys() != expected:
+        raise ValueError(f"Finding assumptions differ from inventory: {sorted(conditions.keys() ^ expected)}")
+    relays = {key.split("/")[0] for key, case in conditions.items() if case["outcome"] == "relay"}
+    states += [(host, "relay") for host in sorted(relays)]
     by_source = defaultdict(list)
     transitions = {}
     reviewed = []
@@ -86,22 +98,23 @@ def build_model(network, policy, scores):
         return any(port in rule["ports"]
                    for _, rule in matching_rules(network["firewall_rules"], *pair))
 
-    def eligible_origins(target, port, restricted=False):
+    def eligible_origins(target, port, minimum=None, restricted=False):
         return [s for s in states if s[0] != target and (not restricted or s != OUTSIDE)
-                and allowed(s[0], target, port)]
+                and precondition(s, s[0], minimum, channel=port in service_ports[target]
+                                 and allowed(s[0], target, port))]
 
-    def new_edge(source, target, kind, reference, rate, impact, port):
+    def new_edge(source, target, kind, reference, rate, impact, port, basis):
         # A step at the same privilege or lower contributes no new state.
         if source[0] == target[0] and PRIVILEGE.get(source[1], 0) >= PRIVILEGE.get(target[1], 0):
             return
         identifier = f"B{len(transitions)+1:03}"
-        edge = Transition(identifier, source, target, kind, reference, rate, impact, port)
+        edge = Transition(identifier, source, target, kind, reference, rate, impact, port, basis)
         transitions[identifier] = edge
         by_source[source].append(edge)
 
-    def document(host, reference, outcome, reason, before):
-        reviewed.append({"host": host, "reference": reference, "outcome": outcome,
-                         "included_edges": len(transitions)-before, "basis": reason})
+    def document(host, reference, prerequisite, outcome, reason, before):
+        reviewed.append({"host": host, "reference": reference, "precondition": prerequisite,
+                         "outcome": outcome, "included_edges": len(transitions)-before, "basis": reason})
 
     fallback_impact, control_rate = policy["fallback_goal_impact"], policy["control_rate"]
     for key, host in hosts.items():
@@ -114,52 +127,61 @@ def build_model(network, policy, scores):
             rate = metric["exploitability_score"]/8.22 if metric else control_rate
             impact = sum(IMPACT[value] for value in metric["cia"]) if metric else fallback_impact
             before = len(transitions)
+            case = conditions[ref]
+            outcome, reason, minimum = (case[field] for field in ("outcome", "basis", "minimum"))
             if port == 0:
-                outcome = "root"
-                reason = "Local privilege-increase hypothesis requires an existing host session."
-                origins = [s for s in states if precondition(s, key, "user")]
+                if minimum not in PRIVILEGE:
+                    raise ValueError(f"{ref}: local findings need a reviewed minimum privilege")
+                prerequisite = f"{minimum} on {key}"
+                origins = [s for s in states if precondition(s, key, minimum)]
             else:
-                outcome, reason = policy["remote_outcomes"][key]
-                origins = [] if outcome == "excluded" else eligible_origins(key, port)
+                prerequisite = f"Permitted connection to {item['service']}/{port}; "
+                prerequisite += f"{minimum} on source" if minimum else "an eligible source capability"
+                origins = eligible_origins(key, port, minimum)
             if not metric:
                 reason += " CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults."
-            for source in origins:
-                new_edge(source, postcondition(key, outcome), "finding", ref, rate, impact, port)
-            document(key, code, outcome, reason, before)
+            if outcome != "excluded":
+                for source in origins:
+                    new_edge(source, postcondition(key, outcome), "finding", ref, rate, impact,
+                             port, f"{prerequisite}. {reason}")
+            document(key, code, prerequisite, outcome, reason, before)
 
         for item in host.get("misconfigurations", []):
             before = len(transitions)
             port = by_name[item["service"]]
+            prerequisite = f"Permitted internal connection to {item['service']}/{port}"
+            reason = "The relevant account control must be ineffective."
             for source in eligible_origins(key, port, restricted=True):
                 new_edge(source, postcondition(key, item["grants"]), "configuration",
-                         item["id"], control_rate, fallback_impact, port)
-            document(key, item["id"], item["grants"],
-                     "Conditional on an allowed connection and ineffective account controls.", before)
+                         item["id"], control_rate, fallback_impact, port, f"{prerequisite}. {reason}")
+            document(key, item["id"], prerequisite, item["grants"], reason, before)
 
     for trust in network["trust_relations"]:
         key, source, target = (trust[field] for field in ("id", "from_host", "to_host"))
         port, outcome = policy["trust_channels"][key]
         minimum = trust.get("requires", "user on source").split()[0]
         before = len(transitions)
-        if port in service_ports[target] and allowed(source, target, port):
-            for state in states:
-                if precondition(state, source, minimum):
-                    new_edge(state, postcondition(target, outcome), "trust", key,
-                             policy["trust_rate"], fallback_impact, port)
-            reason = "Declared reliance, inventoried service and directional permission agree."
-        else:
-            reason = "Destination service or directional policy is unconfirmed for the assumed channel."
-        document(target, key, outcome, reason, before)
+        prerequisite = f"{minimum} on {source}; inventoried service and allow rule on port {port}"
+        channel = port in service_ports[target] and allowed(source, target, port)
+        reason = ("Declared reliance, inventoried service and directional permission agree." if channel
+                  else "Destination service or directional policy is unconfirmed for the assumed channel.")
+        for state in states:
+            if precondition(state, source, minimum, channel=channel):
+                new_edge(state, postcondition(target, outcome), "trust", key,
+                         policy["trust_rate"], fallback_impact, port, f"{prerequisite}. {reason}")
+        document(target, key, prerequisite, outcome, reason, before)
 
     for case in policy["data_access_cases"]:
         key, source, target, port = (case[field] for field in ("id", "source", "target", "port"))
         before = len(transitions)
-        if port in service_ports[target] and allowed(source, target, port):
-            for state in states:
-                if precondition(state, source, case["starting_access"]):
-                    new_edge(state, postcondition(target, "read"), "authorization", key,
-                             control_rate, fallback_impact, port)
-        document(target, key, "read", case["evidence"], before)
+        minimum = case["starting_access"]
+        prerequisite = f"{minimum} on {source}; inventoried service and allow rule on port {port}"
+        channel = port in service_ports[target] and allowed(source, target, port)
+        for state in states:
+            if precondition(state, source, minimum, channel=channel):
+                new_edge(state, postcondition(target, "read"), "authorization", key,
+                         control_rate, fallback_impact, port, f"{prerequisite}. {case['evidence']}")
+        document(target, key, prerequisite, "read", case["evidence"], before)
     return zones, by_source, transitions, reviewed
 
 

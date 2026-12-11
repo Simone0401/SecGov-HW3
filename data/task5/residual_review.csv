@@ -1,7 +1,28 @@
-threat,exposure,treatment,proposed_response,portfolio_coverage
-ST-H20-I,Excessive database read access,Reduce,Limit data roles and verify record-level entitlements for every approved application connection.,Limited. The modelled portfolio removes some routes to the application. It leaves the database grants unchanged.
-ST-H04-E,VPN authorization beyond assigned role,Reduce,Restrict VPN access by role and verify segmentation for representative users.,Outside the selected controls.
-ST-F2-T,Order modification in transit,Reduce,Require authenticated encryption for the backend channel and verify its integrity controls.,Limited. M06 addresses the application finding. The HTTP transport is a separate exposure.
-ST-H01-F1-D,Public checkout overload,Reduce,Validate ingress rate limits and checkout capacity under peak demand.,Outside the selected controls.
-ST-F8-I,Partner file exposure,Reduce,Require encrypted file transfer and confirm that the original FTP service is retired.,Outside the selected controls. Consider M04 for this separate confidentiality issue.
-ST-H19-R,Audit records unavailable for attribution,Reduce,Test log retention and restrict changes to evidentiary records.,Outside the selected controls.
+threat,portfolio_coverage,treatment,proposed_response,owner_role,validation_evidence
+ST-F2-T,Indirect via M06,Reduce,Require authenticated encryption on F2.,Order application owner,Confirm integrity protection and compare submitted and received quantities.
+ST-F2-I,Open,Reduce,Use an authenticated encrypted channel on F2.,Order application owner,Check that order payloads are encrypted end to end.
+ST-F8-T,Open,Reduce,Replace plaintext FTP with authenticated file transfer under M04.,Partner integration owner,Check file integrity and an approved partner transfer before retiring FTP.
+ST-F8-I,Open,Reduce,Move file transfer to SFTP under M04 and retire plain FTP.,Partner integration owner,Verify a partner transfer and confirm FTP is disabled.
+ST-F10-T,Open,Reduce,Authenticate the metrics channel and validate message integrity.,Monitoring owner,Compare a known test reading at source and dashboard.
+ST-F10-I,Open,Reduce,Encrypt metrics in transit and restrict visibility to operators.,Monitoring owner,Review transport configuration and authorized recipients.
+ST-H01-F1-D,Open,Reduce,Apply ingress limits and plan checkout capacity.,Web shop owner,Measure checkout success and latency under representative peak load.
+ST-H01-F1-R,Open,Reduce,"Record order confirmation, authenticated customer and transaction reference together.",Web shop owner,Trace a sample disputed order to its confirmation and audit record.
+ST-H04-F9-D,Open,Reduce,Apply session rate limits and plan VPN capacity.,Network operations,Measure session setup under peak demand and verify recovery.
+ST-H04-E,Open,Reduce,Restrict VPN access by role and destination. Review M13 against required access.,Network operations,Check effective routes using approved profiles from two roles.
+ST-H05-F8-D,Open,Reduce,Set transfer quotas and monitor capacity.,Partner integration owner,Confirm that an approved transfer succeeds when one account reaches its quota.
+ST-H05-F8-R,Open,Reduce,"Record authenticated sender, transfer ID and receipt.",Partner integration owner,Reconcile a sample partner receipt with the retained transfer event.
+ST-S-H05-I,Open,Reduce,Restrict archived submissions to the corresponding partner support roles.,Partner integration owner,Review access to another partner's record using a read-only role check.
+ST-H17-F2-R,Open,Reduce,Record order changes against an ACME service identity and correlation ID.,Order application owner,Trace a sample order change across portal and application records.
+ST-H17-S,Open,Reduce,Authenticate the order portal service identity at the backend.,Order application owner,Review service-identity policy and verify the backend accepts only assigned service identities.
+ST-H18-I,Open,Reduce,Encrypt backups and restrict read access to authorized operators.,Backup owner,Review access to backup copies and verify an approved restore.
+ST-H19-R,Open,Reduce,Protect audit log retention and restrict deletion.,Monitoring owner,Check availability and integrity of a sample event across the required retention period.
+ST-H20-I,Indirect via M06,Reduce,Limit data roles and verify record-level entitlements.,Customer data owner,Review grants and verify that an approved application role can read only the required fields and records.
+ST-H20-T,Open,Reduce,Restrict customer-record writes to named application operations.,Customer data owner,Review write permissions against the approved record-maintenance roles.
+ST-H21-I,Indirect via M06 and M17,Reduce,Reduce finance read entitlement on application and management sessions.,Finance data owner,Compare effective read scopes with the finance access policy.
+ST-H21-T,Open,Reduce,Require restricted write roles and approval for payroll changes.,Finance data owner,Reconcile an approved change to its authorization and audit event.
+ST-H22-I,Open,Reduce,Restrict HR record visibility by workforce role.,HR data owner,Review permissions for representative HR roles against the approved scope.
+ST-H22-T,Open,Reduce,Require controlled write access and audit HR record changes.,HR data owner,Reconcile a sample change to its authorized role and approval.
+ST-S-H27-T,Open,Reduce,Restrict dashboard editing and retain configuration history.,Monitoring owner,Review shared dashboard editors and compare a sample change with source control or history.
+ST-E1-F1-S,Open,Reduce,Verify customer identity before attributing an order.,Web shop owner,Reconcile a sample order confirmation with the associated identity session.
+ST-E3-F9-S,Open,Reduce,Require verified VPN identities and review credential lifecycle controls.,Network operations,Check MFA policy and a sample account revocation.
+ST-E2-F8-S,Open,Reduce,Use partner-specific credentials and verify the sender during the SFTP migration.,Partner integration owner,Review account ownership and reconcile one approved transfer to the named partner.

@@ -1,123 +1,158 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
-  <diagram name="Level 0" id="acme-detail">
-    <mxGraphModel page="1" grid="1" pageScale="1" pageWidth="1620" pageHeight="770" background="#FFFFFF">
+  <diagram name="Level 0 functional draft">
+    <mxGraphModel page="1" grid="1" pageScale="1" pageWidth="1920" pageHeight="985" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" parent="1" vertex="1" value="ACME Retail Ltd. | Level 0 data flow diagram" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="9.5" y="27.0" width="635" height="36" />
+        <mxCell id="title" parent="1" vertex="1" value="ACME Retail | Level 0 functional draft" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=27;fontStyle=1;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="0.0" y="23.5" width="1920" height="35" />
         </mxCell>
         <mxCell id="TB1" parent="1" edge="1" style="endArrow=none;dashed=1;strokeColor=#788693;strokeWidth=1.5;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="315" y="90" />
-            <mxPoint as="targetPoint" x="315" y="715" />
+            <mxPoint as="sourcePoint" x="315.0" y="74.0" />
+            <mxPoint as="targetPoint" x="315.0" y="950.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zone-dmz-server" parent="1" edge="1" style="endArrow=none;dashed=1;strokeColor=#788693;strokeWidth=1.5;">
+        <mxCell id="header-Actors" parent="1" vertex="1" value="Actors" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="10.0" y="75.0" width="250" height="26" />
+        </mxCell>
+        <mxCell id="header-ACME functions" parent="1" vertex="1" value="ACME functions" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="560.0" y="75.0" width="250" height="26" />
+        </mxCell>
+        <mxCell id="header-Business records" parent="1" vertex="1" value="Business records" style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="1575.0" y="75.0" width="250" height="26" />
+        </mxCell>
+        <mxCell id="F1" parent="1" edge="1" source="ext-customer" target="P1" value="F1  orders&#10;HTTPS" flowRefs="F1" labelX="322.0" labelY="128.0" style="exitX=1.0;exitY=0.33333333333333337;exitPerimeter=0;entryX=0.0;entryY=0.33333333333333337;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;dashed=0;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="685" y="90" />
-            <mxPoint as="targetPoint" x="685" y="715" />
+            <mxPoint as="offset" x="-3.0" y="-16.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zone-server-right" parent="1" edge="1" style="endArrow=none;dashed=1;strokeColor=#788693;strokeWidth=1.5;">
+        <mxCell id="F3" parent="1" edge="1" source="P1" target="P6" value="F3  customer-records&#10;MySQL" flowRefs="F3" labelX="918.0" labelY="196.0" style="exitX=0.9645045706018718;exitY=0.5638310854373993;exitPerimeter=0;entryX=0.04707173327327557;entryY=0.1659404107650675;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;dashed=0;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1258" y="90" />
-            <mxPoint as="targetPoint" x="1258" y="715" />
+            <mxPoint as="offset" x="9.28448809310953" y="-3.582459374681406" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="zone-db-management" parent="1" edge="1" style="endArrow=none;dashed=1;strokeColor=#788693;strokeWidth=1.5;">
+        <mxCell id="F4" parent="1" edge="1" source="P1" target="P6" value="F4  invoices&#10;PostgreSQL" flowRefs="F4" labelX="1072.0" labelY="214.0" style="exitX=0.9529282667267234;exitY=0.8340595892349325;exitPerimeter=0;entryX=0.03549542939812822;entryY=0.43616891456260065;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;dashed=0;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1258" y="535" />
-            <mxPoint as="targetPoint" x="1605" y="535" />
+            <mxPoint as="offset" x="165.71551190689058" y="-3.417540625318594" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="header-db-zone" parent="1" vertex="1" value="db-zone" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#53616B;">
-          <mxGeometry as="geometry" x="1360.0" y="91.0" width="240" height="26" />
+        <mxCell id="F5–F7" parent="1" edge="1" source="P4" target="P6" value="F5–F7  db-backup&#10;SSH · unverified" flowRefs="F5,F6,F7" labelX="1090.0" labelY="332.0" style="exitX=0.9317721620668187;exitY=0.24786352888932323;exitPerimeter=0;entryX=0.06822783793318193;entryY=0.7521364711106768;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#925521;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="2.5" y="31.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="header-dmz" parent="1" vertex="1" value="dmz" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#53616B;">
-          <mxGeometry as="geometry" x="403.0" y="91.0" width="240" height="26" />
+        <mxCell id="F8" parent="1" edge="1" source="ext-partner" target="P2" value="F8  partner-files&#10;FTP" flowRefs="F8" labelX="323.0" labelY="549.0" style="exitX=1.0;exitY=0.33333333333333337;exitPerimeter=0;entryX=0.0;entryY=0.33333333333333337;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;dashed=0;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-2.0" y="-15.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="header-internet" parent="1" vertex="1" value="Internet / external" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#53616B;">
-          <mxGeometry as="geometry" x="15.0" y="91.0" width="240" height="26" />
+        <mxCell id="F9" parent="1" edge="1" source="ext-employee" target="P3" value="F9  vpn-session&#10;HTTPS" flowRefs="F9" labelX="323.0" labelY="744.0" style="exitX=1.0;exitY=0.33333333333333337;exitPerimeter=0;entryX=0.0;entryY=0.33333333333333337;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;dashed=0;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-2.0" y="-15.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="header-mgmt" parent="1" vertex="1" value="mgmt" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#53616B;">
-          <mxGeometry as="geometry" x="1360.0" y="557.0" width="240" height="26" />
+        <mxCell id="A01" parent="1" edge="1" source="P1" target="ext-customer" value="A01  Order receipt&#10;assumed" flowRefs="A01" labelX="322.0" labelY="181.0" style="exitX=0.0;exitY=0.6666666666666666;exitPerimeter=0;entryX=1.0;entryY=0.6666666666666666;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-3.0" y="15.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="header-server-lan" parent="1" vertex="1" value="server-lan" style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#53616B;">
-          <mxGeometry as="geometry" x="773.0" y="91.0" width="240" height="26" />
+        <mxCell id="A02" parent="1" edge="1" source="P2" target="ext-partner" value="A02  Transfer outcome&#10;assumed" flowRefs="A02" labelX="323.0" labelY="602.0" style="exitX=0.0;exitY=0.6666666666666666;exitPerimeter=0;entryX=1.0;entryY=0.6666666666666666;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-2.0" y="16.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="key" parent="1" vertex="1" value="Dashed lines mark trust boundaries between zones." style="text;html=0;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#53616B;">
-          <mxGeometry as="geometry" x="9.5" y="723.0" width="515" height="24" />
+        <mxCell id="A03" parent="1" edge="1" source="P3" target="ext-employee" value="A03  Session outcome&#10;assumed" flowRefs="A03" labelX="323.0" labelY="799.0" style="exitX=0.0;exitY=0.6666666666666666;exitPerimeter=0;entryX=1.0;entryY=0.6666666666666666;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-2.0" y="18.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H01" parent="1" vertex="1" value="H01&#10;web-shop" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="418.0" y="131.0" width="210" height="78" />
+        <mxCell id="A04" parent="1" edge="1" source="S-H18" target="P4" value="A04  Retained backup set&#10;assumed" flowRefs="A04" labelX="970.0" labelY="455.0" style="exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="95.0" y="32.5" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H04" parent="1" vertex="1" value="H04&#10;vpn-gw" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="418.0" y="461.0" width="210" height="78" />
+        <mxCell id="A05" parent="1" edge="1" source="S-H19" target="P5" value="A05  Audit records&#10;assumed" flowRefs="A05" labelX="803.0" labelY="833.0" style="exitX=0.5;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-72.0" y="-2.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H05" parent="1" vertex="1" value="H05&#10;ftp-partners" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="418.0" y="321.0" width="210" height="78" />
+        <mxCell id="A06" parent="1" edge="1" source="P5" target="S-H27" value="A06  Dashboard metrics&#10;assumed" flowRefs="A06" labelX="1150.0" labelY="743.0" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-177.5" y="-27.0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H17" parent="1" vertex="1" value="H17&#10;app-server" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="788.0" y="131.0" width="210" height="78" />
+        <mxCell id="A07" parent="1" edge="1" source="P6" target="S-H20" value="A07  Customer record request&#10;assumed" flowRefs="A07" labelX="1590.0" labelY="180.0" style="exitX=0.9078299968666973;exitY=0.21073421623754118;exitPerimeter=0;entryX=0.0;entryY=0.8546401515151515;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="59.67785032899678" y="-30.657354135838858" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H18" parent="1" vertex="1" value="H18&#10;backup" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="788.0" y="381.0" width="210" height="78" />
+        <mxCell id="A08" parent="1" edge="1" source="P6" target="S-H21" value="A08  Finance record request&#10;assumed" flowRefs="A08" labelX="1600.0" labelY="305.0" style="exitX=0.9558314338125575;exitY=0.7054694720594479;exitPerimeter=0;entryX=0.0;entryY=0.27462121212121215;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="64.63769944968135" y="9.657007422038191" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H19" parent="1" vertex="1" value="H19&#10;log-server" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="788.0" y="611.0" width="210" height="78" />
+        <mxCell id="A09" parent="1" edge="1" source="P6" target="S-H22" value="A09  HR record request&#10;assumed" flowRefs="A09" labelX="1632.0" labelY="429.0" style="exitX=0.7523811766719876;exitY=0.9316291714674336;exitPerimeter=0;entryX=0.20764119601328945;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="96.19765086804591" y="40.25623734157466" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H20" parent="1" vertex="1" value="H20&#10;db-customers" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="1375.0" y="131.0" width="210" height="78" />
+        <mxCell id="A11" parent="1" edge="1" source="P2" target="S-H05" value="A11  Received partner file&#10;assumed" flowRefs="A11" labelX="610.0" labelY="628.0" style="exitX=0.49214382707984244;exitY=0.9999382767372873;exitPerimeter=0;entryX=0.5078571428571428;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#647483;strokeWidth=2;dashed=1;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="97.49989815661661" y="3.002036867669517" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="H21" parent="1" vertex="1" value="H21&#10;db-finance" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="1375.0" y="269.0" width="210" height="78" />
+        <mxCell id="ext-customer" parent="1" vertex="1" value="E1&#10;Customer" style="shape=rectangle;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=white;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="30.0" y="122.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="H22" parent="1" vertex="1" value="H22&#10;db-hr" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="1375.0" y="413.0" width="210" height="78" />
+        <mxCell id="ext-partner" parent="1" vertex="1" value="E2&#10;Business partner" style="shape=rectangle;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=white;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="30.0" y="542.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="H27" parent="1" vertex="1" value="H27&#10;monitoring" style="shape=ellipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="1375.0" y="611.0" width="210" height="78" />
+        <mxCell id="ext-employee" parent="1" vertex="1" value="E3&#10;Remote employee" style="shape=rectangle;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=white;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="30.0" y="737.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="ext-customer" parent="1" vertex="1" value="E1  Customer&#10;ext-customer" style="shape=rectangle;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=white;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="30.0" y="131.0" width="210" height="78" />
+        <mxCell id="S-H05" parent="1" vertex="1" value="S-H05&#10;Partner files" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="405.0" y="642.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="ext-employee" parent="1" vertex="1" value="E3  Remote employee&#10;ext-employee" style="shape=rectangle;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=white;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="30.0" y="461.0" width="210" height="78" />
+        <mxCell id="S-H18" parent="1" vertex="1" value="S-H18&#10;Backup copies" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="770.0" y="472.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="ext-partner" parent="1" vertex="1" value="E2  Business partner&#10;ext-partner" style="shape=rectangle;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=white;strokeWidth=2;fontFamily=Arial;fontSize=18;fontColor=#1D2934;">
-          <mxGeometry as="geometry" x="30.0" y="321.0" width="210" height="78" />
+        <mxCell id="S-H19" parent="1" vertex="1" value="S-H19&#10;Audit logs" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="770.0" y="867.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F1" parent="1" edge="1" source="ext-customer" target="H01" value="F1  orders&#10;HTTPS" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="0.040000000000000036" y="0" />
+        <mxCell id="S-H20" parent="1" vertex="1" value="S-H20&#10;Customer records" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="1675.0" y="122.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F2" parent="1" edge="1" source="H01" target="H17" value="F2  order-requests&#10;HTTP" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="0.040000000000000036" y="0" />
+        <mxCell id="S-H21" parent="1" vertex="1" value="S-H21&#10;Finance records" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="1675.0" y="297.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F3" parent="1" edge="1" source="H17" target="H20" value="F3  customer-records&#10;MySQL" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="-0.16000000000000003" y="0" />
+        <mxCell id="S-H22" parent="1" vertex="1" value="S-H22&#10;HR records" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="1675.0" y="487.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F4" parent="1" edge="1" source="H17" target="H21" value="F4  invoices&#10;PostgreSQL" style="exitX=0.9224837647809474;exitY=0.7674088040744305;exitPerimeter=0;entryX=0.0;entryY=0.18352771589568873;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="-0.31999999999999995" y="0" />
+        <mxCell id="S-H27" parent="1" vertex="1" value="S-H27&#10;Dashboards" style="shape=cylinder;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="1675.0" y="737.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F5" parent="1" edge="1" source="H18" target="H20" value="F5  db-backup&#10;SSH" style="exitX=0.8286359822543274;exitY=0.12317326107648213;exitPerimeter=0;entryX=0.06394285714285658;entryY=1.0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="-0.4" y="0" />
+        <mxCell id="P1" parent="1" vertex="1" value="P1&#10;Process orders" style="shape=doubleEllipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="410.0" y="122.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F6" parent="1" edge="1" source="H18" target="H21" value="F6  db-backup&#10;SSH" style="exitX=0.9447508598035894;exitY=0.2715340885296725;exitPerimeter=0;entryX=0.0;entryY=0.7568470711571222;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="-0.12" y="0" />
+        <mxCell id="P2" parent="1" vertex="1" value="P2&#10;Exchange partner files" style="shape=doubleEllipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="410.0" y="542.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F7" parent="1" edge="1" source="H18" target="H22" value="F7  db-backup&#10;SSH" style="exitX=0.9947001324554847;exitY=0.5726070172127038;exitPerimeter=0;entryX=0.0;entryY=0.42661512252653633;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="-0.16000000000000003" y="0" />
+        <mxCell id="P3" parent="1" vertex="1" value="P3&#10;Provide remote access" style="shape=doubleEllipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="410.0" y="737.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F8" parent="1" edge="1" source="ext-partner" target="H05" value="F8  partner-files&#10;FTP" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="0.040000000000000036" y="0" />
+        <mxCell id="P4" parent="1" vertex="1" value="P4&#10;Manage backups" style="shape=doubleEllipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="770.0" y="307.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F9" parent="1" edge="1" source="ext-employee" target="H04" value="F9  vpn-session&#10;HTTPS" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="0.040000000000000036" y="0" />
+        <mxCell id="P5" parent="1" vertex="1" value="P5&#10;Monitor operations" style="shape=doubleEllipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="770.0" y="737.0" width="210" height="66" />
         </mxCell>
-        <mxCell id="F10" parent="1" edge="1" source="H19" target="H27" value="F10  metrics&#10;HTTP" style="exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#34596C;strokeWidth=2;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;">
-          <mxGeometry as="geometry" relative="1" x="0.040000000000000036" y="0" />
+        <mxCell id="P6" parent="1" vertex="1" value="P6&#10;Serve business data" style="shape=doubleEllipse;whiteSpace=wrap;html=0;boundedLbl=0;size=10;strokeColor=#34596C;fillColor=#EFF5F7;strokeWidth=2;fontFamily=Arial;fontSize=17;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="1195.0" y="229.0" width="210" height="66" />
+        </mxCell>
+        <mxCell id="key" parent="1" vertex="1" value="Dashed boundaries mark changes in trust. Flow labels identify assumptions and service gaps." style="text;html=0;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#1D2934;">
+          <mxGeometry as="geometry" x="0.0" y="949.0" width="1920" height="24" />
         </mxCell>
       </root>
     </mxGraphModel>

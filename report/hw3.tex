@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,graphicx,booktabs,tabularx,amsmath,textcomp}
+\usepackage{lmodern,microtype,graphicx,booktabs,tabularx,amsmath,textcomp,pdflscape}
 \usepackage[margin=24mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
@@ -8,173 +8,172 @@
 \setcounter{tocdepth}{1}
 \raggedbottom
 \graphicspath{{output/task1/}{output/task3/}{output/task4/}}
-\hypersetup{pdftitle={ACME Retail | HW3 Threat Modeling},pdfauthor={Argento Simone and Christian Capitani}}
+\hypersetup{pdftitle={ACME Retail | HW3 Threat Modelling},pdfauthor={Argento Simone and Christian Capitani}}
+\input{hw3_results.tex}
+
 \begin{document}
-\thispagestyle{empty}
 \begin{center}
-  \vspace*{10mm}
-  {\LARGE Threat Modeling for ACME Retail Ltd.\par}
-  {\large Security Governance --- HW3 Final Delivery\par}
-  \vspace{5mm}
-  {\large Argento Simone and Christian Capitani\par}
+  {\small Security Governance \quad 2026--2027\par}
+  \vspace{9mm}
+  {\LARGE\bfseries ACME Retail Ltd.\par}
+  \vspace{2mm}
+  {\Large Threat modelling and risk treatment\par}
   \vspace{3mm}
-  11 December 2026
+  Homework 3 \quad 11 December 2026
 \end{center}
-\tableofcontents
 
-\clearpage
 \section{Group members and contributions}
-\textbf{Argento Simone} prepared the system model and DFDs, conducted the STRIDE review, built the defensive risk model and evaluated the mitigation portfolios. He integrated the five tasks in this report.
+\textbf{Argento Simone} is responsible for the system model, STRIDE review, risk analysis, mitigation comparison and final report.
 
-\textbf{Christian Capitani} prepared the library mapping in Task 3, including the review of catalogue candidates, CVE coverage and ATT\&CK heatmap.
+\textbf{Christian Capitani} prepared the Task 3 mapping, including the review of catalogue candidates, CVE coverage and the ATT\&CK heatmap.
 
-\textbf{Use of generative AI.} AI assistance was used to draft and lay out the DFDs, implement and test the scripts, review catalogue mappings, prepare figures and revise the report. Figure 1 uses the AI-assisted Level 0 drawing in the repository.
+Generative AI assisted with the DFD drafts, scripts, checks and report editing. The repository includes an editable AI-assisted Level 0 draft. The manual Level 0 required by the assignment still needs the author's hand-drawn or manually laid out export.
 
 \section{Project repository}
 \url{https://github.com/Simone0401/SecGov-HW3}
 
-The repository provides the input, scripts for LOADER, STRIDE, MAPPER, AG and MITIGATE in \texttt{script/}, sanity checks in \texttt{test/}, and a README with reproduction instructions. The task directories under \texttt{output/} contain the underlying diagrams, tables, risk paths and mitigation comparisons.
+The README links the DFDs, reachability matrix, STRIDE and risk explorers. It gives the commands to run the five task scripts, check the outputs and compile this report. The revision is on \texttt{hw3/revisione-consegna}.
 
-\section{Task 1 --- System model}
-The model covers 27 ACME hosts in six internal zones and an Internet zone. The three external entities are customers, business partners and remote employees. The ten declared flows cover orders, records, backups, partner files, remote access and monitoring. The DFDs show the endpoints of those flows. The system graph and reachability matrix also include hosts and services outside the DFD.
+\tableofcontents
+\clearpage
+
+\section{Task 1. System model}
+The scope covers 27 ACME hosts, six internal zones and an Internet zone. The Context DFD shows ACME as one process. Its three external actors submit orders, partner files and VPN session requests. The web shop on H01 is an ACME process. The customer is outside the boundary.
+
+Level 0 describes the six activities those exchanges depend on. Order processing, for example, consists of receiving the order on H01 and handling it on H17. F2 is internal to that activity at Level 0 and visible between processes 1.1 and 1.2 at Level 1. The monitoring activity similarly opens into H19 and H27 with F10 between them. The diagrams preserve the directions and data crossing the parent boundaries. The Level 1 record distinguishes the DB services from the stores they access.
+
+The Level 1 diagram is generated from the configuration and the documented functional design. Labels A01--A11 identify assumed logical exchanges. For instance, A01 models an order receipt, while F1 is the order submission declared in the JSON. Wall symbols mark logical filters. The inventory and policy also cover infrastructure outside the functional DFD, including the H13 domain controller.
 
 \begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
-\toprule Target & Security goal and business rationale\\\midrule
-G1 · Customer DB (H20) & Protect the confidentiality of customer records and payment tokens. The supplied scenario uses root access as its success threshold for exfiltration.\\
-G2 · Domain controller (H13) & Preserve the integrity of directory identities and permissions. Domain administration determines who can authenticate and what they can access.\\
-G3 · Finance DB (H21) & Restrict payroll and ledger access to authorized users. Read access is enough to disclose the records.\\\bottomrule
-\end{tabularx}
-
-The direction and ports of a connection come from the firewall policy. As in lecture slide 26, the matrix places sources on rows, destinations on columns and groups hosts by zone. A blank cell denotes an unmatched rule. I assume default deny, including within a zone, and treat the diagonal as identity. The browser view displays the matching rules and ports when a cell is selected or hovered.
-
-The Level 1 drawing is generated from the configuration. Walls mark logical filters and leave the physical firewall layout unspecified. F5--F7 illustrate a gap between the flow list and service inventory. Port 22 is permitted toward the database zone, while the three database hosts have no listed SSH service.
-
-\clearpage
-\subsection{Data flow diagrams}
-\begin{figure}[h!]
-\centering
-\includegraphics[width=\linewidth]{DFD_Level_0.png}
-\caption{Level 0 overview of the ten declared flows.}
-\end{figure}
-
-\begin{figure}[h!]
-\centering
-\includegraphics[width=\linewidth]{DFD_Level_1.png}
-\caption{Generated Level 1 DFD and logical firewall boundaries.}
-\end{figure}
-\clearpage
-
-\section{Task 2 --- STRIDE threat elicitation}
-The review covers 23 elements: three external entities, seven processes, three data stores and ten flows. It produces 24 scenarios across all six STRIDE categories. For a scenario that depends on a connection, the evidence includes a compatible destination service and a directional allow rule. The STRIDE table gives a concrete ACME example and the conditions it depends on. Transport scenarios for F5--F7 remain pending service verification. The local copies listed on the backup server remain within scope.
-
-\textbf{Customer data exposure.} The application-to-database connection on F3 and the listed MySQL service make unauthorized reading plausible if a valid session has excessive grants. H20 holds customer PII and payment tokens.
-
-\textbf{VPN access beyond role.} F9 reaches the VPN gateway and policy permits onward connections from it to the corporate network. An overly broad role could give a remote user access to resources outside their job.
-
-\textbf{Order modification.} If F2 lacks integrity protection and someone can alter its traffic, H17 could receive a different order quantity from the one submitted at checkout.
-
-\textbf{Checkout interruption.} F1 terminates at the public web shop. Load beyond its capacity or traffic limits could prevent customers from placing orders.
-
-\textbf{Partner file disclosure.} F8 is declared as FTP and the receiving service and rule agree. If the connection uses plain FTP without a protected channel, an observer could read partner material before it reaches ACME.
-
-\section{Task 3 --- Mapping to attack libraries}
-The review covers 22 distinct CVEs on 24 host--CVE pairs and two misconfigurations. NVD supplies the CVE-to-CWE assertions. CAPEC's weakness and ATT\&CK cross-references supply candidate chains. The review checks each candidate against the affected behavior and service. It records a contextual alternative when the catalogue link is missing or describes a different behavior.
-
-\textbf{Coverage.} The mapping assigns a technique to 18 of 22 CVEs (81.8\%) and 20 of 24 host--CVE pairs (83.3\%). Six CVEs yielded direct catalogue candidates. The 18 accepted CVE assignments use five ATT\&CK procedure associations, one CAPEC alternative and twelve contextual alternatives. Internal reachability supports the context of a mapping. A lateral-movement label also assumes that the behavior can carry access into another system.
-
-\textbf{STRIDE rule.} The tag follows the security property affected by each finding. Unauthorized execution or privilege gain concerns authorization, file or account disclosure concerns confidentiality, and acceptance of a false identity concerns authenticity. The same technique can therefore carry different tags on different rows.
-
-\clearpage
-\subsection{Unmapped cases and tactic coverage}
-\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}
-\toprule CVE & Reason for leaving the mapping open\\\midrule
-CVE-2011-2523 & The FTP version alone does not establish that the specific altered distribution is installed.\\
-CVE-2012-2122 & CAPEC suggests an authentication-bypass pattern. Its ATT\&CK cross-reference covers a different kind of elevation control.\\
-CVE-2018-7600 & The candidate techniques cover different mechanisms. The stated Drupal service has no inbound allow in the model.\\
-CVE-2022-22965 & The linked techniques cover artifact concealment. Deployment prerequisites and inbound permission are unresolved.\\\bottomrule
-\end{tabularx}
-
-\begin{figure}[h!]
-\centering
-\includegraphics[height=112mm]{ATTACK_Tactic_Heatmap.png}
-\caption{Tactic counts in Enterprise ATT\&CK v20.1.}
-\end{figure}
-
-Each cell counts distinct technique IDs once per tactic. The CVE mappings represent five distinct techniques. The two configuration findings bring that total to seven. The heatmap counts inventory associations. The default credentials on the printer, for instance, have a mapping even though there is no explicit inbound allow to the web UI.
-
-\clearpage
-\section{Task 4 --- Attack graph and risk}
-I used a directed privilege-state multigraph of conditional control failures. A transition requires a compatible destination service and allowed direction for remote access, an existing host session for local privilege elevation, or a supported channel and the specified privilege for a trust relationship. An information-only or data-read state cannot initiate host transitions. The domain goal uses administrative control. A data-read state qualifies for the finance confidentiality goal. The customer-data goal retains the exercise's root threshold.
-
-The full model contains 211 transitions, including states outside the reach of either starting condition. For each of the two starting conditions and three goals, I enumerated all simple paths that stop at first attainment of that goal. A reverse reachability check removes states that cannot lead to the goal. The model tracks one current capability and does not combine privileges from independent branches. The graph treats the Exchange relay as a conditional assumption, and excludes trust channels whose service or firewall permission is missing.
-
-\textbf{Scoring.} I used the lecture's effort-based likelihood. The rate $\lambda$ is the NVD CVSS 3.1 exploitability subscore divided by 8.22 for vulnerability transitions. The assumed rates are 0.25 for configured trust and 0.20 for other control failures. With $t=\sum 1/\lambda$, the likelihood index is $-20\log_{10}(1-1/t)$. Impact is the sum of the terminal CVSS confidentiality, integrity and availability weights. For non-CVSS outcomes and CVE-2012-2122, where this NVD snapshot lacks CVSS 3.1, the impact defaults to 0.56 for the goal property and the rate defaults to 0.20 where needed. Risk is likelihood times impact. Figures are relative scores in model units. Target risk is the maximum over its paths.
-
-\begin{tabularx}{\linewidth}{@{}l X r r r@{}}
-\toprule Scenario & Goal & Paths & Max risk & Time (ms)\\\midrule
-S1 Internet & G1 · Customer DB & 0 & 0.000 & 0.015\\
-S1 Internet & G2 · Domain & 1 & 3.952 & 0.030\\
-S1 Internet & G3 · Finance DB & 4 & 0.376 & 0.043\\
-S2 HR workstation & G1 · Customer DB & 0 & 0.000 & 0.007\\
-S2 HR workstation & G2 · Domain & 6 & 9.387 & 0.033\\
-S2 HR workstation & G3 · Finance DB & 12 & 0.738 & 0.073\\
+\toprule Asset or service & Security objective and rationale\\\midrule
+Customer database (G1) & Keep customer records and payment tokens confidential. The exercise tests G1 at root on H20. A narrower read capability can still expose customer data and is tested separately.\\
+Domain controller (G2) & Preserve directory identities and permissions. Administrative control of H13 changes which users and services ACME trusts.\\
+Finance database (G3) & Restrict access to payroll and the ledger. ACME can lose confidentiality as soon as an unauthorized user can read them.\\
+Checkout & Preserve order integrity and availability. Quantity changes cause incorrect fulfilment. An unavailable checkout stops new sales.\\
 \bottomrule
 \end{tabularx}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=.90\linewidth]{Attack_Graph.png}
-\caption{The top three paths highlighted in the subgraph leading to G2 and G3. The repository also contains the full graph and per-path scores.}
-\end{figure}
+Reachability follows the layout in \textit{Attack Graphs}, slide 26. Read source hosts by row and destinations by column. We assume default deny where no rule matches, including within a zone. The diagonal marks identity. Hover over a cell or give it keyboard focus to see the matching rules and ports. R07 allows H01 to reach H17 on 8080. The reverse cell is blank.
+
+F5--F7 illustrate the limits of policy evidence. The declared protocol is SSH and a rule allows port 22, but none of the three target DB hosts lists SSH. The diagram retains the declared direction and marks the services as unverified. The assignment's overview labels the DB zone as fully patched. For per-host conclusions, we use the detailed inventory, which lists findings on H20 and H21 and none on H22.
+
 \clearpage
+\subsection{Context and Level 0}
+\begin{center}
+\includegraphics[height=89mm]{DFD_Context.png}
 
-\section{Task 5 --- Mitigation selection}
-The 18 measures cost \texteuro246,700 in total. The budget limits are \texteuro74,010 and \texteuro148,020. The objective minimizes the sum of the three target maxima across both starting conditions and breaks ties by cost and remaining path count. The greedy method picks the highest marginal risk reduction per euro at each step. The exact method considers every affordable subset of the seven measures that can affect a goal path or its score. It checked 84 feasible subsets at 30\% and 128 at 60\%.
+\small Figure 1. ACME and its external exchanges.
+\end{center}
 
-\small
+\begin{center}
+\includegraphics[width=\linewidth]{DFD_Level_0.png}
+
+\small Figure 2. Functional Level 0 draft. F5--F7 share an arrow because the data type, direction and parent endpoints agree.
+\end{center}
+
+\begin{landscape}
+\subsection{Level 1}
+\begin{center}
+\includegraphics[width=\linewidth]{DFD_Level_1.png}
+
+\small Figure 3. Generated Level 1. The interactive copy in the repository makes each labelled element and its STRIDE assessment selectable.
+\end{center}
+\end{landscape}
+
+\section{Task 2. STRIDE threat elicitation}
+The review begins with the external actors and follows their data across the trust boundaries. STRIDE then asks a different question about each element, from how it authenticates a peer to which data it can disclose or change. The matrix covers 41 DFD elements and retains 27 scenarios. An \texttt{X} has an ACME example in the \texttt{\# Checks} cell. A question mark records missing evidence. A dash directs the reader to the appropriate element type. For example, identity is evaluated at the endpoints of a flow. The examples describe plausible conditions. No production tests were run.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}
+\toprule Priority & Feasibility and business consequence\\\midrule
+ST-H20-I & F3, the MySQL service and the directional rule support an application session on H20. If its grants are too broad, the session could disclose personal records or payment tokens beyond the authorised operation.\\[2pt]
+ST-H04-E & F9 reaches the VPN gateway and R11 allows connections from H04 into the corporate network. An employee could reach a service outside their role if VPN authorization and the downstream policy leave those destinations available.\\[2pt]
+ST-F2-T & F2 carries orders on HTTP/8080 across the DMZ boundary. If the route lacks separate integrity protection and someone can alter its traffic, H17 could process a different order quantity.\\[2pt]
+ST-H01-F1-D & The public HTTPS rule and service support checkout on F1. Traffic above the service's capacity or limits could stop customers from placing orders.\\[2pt]
+ST-F8-I & The partner receiver lists FTP and the firewall permits it on F8. If it runs as plain FTP without a protected channel, an observer could read partner material.\\
+\bottomrule
+\end{tabularx}
+
+The service and policy evidence place these flows in scope. The consequence and the remaining conditions determine priority. H13 has a separate role in G2 through the inventory and the trust relationships. The DFD scope gives no listed business exchange to H13. In the interactive DFD, hover to inspect all six evaluations for an element, or click to keep the panel open. Animated arrows mark declared flows with a listed service and a matching rule.
+
+\clearpage
+\section{Task 3. Mapping to attack libraries}
+NVD supplies the CVE-to-CWE assertions. CAPEC's weakness and ATT\&CK references yield candidate chains. Each selected technique describes a behaviour supported by the finding and its ACME context. Reachability helps classify where a behaviour could occur. The Task 4 preconditions determine whether it belongs on a goal path.
+
+The mapping covers 18 of 22 distinct CVEs (81.8\%) and 20 of 24 host--CVE pairs (83.3\%). Of the 18 CVE assignments, five use ATT\&CK procedure associations, one uses a CAPEC alternative and twelve use contextual alternatives. Six CVEs yielded direct catalogue candidates. MC1 and MC2 appear as separate configuration findings.
+
+The STRIDE tag follows the immediate property affected. File disclosure concerns confidentiality, acceptance of a false identity concerns authentication, and unauthorized privilege gain concerns authorization. One ATT\&CK technique can therefore have different tags. A DFD threat can also have its own treatment without a catalogue finding, as the integrity concern on F2 illustrates.
+
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}X@{}}
+\toprule CVE & Reason for leaving the mapping open\\\midrule
+CVE-2011-2523 & The FTP version does not establish that the specific altered distribution is installed.\\
+CVE-2012-2122 & The candidate CAPEC pattern fits authentication bypass. Its ATT\&CK cross-reference covers a different privilege mechanism.\\
+CVE-2018-7600 & The candidate techniques cover different behaviour. The listed Drupal service has no inbound allow in the model.\\
+CVE-2022-22965 & Candidate references cover artefact concealment. Deployment prerequisites and inbound permission are unresolved.\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\includegraphics[height=94mm]{ATTACK_Tactic_Heatmap.png}
+
+\small Figure 4. Distinct techniques per tactic in ATT\&CK Enterprise v20.1.
+\end{center}
+
+The CVE mappings represent five distinct techniques. The configuration findings bring that total to seven. The heatmap counts each technique once in a tactic, even if several hosts share that technique.
+
+\clearpage
+\section{Task 4. Attack graph and risk}
+The directed MultiGraph uses states of the form (host, capability). Parallel edges let several distinct findings or trust relationships connect the same two states. A precondition describes the capability already held and, for remote transitions, the compatible service and permission required. The postcondition gives the result supported by the reviewed finding. Port zero identifies a local item. Its consequence is reviewed against that item. For example, if the finance application session has excessive entitlements, the resulting capability is data read on H21. It satisfies G3 without creating an operating-system session.
+
+The full graph has 211 conditional transitions, including states outside the reach of either starting condition. The goal view contains transitions on the selected goal paths. For each of the two start conditions and three goals, we enumerated all simple paths that stop at first attainment of the goal. The model tracks one current capability and does not combine independently obtained privileges. The Exchange service relay is a conditional case. Trust channels without a corresponding service or rule stay out of the model.
+
+We compute mean time to the attack objective as $t=\sum 1/\lambda$, with $\lambda$ equal to the NVD CVSS 3.1 exploitability subscore divided by 8.22 for scored findings. Unscored control failures use 0.20 and configured trust uses 0.25. Likelihood is the effort index $-20\log_{10}(1-1/t)$. Impact is the sum of the terminal CVSS CIA weights. When the terminal item has no CVSS 3.1 score, we use 0.56 for the goal property. Risk equals likelihood times impact. Maximum risk is the highest path score for that scenario and goal.
+
+\begin{tabularx}{\linewidth}{@{}l X r r r@{}}
+\toprule Scenario & Goal & Paths & Max risk & Time (ms)\\\midrule
+\GoalRows
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\includegraphics[width=.93\linewidth]{Attack_Graph.png}
+
+\small Figure 5. The three highest-ranked paths in the goal-relevant view. The explorer shows the four scores for each path and changes the highlight with the scenario and goal filters.
+\end{center}
+
+\clearpage
+\section{Task 5. Mitigation selection}
+The 18 measures cost \texteuro246,700 in total. The limits at 30\% and 60\% are \texteuro74,010 and \texteuro148,020. The objective sums the worst path risk per goal over the two scenarios. Greedy selection takes the largest marginal reduction per euro. The exact comparison considers every affordable subset that can affect a path or score and prefers the lower cost on a tie. The seven effective measures yield 84 feasible subsets at 30\% and 128 at 60\%.
+
+{\small
 \begin{tabularx}{\linewidth}{@{}l X r r r r r@{}}
 \toprule Method & Selected measures & Spent & G1 & G2 & G3 & Paths\\\midrule
-Baseline & & \texteuro0 & 0.000 & 9.387 & 0.738 & 0 / 7 / 16\\
-Greedy 30\% & M06, M07, M17 & \texteuro8,500 & 0.000 & 0.000 & 0.000 & 0 / 0 / 0\\
-Exact 30\% & M06, M07, M17 & \texteuro8,500 & 0.000 & 0.000 & 0.000 & 0 / 0 / 0\\
-Greedy 60\% & M06, M07, M17 & \texteuro8,500 & 0.000 & 0.000 & 0.000 & 0 / 0 / 0\\
-Exact 60\% & M06, M07, M17 & \texteuro8,500 & 0.000 & 0.000 & 0.000 & 0 / 0 / 0\\\bottomrule
+\BudgetRows
+\bottomrule
 \end{tabularx}
-\normalsize
+}
 
-Paths are shown in goal order. M06 patches the application tier, M07 corrects the domain-controller finding and enforces the secure channel, and M17 strengthens SSH authentication at the jump host. Both budgets cover the same minimum-cost result. M14 (EDR) doubles vulnerability-step effort and leaves all 23 baseline paths feasible. M18 (IDS) is detection-only and leaves both the path set and this risk score unchanged.
+Paths are shown in goal order. M06 addresses the H17 finding, M07 addresses the H13 finding and secure-channel policy, and M17 strengthens jump-host SSH authentication. M14 changes time and likelihood while retaining the path set. Its structured scope is all hosts, while the description says servers. Deployment would need to reconcile those scopes. M18 is detection only.
 
-\textbf{Critical finding.} Removing the H13 finding interrupts 19 of the 23 baseline paths. Several findings share the NVD base score of 10.0. Patching the public VPN finding alone, for example, leaves the modelled goal paths intact because its modelled consequence is limited to disclosure. The domain-controller finding has a higher priority because of where it sits in the paths. The most influential individual edges tie at 12 interrupted paths.
+Removing the H13 finding interrupts 19 of the 23 baseline paths. The most influential individual edges tie at 12 interrupted paths. Several findings share a CVSS base score of 10.0. Patching the public VPN finding alone leaves the goal paths intact in this model, where its reviewed consequence is disclosure. H13 takes priority because it lies on more paths to the goal.
 
-\textbf{Validation and residual risk.} Removing the conditional Exchange relay reduces the baseline to 11 paths. Lowering the G1 threshold to data read produces 28 baseline G1 paths, with a maximum risk of 0.870. The selected portfolio still eliminates the paths in both sensitivity runs. These are checks on the model under changed assumptions. Operational validation should check actual permissions and deployment evidence.
+With the conditional Exchange relay disabled, 11 baseline paths remain. Testing G1 at the read threshold gives 28 G1 paths and a maximum risk of 0.870. The selected portfolio removes the goal paths in both sensitivity runs. The residual review still calls for reducing excessive database grants, VPN scope, order channel tampering, checkout overload, partner file exposure and missing audit evidence. It records an owner role and verification evidence for all 27 scenarios. For example, M04 requires a successful partner transfer over SFTP before ACME retires the FTP service on F8.
 
-\small
-\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}Xp{.1\linewidth}@{}}
-\toprule Task 2 threat & Treatment outside the modelled portfolio & Decision\\\midrule
-H20 excessive reads & Review and restrict database grants and record-level entitlements. & Reduce\\
-H04 excessive VPN scope & Verify role-to-destination policy with representative access profiles. & Reduce\\
-F2 order modification & Protect the backend channel with authenticated encryption. & Reduce\\
-H01 checkout overload & Validate ingress controls and service capacity. & Reduce\\
-F8 file disclosure & Retire plain FTP and verify encrypted file transfer under M04. & Reduce\\\bottomrule
-\end{tabularx}
-\normalsize
 \clearpage
-
 \section{Data sources and software}
 \begin{itemize}
-\item \textit{Threat Modeling, HW3}, slides 6--12, for scope, tasks and submission requirements. \textit{Attack Graphs}, slides 25--26, 32--38, 44 and 66--68, for reachability, privilege modelling, graph families and path scoring.
-\item ACME Retail network configuration, v1.0, supplied as \texttt{network.json}. It provides the inventory, firewall policy, declared trusts, scenarios, goal thresholds and mitigation costs. The Task 1 graph and DFD, Task 2 STRIDE table and Task 3 mapping review derive from those inputs. The authored assumptions and residual review are retained under \texttt{data/}.
-\item \href{https://nvd.nist.gov/developers/vulnerabilities}{NIST NVD CVE API 2.0}. The Task 3 weakness snapshot is dated 11 December 2026 at 15:44 UTC. The Task 4 CVSS 3.1 snapshot is dated 11 December 2026 at 20:01 UTC and covers 21 of the 22 CVEs. Both extracts record the source and hash of the response. \href{https://www.first.org/cvss/v3.1/specification-document}{FIRST CVSS 3.1 specification} supplies the numerical weights.
-\item \href{https://cwe.mitre.org/data/downloads.html}{MITRE CWE 5.0}, \href{https://capec.mitre.org/data/archive.html}{MITRE CAPEC 3.9} and \href{https://github.com/mitre-attack/attack-stix-data/blob/master/index.md}{MITRE ATT\&CK Enterprise v20.1 (STIX 2.1)}. Task 3 records the per-finding source links, including \href{https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/}{Microsoft's Exchange advisory}. Its review identifies which links were used as contextual support.
-\item Reproduction used curl for catalogue retrieval, the Python 3.14.6 standard library, Pillow 12.3.0 for the DFD and Matplotlib 3.10.8 for the heatmap and risk graph. Browser views use native SVG, CSS and JavaScript. The PDF uses latexmk 4.83, pdfTeX 1.40.26 (TeX Live 2024) with LaTeX packages Latin Modern, microtype, graphicx, booktabs, tabularx, amsmath, textcomp, geometry and hyperref from the same distribution.
+\item Course material, \textit{Introduction to Threat Modelling}, slides 23--45, and \textit{STRIDE, Attack Trees and Attack Libraries}, slides 2--5. \textit{Threat Modeling, HW3}, slides 6--12, and \textit{Attack Graphs}, slides 26, 32--38, 44 and 66--68. The classroom STRIDE exercise supplies the convention of a concrete example for each marked cell.
+\item ACME Retail network configuration v1.0, supplied as \texttt{network.json}. Documented hypotheses, DFD design and residual review are in \texttt{data/}.
+\item \href{https://nvd.nist.gov/developers/vulnerabilities}{NIST NVD CVE API 2.0} weakness and CVSS 3.1 snapshots, 11 December 2026. \href{https://www.first.org/cvss/v3.1/specification-document}{FIRST CVSS 3.1 specification} supplies the scoring weights. The CVSS snapshot covers 21 of the 22 CVEs.
+\item \href{https://cwe.mitre.org/data/downloads.html}{MITRE CWE 5.0}, \href{https://capec.mitre.org/data/archive.html}{MITRE CAPEC 3.9} and \href{https://github.com/mitre-attack/attack-stix-data/blob/master/index.md}{MITRE ATT\&CK Enterprise v20.1 (STIX 2.1)}. The Task 3 table records the sources for each decision, including \href{https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/}{Microsoft's Exchange advisory}.
+\item Python 3.14.6 and its standard library, Pillow 13.0.0, Matplotlib 3.10.8 and curl 8.7.1. The HTML pages use browser-native SVG, CSS and JavaScript. The PDF uses latexmk 4.83, pdfTeX 1.40.26 (TeX Live 2024) and the bundled Latin Modern, microtype, graphicx, booktabs, tabularx, amsmath, textcomp, pdflscape, geometry and hyperref packages.
 \end{itemize}
 
 \section{Final questions}
-\textbf{What are we building?} A threat model for ACME's retail services, identity infrastructure and protected data, with reproducible estimates of the risk reduction offered by the supplied controls.
+\textbf{What are we building?} An inventory and functional model of ACME's retail services, identity infrastructure and protected records. The trust boundaries show where the authority to accept data changes.
 
-\textbf{What can go wrong?} Public or internal access can combine with weak controls to undermine the domain or finance records. The DFD also exposes availability, transport and accountability concerns that survive outside the three scored goals.
+\textbf{What can go wrong?} The scored concerns include domain control and disclosure of finance records. The declared business flows also support scenarios such as an altered order or a checkout outage.
 
-\textbf{What should we do about it?} Prioritize M06, M07 and M17 for the evaluated goals. Treat the residual STRIDE scenarios through access reviews, channel protection and capacity controls. Verify the controls against the live environment before assigning closure.
+\textbf{What should we do about it?} Prioritize M06, M07 and M17 for the evaluated goals. Treat the outstanding STRIDE scenarios through access reviews, channel protection and capacity controls.
 
-\textbf{Did we do a good job?} The 23 baseline goal paths fall to zero in the selected model and the result holds in both sensitivity checks. The model leaves backup SSH and some service conditions unresolved. Confidence in production depends on verifying those assumptions, effective firewall rules and actual operating controls.
+\textbf{Did we do a good job?} The model preserves flow direction and balances the DFD levels. The STRIDE examples, path results and residual actions can each be checked against their references. The 23 qualifying paths fall to zero with the selected controls. Backup SSH and application permissions still require evidence. The manual L0 export remains an author action.
 \end{document}

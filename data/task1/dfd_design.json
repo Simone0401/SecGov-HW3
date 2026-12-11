@@ -1,0 +1,58 @@
+{
+  "activities": {
+    "P1": "Process orders",
+    "P2": "Exchange partner files",
+    "P3": "Provide remote access",
+    "P4": "Manage backups",
+    "P5": "Monitor operations",
+    "P6": "Serve business data"
+  },
+  "processes": {
+    "H01": ["1.1", "Receive orders", 510, 155],
+    "H17": ["1.2", "Process orders", 875, 155],
+    "H05": ["2.1", "Receive partner files", 510, 575],
+    "H04": ["3.1", "Authorize VPN sessions", 510, 770],
+    "H18": ["4.1", "Coordinate backups", 875, 352],
+    "H19": ["5.1", "Collect metrics", 875, 770],
+    "H27": ["5.2", "Present dashboards", 1420, 770],
+    "H20": ["6.1", "Serve customer data", 1420, 155],
+    "H21": ["6.2", "Serve finance data", 1420, 330],
+    "H22": ["6.3", "Serve HR data", 1420, 520]
+  },
+  "actors": {
+    "ext-customer": [135, 155],
+    "ext-partner": [135, 575],
+    "ext-employee": [135, 770]
+  },
+  "stores": {
+    "S-H05": ["Partner files", "H05", ["partner-files"], 510, 675],
+    "S-H18": ["Backup copies", "H18", ["db-backups"], 875, 505],
+    "S-H19": ["Audit logs", "H19", ["audit-logs"], 875, 900],
+    "S-H20": ["Customer records", "H20", ["customer-pii", "payment-tokens"], 1780, 155],
+    "S-H21": ["Finance records", "H21", ["ledger", "payroll"], 1780, 330],
+    "S-H22": ["HR records", "H22", ["hr-records"], 1780, 520],
+    "S-H27": ["Dashboards", "H27", ["dashboards"], 1780, 770]
+  },
+  "assumed_flows": {
+    "A01": ["H01", "ext-customer", "Order receipt", "Expected outcome of submitting an order."],
+    "A02": ["H05", "ext-partner", "Transfer outcome", "Expected status returned to the file sender."],
+    "A03": ["H04", "ext-employee", "Session outcome", "Expected outcome of a VPN session request."],
+    "A04": ["S-H18", "H18", "Retained backup set", "Assume the backup process reads existing copies when managing retention."],
+    "A05": ["S-H19", "H19", "Audit records", "Assume metrics can be derived from locally held audit records."],
+    "A06": ["H27", "S-H27", "Dashboard metrics", "Assume Grafana updates the inventoried dashboards from the supplied metrics."],
+    "A07": ["H20", "S-H20", "Customer record request", "Logical access to the inventoried customer data. Operation and permissions are unspecified."],
+    "A08": ["H21", "S-H21", "Finance record request", "Logical access to the inventoried finance data. Operation and permissions are unspecified."],
+    "A09": ["H22", "S-H22", "HR record request", "Logical role supported by the inventory. No operating network flow to the HR service is established here."],
+    "A10": ["H17", "H01", "Processing outcome", "Expected application response to the order request."],
+    "A11": ["H05", "S-H05", "Received partner file", "Assume received files persist in the inventoried data asset."]
+  },
+  "labels": {
+    "F1": [322, 128], "F2": [689, 128], "F3": [1160, 129],
+    "F4": [1165, 216], "F5": [1065, 269], "F6": [1165, 333],
+    "F7": [1150, 432], "F8": [323, 549], "F9": [323, 744],
+    "F10": [1165, 745], "A01": [322, 181], "A02": [323, 602],
+    "A03": [323, 799], "A04": [965, 429], "A05": [790, 832],
+    "A06": [1600, 743], "A07": [1600, 128], "A08": [1600, 305],
+    "A09": [1600, 496], "A10": [689, 181], "A11": [613, 628]
+  }
+}

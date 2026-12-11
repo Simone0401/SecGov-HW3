@@ -5,10 +5,10 @@ import unittest
 
 
 BASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BASE / "script"))
+sys.path.insert(0, str(BASE))
 
-from task1.loader import load_network
-from mapper import Catalogues, cve_coverage, mapping_row, read_json, tactic_counts
+from script.task1.loader import load_network
+from script.task3.mapper import Catalogues, cve_coverage, mapping_row, read_json, tactic_counts
 
 
 def output_rows(name):
