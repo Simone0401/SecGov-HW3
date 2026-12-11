@@ -1,0 +1,7 @@
+method,assumption,total_risk,surviving_paths,G1_risk,G1_paths
+baseline,Exchange relay disabled,10.124975626846364,11,0.0,0
+exact 30%,Exchange relay disabled,0.0,0,0.0,0
+exact 60%,Exchange relay disabled,0.0,0,0.0,0
+baseline,G1 tested at data-read threshold,10.994682765108047,51,0.8697071382616823,28
+exact 30%,G1 tested at data-read threshold,0.0,0,0.0,0
+exact 60%,G1 tested at data-read threshold,0.0,0,0.0,0

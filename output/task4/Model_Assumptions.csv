@@ -1,0 +1,38 @@
+host,reference,outcome,included_edges,basis
+H01,CVE-2021-41773,information,13,Use the file disclosure consequence. CGI configuration is unresolved.
+H03,CVE-2021-26855,relay,13,"Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."
+H04,CVE-2019-11510,information,13,File disclosure alone does not establish a VPN session or OS privileges.
+H05,CVE-2011-2523,excluded,0,The inventory does not establish the affected distribution build.
+H07,CVE-2017-0144,user,6,The course scenario assumes loss of effective service control if this weakness is applicable.
+H08,CVE-2019-0708,user,8,The course scenario assumes loss of effective service control if this weakness is applicable.
+H09,CVE-2021-4034,root,1,Local privilege-increase hypothesis requires an existing host session.
+H10,CVE-2021-34527,user,6,A compromised service is modelled with ordinary host access as a conservative abstraction.
+H11,CVE-2021-3156,root,1,Local privilege-increase hypothesis requires an existing host session.
+H12,MC1,user,0,Conditional on an allowed connection and ineffective account controls.
+H13,CVE-2020-1472,root,15,Model loss of domain-level authorization as administrative control in the domain goal.
+H14,CVE-2017-7494,user,12,Conditional on the relevant share permissions. They are unspecified in the inventory.
+H15,CVE-2022-26134,user,14,Model effective application control as ordinary host access for the scenario.
+H16,CVE-2021-22205,user,22,Model effective application control as ordinary host access for the scenario.
+H17,CVE-2017-5638,user,14,Model effective application control as ordinary host access for the scenario.
+H18,CVE-2022-0847,root,1,Local privilege-increase hypothesis requires an existing host session.
+H19,CVE-2021-44228,user,12,Conditional on the affected logging component processing relevant input.
+H20,CVE-2012-2122,read,8,Database authorization exposure is limited to data scope. No host session is inferred. CVSS 3.1 unavailable. Uses the documented control-rate and impact defaults.
+H20,CVE-2016-5195,root,1,Local privilege-increase hypothesis requires an existing host session.
+H21,CVE-2021-4034,root,1,Local privilege-increase hypothesis requires an existing host session.
+H23,CVE-2022-22965,excluded,0,The required deployment details and an inbound allow rule are absent.
+H24,CVE-2018-7600,excluded,0,An inbound allow rule for the affected service is absent.
+H25,CVE-2021-3156,root,1,Local privilege-increase hypothesis requires an existing host session.
+H26,CVE-2018-15473,information,12,Account enumeration supplies information without assigning host control.
+H26,MC2,user,12,Conditional on an allowed connection and ineffective account controls.
+H27,CVE-2021-43798,information,14,The reviewed consequence is file disclosure.
+H18,T1,user,2,"Declared reliance, inventoried service and directional permission agree."
+H20,T2,user,0,Destination service or directional policy is unconfirmed for the assumed channel.
+H21,T3,read,0,Destination service or directional policy is unconfirmed for the assumed channel.
+H17,T4,user,0,Destination service or directional policy is unconfirmed for the assumed channel.
+H16,T5,information,2,"Declared reliance, inventoried service and directional permission agree."
+H13,T6,root,1,"Declared reliance, inventoried service and directional permission agree."
+H14,T7,root,0,Destination service or directional policy is unconfirmed for the assumed channel.
+H26,T8,root,0,Destination service or directional policy is unconfirmed for the assumed channel.
+H20,T9,read,2,"Declared reliance, inventoried service and directional permission agree."
+H21,A1,read,2,F4 and STRIDE ST-H21-I. Assume the authorized application session can read broader finance data than intended.
+H21,A2,read,2,Management ingress and STRIDE ST-H21-I. Assume an overly broad database role on an allowed management session.

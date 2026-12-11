@@ -1,0 +1,7 @@
+threat,exposure,treatment,proposed_response,portfolio_coverage
+ST-H20-I,Excessive database read access,Reduce,Limit data roles and verify record-level entitlements for every approved application connection.,Limited. The modelled portfolio removes some routes to the application. It leaves the database grants unchanged.
+ST-H04-E,VPN authorization beyond assigned role,Reduce,Restrict VPN access by role and verify segmentation for representative users.,Outside the selected controls.
+ST-F2-T,Order modification in transit,Reduce,Require authenticated encryption for the backend channel and verify its integrity controls.,Limited. M06 addresses the application finding. The HTTP transport is a separate exposure.
+ST-H01-F1-D,Public checkout overload,Reduce,Validate ingress rate limits and checkout capacity under peak demand.,Outside the selected controls.
+ST-F8-I,Partner file exposure,Reduce,Require encrypted file transfer and confirm that the original FTP service is retired.,Outside the selected controls. Consider M04 for this separate confidentiality issue.
+ST-H19-R,Audit records unavailable for attribution,Reduce,Test log retention and restrict changes to evidentiary records.,Outside the selected controls.

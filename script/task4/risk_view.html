@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACME Retail · Risk graph explorer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b35;
+      --muted: #45606b;
+      --line: #c9d8db;
+      --surface: #fff;
+      --accent: #136c62;
+      --first: #195681;
+      --second: #a74227;
+      --third: #397256;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f7f7; color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1540px; margin: auto; padding: 28px clamp(14px, 3.2vw, 44px) 36px; }
+    h1 { margin: 0; font-size: clamp(26px, 3.2vw, 39px); line-height: 1.15; letter-spacing: -.03em; }
+    h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+    h3 { margin: .55rem 0 .25rem; font-size: 15px; }
+    p { margin: .45rem 0 .8rem; }
+    .intro, .note { color: var(--muted); }
+    .intro { margin-bottom: 1.25rem; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+    .surface { min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem .8rem; padding: .8rem .9rem; border-bottom: 1px solid var(--line); }
+    .toolbar label { display: grid; gap: 2px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    button, select { font: inherit; color: var(--ink); background: white; border: 1px solid #9db4b9; border-radius: 4px; padding: 5px 8px; }
+    select { max-width: min(250px, 82vw); }
+    button { cursor: pointer; }
+    button:hover, button[aria-pressed="true"] { background: #e3f1ee; }
+    :focus-visible { outline: 2px solid #186f99; outline-offset: 3px; }
+    .viewport { overflow: auto; max-height: 65vh; background: #fcfefe; }
+    #graph { display: block; width: 100%; min-width: 740px; height: auto; }
+    #graph[data-view="full"] { min-width: 900px; }
+    #graph text { font-family: system-ui, sans-serif; fill: var(--ink); pointer-events: none; }
+    .zone { fill: #f0f5f5; stroke: #d3e2e4; }
+    .zone-label { font-size: 14px; font-weight: 750; fill: #405f6a; text-anchor: middle; }
+    .node { cursor: pointer; }
+    .node rect { fill: white; stroke: #7d969f; stroke-width: 1.3; }
+    .node.goal rect { fill: #dcece8; stroke: var(--accent); }
+    .node text { font-size: 12px; font-weight: 650; text-anchor: middle; }
+    .node:hover rect, .node:focus rect, .node.active rect { fill: #ccede5; stroke: var(--accent); stroke-width: 2.2; }
+    .edge { stroke: #9cabb2; fill: none; stroke-width: 1.1; }
+    .edge.hit { stroke: transparent; stroke-width: 12; cursor: pointer; }
+    .edge-group:focus .edge:first-child, .edge-group:hover .edge:first-child, .edge-group.active .edge:first-child { stroke: var(--accent); stroke-width: 2.6; }
+    .route { fill: none; stroke-width: 3; pointer-events: none; }
+    .caption { padding: .5rem .9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .legend { display: flex; flex-wrap: wrap; gap: .45rem .8rem; margin-bottom: 4px; }
+    .legend button { font-size: 13px; padding: 2px 6px; border-color: #b6c4c7; }
+    .swatch { display: inline-block; vertical-align: middle; width: 17px; margin-right: 5px; border-top: 3px solid currentColor; }
+    .details { padding: .9rem 1rem; }
+    .note, footer { font-size: 13px; }
+    #readout { overflow-wrap: anywhere; }
+    #readout dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem .75rem; margin: .75rem 0; font-size: 14px; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    .route-text { color: var(--muted); }
+    .section { margin-top: 16px; padding: 1rem; }
+    .table-wrap { overflow: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 6px 9px; text-align: left; border-bottom: 1px solid #dde7e8; }
+    th { background: #edf4f4; color: #35535f; font-weight: 700; }
+    .numeric { text-align: right; white-space: nowrap; }
+    tbody tr.active { background: #e4f2ee; }
+    .table-button { border: 0; padding: 2px 4px; color: #165f72; background: transparent; font-weight: 680; }
+    footer { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; color: var(--muted); margin-top: 1rem; }
+    footer a { color: #165f72; }
+    @media(min-width: 1160px) {
+      .workspace { grid-template-columns: minmax(0, 1fr) 310px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ACME Retail · Risk graph explorer</h1>
+  <p class="intro">Choose a starting scenario and a goal to inspect the ranked paths. Select a path, state or arrow to see its details.</p>
+  <div class="workspace">
+    <section class="surface" aria-label="Graph and filters">
+      <div class="toolbar">
+        <label>Scenario<select id="scenario"><option value="">All scenarios</option></select></label>
+        <label>Goal<select id="goal"><option value="">All goals</option></select></label>
+        <label>Graph view<select id="view"><option value="goal">Goal paths</option><option value="full">Full model</option></select></label>
+        <button id="top" type="button" aria-pressed="true">Top 3 paths</button>
+      </div>
+      <div class="viewport" tabindex="0" role="region" aria-label="Scrollable risk graph">
+        <svg id="graph" role="group" aria-labelledby="graph-title" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="caption">
+        <div class="legend" id="legend"></div>
+        <div id="graph-note"></div>
+      </div>
+    </section>
+    <aside class="surface details" aria-labelledby="detail-title">
+      <h2 id="detail-title" aria-live="polite">Selection</h2>
+      <div id="readout"></div>
+    </aside>
+  </div>
+  <section class="surface section" aria-labelledby="paths-title">
+    <h2 id="paths-title">Ranked paths</h2>
+    <p class="note" id="path-count" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Path</th><th>Scenario</th><th>Goal</th><th>States</th>
+        <th class="numeric">MTAO</th><th class="numeric">Likelihood</th><th class="numeric">Impact</th><th class="numeric">Risk</th></tr></thead>
+        <tbody id="paths"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="surface section" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Scenario and goal coverage</h2>
+    <p class="note">Select a row to filter the graph and path list. Times are from the recorded enumeration run, in milliseconds.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Scenario</th><th>Goal</th><th class="numeric">Paths</th><th class="numeric">Max risk</th><th class="numeric">Time (ms)</th></tr></thead>
+        <tbody id="coverage"></tbody>
+      </table>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript for the explorer. The CSV and PNG files remain available below.</p></noscript>
+  <footer>
+    <span>Risk and effort are model scores. States denote conditional capabilities in the fictional inventory.</span>
+    <a href="Paths.csv">Path CSV</a><a href="Goal_Risk.csv">Timing CSV</a><a href="Attack_Graph.png">Graph PNG</a>
+  </footer>
+</main>
+<script id="data" type="application/json"><!-- MODEL --></script>
+<script>
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const elements = Object.fromEntries([...document.querySelectorAll('[id]')].map(node => [node.id, node]));
+  const goals = new Map(data.goals.map(goal => [goal.id, goal]));
+  const scenarios = new Map(data.scenarios.map(scenario => [scenario.id, scenario]));
+  const transitions = new Map(data.transitions.map(edge => [edge.id, edge]));
+  const paths = new Map(data.paths.map(path => [path.id, path]));
+  const colors = ['#195681', '#a74227', '#397256'];
+  const accessNames = {
+    outside: 'Internet access', user: 'Host-user access', root: 'Administrative access',
+    information: 'Information disclosure', relay: 'Conditional service relay', read: 'Read access to data'
+  };
+  const hostKey = state => state.join('/');
+  let selected = null;
+  let inspected = null;
+
+  function html(parent, tag, text = '', className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  }
+
+  function svg(parent, name, attrs = {}, text = '') {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  function button(parent, text, action, className = '') {
+    const control = html(parent, 'button', text, className);
+    control.type = 'button';
+    control.addEventListener('click', action);
+    return control;
+  }
+
+  function graphControl(node, label, action) {
+    node.setAttribute('role', 'button');
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-label', label);
+    node.addEventListener('click', action);
+    node.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        action();
+      }
+    });
+  }
+
+  const goalTitles = { G1: 'Customer data', G2: 'Domain integrity', G3: 'Finance data' };
+  const goalLabel = goal => goalTitles[goal.id] || goal.description;
+  for (const s of data.scenarios) html(elements.scenario, 'option', s.id + ' · ' + s.name).value = s.id;
+  for (const g of data.goals) html(elements.goal, 'option', g.id + ' · ' + goalLabel(g)).value = g.id;
+
+  const filterPaths = () => data.paths.filter(path =>
+    (!elements.scenario.value || path.scenario === elements.scenario.value) &&
+    (!elements.goal.value || path.goal === elements.goal.value)
+  );
+
+  function reset() {
+    selected = null;
+    inspected = null;
+    render();
+  }
+
+  function showPath(id) {
+    selected = id;
+    inspected = null;
+    render();
+  }
+
+  function inspect(selection, node) {
+    inspected = selection;
+    elements.graph.querySelectorAll('.active').forEach(mark => mark.classList.remove('active'));
+    node.classList.add('active');
+    drawDetails(filterPaths());
+  }
+
+  const format = value => Number(value).toFixed(3);
+  const stateLabel = state => state.map((entry, i) => i === 0 && entry === 'EXT' ? 'Internet' : entry).join('/');
+  const pathLabel = path => path.states.map(stateLabel).join(' → ');
+
+  function drawDetails(filtered) {
+    const pane = elements.readout;
+    pane.replaceChildren();
+    function title(value) { elements['detail-title'].textContent = value; }
+    function fields(values) {
+      const list = html(pane, 'dl');
+      for (const [name, value] of values) {
+        html(list, 'dt', name);
+        html(list, 'dd', value);
+      }
+    }
+
+    if (inspected?.kind === 'node') {
+      const [host, access] = inspected.state;
+      const included = filtered.filter(path => path.states.some(state => hostKey(state) === hostKey(inspected.state)));
+      title(stateLabel(inspected.state));
+      fields([['Asset', data.labels[host]], ['Zone', data.zones[host]], ['Capability', accessNames[access] || access],
+              ['In this selection', included.length + ' paths']]);
+      if (included.length) {
+        html(pane, 'h3', 'Paths through this state');
+        for (const path of included) button(pane, path.id, () => showPath(path.id), 'table-button');
+      } else {
+        html(pane, 'p', 'This state appears in the full model. It lies on no path in the current selection.', 'note');
+      }
+    } else if (inspected?.kind === 'edge') {
+      const edges = inspected.edges;
+      const ids = new Set(edges.map(edge => edge.id));
+      const included = filtered.filter(path => path.edges.some(id => ids.has(id)));
+      title(edges.length === 1 ? 'Transition ' + edges[0].id : edges.length + ' parallel transitions');
+      html(pane, 'p', stateLabel(edges[0].source) + ' → ' + stateLabel(edges[0].target), 'route-text');
+      fields(edges.map(edge => [edge.id, edge.kind + ' / ' + edge.reference]));
+      if (included.length) {
+        html(pane, 'h3', 'Paths using this connection');
+        for (const path of included) button(pane, path.id, () => showPath(path.id), 'table-button');
+      }
+    } else if (selected) {
+      const path = paths.get(selected);
+      title(path.id + ' · ' + path.scenario + ' → ' + path.goal);
+      html(pane, 'p', pathLabel(path), 'route-text');
+      fields([['MTAO', format(path.mtao)], ['Likelihood', format(path.likelihood)],
+              ['Impact', format(path.impact)], ['Risk', format(path.risk)]]);
+      html(pane, 'h3', 'Transition references');
+      for (const id of path.edges) {
+        const edge = transitions.get(id);
+        html(pane, 'p', id + ' · ' + edge.kind + ' / ' + edge.reference, 'note');
+      }
+    } else {
+      title(filtered.length ? 'Selected scope' : 'No qualifying paths');
+      if (filtered.length) {
+        fields([['Paths', String(filtered.length)], ['Maximum risk', format(filtered[0].risk)]]);
+        html(pane, 'p', 'The highlighted routes are the highest-ranked paths for the current filters.', 'note');
+      } else {
+        const g = goals.get(elements.goal.value);
+        html(pane, 'p', g ? g.id + ' requires ' + g.privilege + ' at ' + g.host +
+            '. No path meets that threshold in the selected starting conditions.' : 'No path matches these filters.', 'note');
+      }
+    }
+  }
+
+  function points(states, width, height, full, graph) {
+    if (!full && states.every(state => data.positions[hostKey(state)])) {
+      return new Map(states.map(state => {
+        const [x, y] = data.positions[hostKey(state)];
+        return [hostKey(state), [x * width, (1-y) * (height-60)+30]];
+      }));
+    }
+    const activeZones = data.zoneOrder.filter(zone => states.some(state => data.zones[state[0]] === zone));
+    const coords = new Map();
+    for (const [column, zone] of activeZones.entries()) {
+      const group = states.filter(state => data.zones[state[0]] === zone);
+      const columnWidth = width / activeZones.length;
+      const x = (column+.5)*columnWidth;
+      svg(graph, 'rect', { x: column*columnWidth+5, y: 8, width: columnWidth-10, height: height-16, rx: 5, class: 'zone' });
+      svg(graph, 'text', { x, y: 28, class: 'zone-label' }, zone);
+      group.forEach((state, i) => coords.set(hostKey(state), [x, 47+(i+.5)*(height-65)/group.length]));
+    }
+    return coords;
+  }
+
+  function drawGraph(filtered) {
+    const graph = elements.graph;
+    graph.replaceChildren();
+    const full = elements.view.value === 'full';
+    graph.dataset.view = full ? 'full' : 'goal';
+    const width = 1100, height = full ? 620 : 420;
+    graph.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg(graph, 'title', { id: 'graph-title' }, full ? 'Full model of conditional transitions' : 'Transitions on selected goal paths');
+    const captured = new Set(filtered.flatMap(path => path.edges));
+    const shown = full ? data.transitions : data.transitions.filter(edge => captured.has(edge.id));
+    if (!shown.length) {
+      svg(graph, 'text', { x: width/2, y: height/2, 'text-anchor': 'middle', 'font-size': 22 }, 'No paths for this scenario and goal');
+    }
+    const byKey = new Map(shown.flatMap(edge => [edge.source, edge.target]).map(state => [hostKey(state), state]));
+    const states = [...byKey.values()].sort((a,b) => hostKey(a).localeCompare(hostKey(b)));
+    const locations = points(states, width, height, full, graph);
+    const defs = svg(graph, 'defs');
+    ['#9cabb2', ...colors].forEach((color, i) => {
+      const marker = svg(defs, 'marker', {id: 'arrow-' + i, markerWidth: 7, markerHeight: 8,
+        refX: 6, refY: 4, orient: 'auto', markerUnits: 'userSpaceOnUse'});
+      svg(marker, 'path', {d: 'M 0 0 L 7 4 L 0 8 Z', fill: color});
+    });
+
+    function curve(edge, bend) {
+      const [x1,y1] = locations.get(hostKey(edge.source));
+      const [x2,y2] = locations.get(hostKey(edge.target));
+      const dx = x2-x1, dy = y2-y1;
+      const segment = Math.hypot(dx,dy);
+      const clearance = safe => 1 / Math.max(Math.abs(dx/safe), Math.abs(dy/(full ? 10 : 14)));
+      const begin = clearance(full ? 47 : 54), end = clearance(full ? 50 : 57);
+      if (segment < 32) return `M ${x1} ${y1} C ${x1+52} ${y1-24} ${x2+52} ${y2+24} ${x2+20} ${y2}`;
+      const sx = x1 + dx*begin, sy = y1 + dy*begin;
+      const tx = x2 - dx*end, ty = y2 - dy*end;
+      return `M${sx} ${sy} Q${(sx+tx)/2-dy*bend} ${(sy+ty)/2+dx*bend} ${tx} ${ty}`;
+    }
+
+    const groups = new Map();
+    for (const edge of shown) {
+      const key = hostKey(edge.source) + '>' + hostKey(edge.target);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(edge);
+    }
+    for (const group of groups.values()) {
+      const edge = group[0];
+      const label = stateLabel(edge.source) + ' to ' + stateLabel(edge.target);
+      const line = curve(edge, .10);
+      const mark = svg(graph, 'g', {class: 'edge-group'});
+      svg(mark, 'path', {d: line, class: 'edge', 'marker-end': 'url(#arrow-0)'});
+      svg(mark, 'path', {d: line, class: 'edge hit'});
+      svg(mark, 'title', {}, label);
+      graphControl(mark, label, () => inspect({kind: 'edge', edges: group}, mark));
+    }
+
+    const routes = selected ? [paths.get(selected)] : filtered.slice(0,3);
+    const overlaps = new Map();
+    for (const [i,path] of routes.entries()) {
+      for (const id of path.edges) {
+        const edge = transitions.get(id);
+        const pair = hostKey(edge.source) + '>' + hostKey(edge.target);
+        const seen = overlaps.get(pair) || 0;
+        overlaps.set(pair, seen+1);
+        svg(graph, 'path', {d: curve(edge, .10+seen*.12), class: 'route',
+                            stroke: colors[i], 'marker-end': 'url(#arrow-' + (i+1) + ')'});
+      }
+    }
+    const targets = new Set(filtered.map(path => hostKey(path.states.at(-1))));
+    for (const state of states) {
+      const key = hostKey(state);
+      const [x,y] = locations.get(key);
+      const node = svg(graph, 'g', {class: targets.has(key) ? 'node goal' : 'node'});
+      const long = full ? 96 : 112;
+      svg(node, 'rect', {x: x-long/2, y: y-(full?10:14), width: long, height: full?20:28, rx: 5});
+      svg(node, 'text', {x, y: y+4}, stateLabel(state));
+      svg(node, 'title', {}, (data.labels[state[0]] || state[0]) + ' / ' + accessNames[state[1]]);
+      graphControl(node, stateLabel(state), () => inspect({kind: 'node', state}, node));
+    }
+    elements.legend.replaceChildren();
+    for (const [i,path] of routes.entries()) {
+      const key = button(elements.legend, '', () => showPath(path.id));
+      html(key, 'span', '', 'swatch').style.color = colors[i];
+      key.append(document.createTextNode(path.id + ' · ' + path.scenario + ' → ' + path.goal));
+    }
+    elements['graph-note'].textContent = full ? shown.length + ' conditional transitions. Parallel edges share one interactive arrow.'
+      : shown.length + ' transitions on ' + filtered.length + ' goal paths.';
+  }
+
+  function render() {
+    const filtered = filterPaths();
+    if (selected && !filtered.some(path => path.id === selected)) selected = null;
+    elements.top.setAttribute('aria-pressed', String(!selected));
+    drawGraph(filtered);
+    drawDetails(filtered);
+    elements['path-count'].textContent = filtered.length + ' of ' + data.paths.length + ' paths. Sorted by risk, highest first.';
+    elements.paths.replaceChildren();
+    for (const path of filtered) {
+      const row = html(elements.paths, 'tr', '', path.id === selected ? 'active' : '');
+      const first = html(row, 'td');
+      button(first, path.id, () => {
+        showPath(path.id);
+        elements.graph.closest('.surface').scrollIntoView({block: 'nearest'});
+        elements.top.focus({preventScroll: true});
+      }, 'table-button');
+      for (const value of [path.scenario, path.goal, pathLabel(path)]) html(row, 'td', value);
+      for (const name of ['mtao','likelihood','impact','risk']) html(row, 'td', format(path[name]), 'numeric');
+    }
+  }
+
+  for (const pair of data.summary) {
+    const row = html(elements.coverage, 'tr');
+    const first = html(row, 'td');
+    button(first, pair.scenario + ' · ' + scenarios.get(pair.scenario).name, () => {
+      elements.scenario.value = pair.scenario;
+      elements.goal.value = pair.goal;
+      reset();
+      elements.scenario.focus();
+    }, 'table-button');
+    html(row, 'td', pair.goal + ' · ' + goalLabel(goals.get(pair.goal)));
+    html(row, 'td', pair.path_count, 'numeric');
+    html(row, 'td', format(pair.risk_max), 'numeric');
+    html(row, 'td', format(pair.enumeration_ms), 'numeric');
+  }
+  for (const id of ['scenario','goal']) elements[id].addEventListener('change', reset);
+  elements.view.addEventListener('change', () => {
+    inspected = null;
+    render();
+  });
+  elements.top.addEventListener('click', reset);
+  render();
+</script>
+</body>
+</html>

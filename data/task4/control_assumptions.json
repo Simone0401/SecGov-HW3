@@ -1,0 +1,55 @@
+{
+  "remote_outcomes": {
+    "H01": ["information", "Use the file disclosure consequence. CGI configuration is unresolved."],
+    "H03": ["relay", "Model loss of control over a service identity as limited connectivity from its zone. This is a conservative conditional assumption, not OS access."],
+    "H04": ["information", "File disclosure alone does not establish a VPN session or OS privileges."],
+    "H05": ["excluded", "The inventory does not establish the affected distribution build."],
+    "H07": ["user", "The course scenario assumes loss of effective service control if this weakness is applicable."],
+    "H08": ["user", "The course scenario assumes loss of effective service control if this weakness is applicable."],
+    "H10": ["user", "A compromised service is modelled with ordinary host access as a conservative abstraction."],
+    "H13": ["root", "Model loss of domain-level authorization as administrative control in the domain goal."],
+    "H14": ["user", "Conditional on the relevant share permissions. They are unspecified in the inventory."],
+    "H15": ["user", "Model effective application control as ordinary host access for the scenario."],
+    "H16": ["user", "Model effective application control as ordinary host access for the scenario."],
+    "H17": ["user", "Model effective application control as ordinary host access for the scenario."],
+    "H19": ["user", "Conditional on the affected logging component processing relevant input."],
+    "H20": ["read", "Database authorization exposure is limited to data scope. No host session is inferred."],
+    "H23": ["excluded", "The required deployment details and an inbound allow rule are absent."],
+    "H24": ["excluded", "An inbound allow rule for the affected service is absent."],
+    "H26": ["information", "Account enumeration supplies information without assigning host control."],
+    "H27": ["information", "The reviewed consequence is file disclosure."]
+  },
+  "trust_channels": {
+    "T1": [22, "user"],
+    "T2": [22, "user"],
+    "T3": [22, "read"],
+    "T4": [443, "user"],
+    "T5": [443, "information"],
+    "T6": [389, "root"],
+    "T7": [445, "root"],
+    "T8": [22, "root"],
+    "T9": [3306, "read"]
+  },
+  "data_access_cases": [
+    {
+      "id": "A1",
+      "source": "H17",
+      "target": "H21",
+      "port": 5432,
+      "starting_access": "user",
+      "evidence": "F4 and STRIDE ST-H21-I. Assume the authorized application session can read broader finance data than intended."
+    },
+    {
+      "id": "A2",
+      "source": "H26",
+      "target": "H21",
+      "port": 5432,
+      "starting_access": "user",
+      "evidence": "Management ingress and STRIDE ST-H21-I. Assume an overly broad database role on an allowed management session."
+    }
+  ],
+  "trust_rate": 0.25,
+  "control_rate": 0.20,
+  "min_effort": 1.0,
+  "fallback_goal_impact": 0.56
+}

@@ -1,0 +1,240 @@
+{
+  "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+  "query_parameter": "cveIds",
+  "api_timestamp": "2026-12-11T20:01:43.001",
+  "original_sha256": "8d87769a0954062c2f076cbd2b5801cde115541a7971b032a909048a68fb09dd",
+  "selection": "Prefer the NVD source, then Primary, then lexicographic source, among CVSS 3.1 records.",
+  "records": {
+    "CVE-2011-2523": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2016-5195": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 7.0,
+      "exploitability_score": 1.0,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2017-0144": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 8.8,
+      "exploitability_score": 2.8,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2017-5638": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2017-7494": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2018-15473": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 5.3,
+      "exploitability_score": 3.9,
+      "cia": [
+        "LOW",
+        "NONE",
+        "NONE"
+      ]
+    },
+    "CVE-2018-7600": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2019-0708": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2019-11510": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 10.0,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2020-1472": {
+      "source": "nvd@nist.gov",
+      "type": "Secondary",
+      "base_score": 10.0,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-22205": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 10.0,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-26855": {
+      "source": "nvd@nist.gov",
+      "type": "Secondary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-3156": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 7.8,
+      "exploitability_score": 1.8,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-34527": {
+      "source": "nvd@nist.gov",
+      "type": "Secondary",
+      "base_score": 8.8,
+      "exploitability_score": 2.8,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-4034": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 7.8,
+      "exploitability_score": 1.8,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-41773": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2021-43798": {
+      "source": "security-advisories@github.com",
+      "type": "Secondary",
+      "base_score": 7.5,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "NONE",
+        "NONE"
+      ]
+    },
+    "CVE-2021-44228": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 10.0,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2022-0847": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 7.8,
+      "exploitability_score": 1.8,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2022-22965": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    },
+    "CVE-2022-26134": {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "base_score": 9.8,
+      "exploitability_score": 3.9,
+      "cia": [
+        "HIGH",
+        "HIGH",
+        "HIGH"
+      ]
+    }
+  }
+}

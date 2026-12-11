@@ -1,0 +1,4672 @@
+{
+  "zones": {
+    "EXT": "internet",
+    "H01": "dmz",
+    "H02": "dmz",
+    "H03": "dmz",
+    "H04": "dmz",
+    "H05": "dmz",
+    "H06": "dmz",
+    "H07": "corp-lan",
+    "H08": "corp-lan",
+    "H09": "corp-lan",
+    "H10": "corp-lan",
+    "H11": "corp-lan",
+    "H12": "corp-lan",
+    "H13": "server-lan",
+    "H14": "server-lan",
+    "H15": "server-lan",
+    "H16": "server-lan",
+    "H17": "server-lan",
+    "H18": "server-lan",
+    "H19": "server-lan",
+    "H20": "db-zone",
+    "H21": "db-zone",
+    "H22": "db-zone",
+    "H23": "dev-lan",
+    "H24": "dev-lan",
+    "H25": "dev-lan",
+    "H26": "mgmt",
+    "H27": "mgmt"
+  },
+  "transitions": [
+    {
+      "id": "B001",
+      "source": [
+        "EXT",
+        "outside"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B002",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B003",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B004",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B005",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B006",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B007",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B008",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B009",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B010",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B011",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B012",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B013",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H01",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H01/CVE-2021-41773",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B014",
+      "source": [
+        "EXT",
+        "outside"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B015",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B016",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B017",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B018",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B019",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B020",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B021",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B022",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B023",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B024",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B025",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B026",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H03",
+        "relay"
+      ],
+      "kind": "finding",
+      "reference": "H03/CVE-2021-26855",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B027",
+      "source": [
+        "EXT",
+        "outside"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B028",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B029",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B030",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B031",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B032",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B033",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B034",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B035",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B036",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B037",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B038",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B039",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H04",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H04/CVE-2019-11510",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B040",
+      "source": [
+        "H04",
+        "user"
+      ],
+      "target": [
+        "H07",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H07/CVE-2017-0144",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B041",
+      "source": [
+        "H04",
+        "root"
+      ],
+      "target": [
+        "H07",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H07/CVE-2017-0144",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B042",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H07",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H07/CVE-2017-0144",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B043",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H07",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H07/CVE-2017-0144",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B044",
+      "source": [
+        "H27",
+        "user"
+      ],
+      "target": [
+        "H07",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H07/CVE-2017-0144",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B045",
+      "source": [
+        "H27",
+        "root"
+      ],
+      "target": [
+        "H07",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H07/CVE-2017-0144",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B046",
+      "source": [
+        "H04",
+        "user"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B047",
+      "source": [
+        "H04",
+        "root"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B048",
+      "source": [
+        "H13",
+        "user"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B049",
+      "source": [
+        "H13",
+        "root"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B050",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B051",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B052",
+      "source": [
+        "H27",
+        "user"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B053",
+      "source": [
+        "H27",
+        "root"
+      ],
+      "target": [
+        "H08",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H08/CVE-2019-0708",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 3389
+    },
+    {
+      "id": "B054",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H09",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H09/CVE-2021-4034",
+      "rate": 0.218978102189781,
+      "impact": 1.6800000000000002,
+      "port": 0
+    },
+    {
+      "id": "B055",
+      "source": [
+        "H04",
+        "user"
+      ],
+      "target": [
+        "H10",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H10/CVE-2021-34527",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B056",
+      "source": [
+        "H04",
+        "root"
+      ],
+      "target": [
+        "H10",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H10/CVE-2021-34527",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B057",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H10",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H10/CVE-2021-34527",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B058",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H10",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H10/CVE-2021-34527",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B059",
+      "source": [
+        "H27",
+        "user"
+      ],
+      "target": [
+        "H10",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H10/CVE-2021-34527",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B060",
+      "source": [
+        "H27",
+        "root"
+      ],
+      "target": [
+        "H10",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H10/CVE-2021-34527",
+      "rate": 0.340632603406326,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B061",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H11",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H11/CVE-2021-3156",
+      "rate": 0.218978102189781,
+      "impact": 1.6800000000000002,
+      "port": 0
+    },
+    {
+      "id": "B062",
+      "source": [
+        "H03",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B063",
+      "source": [
+        "H03",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B064",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B065",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B066",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B067",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B068",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B069",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B070",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B071",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B072",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B073",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B074",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B075",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B076",
+      "source": [
+        "H03",
+        "relay"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H13/CVE-2020-1472",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B077",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B078",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B079",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B080",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B081",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B082",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B083",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B084",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B085",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B086",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B087",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B088",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H14",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H14/CVE-2017-7494",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 445
+    },
+    {
+      "id": "B089",
+      "source": [
+        "H06",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B090",
+      "source": [
+        "H06",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B091",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B092",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B093",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B094",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B095",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B096",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B097",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B098",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B099",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B100",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B101",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B102",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H15",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H15/CVE-2022-26134",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8090
+    },
+    {
+      "id": "B103",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B104",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B105",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B106",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B107",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B108",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B109",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B110",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B111",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B112",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B113",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B114",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B115",
+      "source": [
+        "H23",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B116",
+      "source": [
+        "H23",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B117",
+      "source": [
+        "H24",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B118",
+      "source": [
+        "H24",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B119",
+      "source": [
+        "H25",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B120",
+      "source": [
+        "H25",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B121",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B122",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B123",
+      "source": [
+        "H27",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B124",
+      "source": [
+        "H27",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H16/CVE-2021-22205",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 443
+    },
+    {
+      "id": "B125",
+      "source": [
+        "H01",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B126",
+      "source": [
+        "H01",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B127",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B128",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B129",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B130",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B131",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B132",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B133",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B134",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B135",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B136",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B137",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B138",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H17",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H17/CVE-2017-5638",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 8080
+    },
+    {
+      "id": "B139",
+      "source": [
+        "H18",
+        "user"
+      ],
+      "target": [
+        "H18",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H18/CVE-2022-0847",
+      "rate": 0.218978102189781,
+      "impact": 1.6800000000000002,
+      "port": 0
+    },
+    {
+      "id": "B140",
+      "source": [
+        "H13",
+        "user"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B141",
+      "source": [
+        "H13",
+        "root"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B142",
+      "source": [
+        "H14",
+        "user"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B143",
+      "source": [
+        "H14",
+        "root"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B144",
+      "source": [
+        "H15",
+        "user"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B145",
+      "source": [
+        "H15",
+        "root"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B146",
+      "source": [
+        "H16",
+        "user"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B147",
+      "source": [
+        "H16",
+        "root"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B148",
+      "source": [
+        "H17",
+        "user"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B149",
+      "source": [
+        "H17",
+        "root"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B150",
+      "source": [
+        "H18",
+        "user"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B151",
+      "source": [
+        "H18",
+        "root"
+      ],
+      "target": [
+        "H19",
+        "user"
+      ],
+      "kind": "finding",
+      "reference": "H19/CVE-2021-44228",
+      "rate": 0.4744525547445255,
+      "impact": 1.6800000000000002,
+      "port": 5044
+    },
+    {
+      "id": "B152",
+      "source": [
+        "H01",
+        "user"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B153",
+      "source": [
+        "H01",
+        "root"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B154",
+      "source": [
+        "H17",
+        "user"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B155",
+      "source": [
+        "H17",
+        "root"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B156",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B157",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B158",
+      "source": [
+        "H27",
+        "user"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B159",
+      "source": [
+        "H27",
+        "root"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2012-2122",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B160",
+      "source": [
+        "H20",
+        "user"
+      ],
+      "target": [
+        "H20",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H20/CVE-2016-5195",
+      "rate": 0.121654501216545,
+      "impact": 1.6800000000000002,
+      "port": 0
+    },
+    {
+      "id": "B161",
+      "source": [
+        "H21",
+        "user"
+      ],
+      "target": [
+        "H21",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H21/CVE-2021-4034",
+      "rate": 0.218978102189781,
+      "impact": 1.6800000000000002,
+      "port": 0
+    },
+    {
+      "id": "B162",
+      "source": [
+        "H25",
+        "user"
+      ],
+      "target": [
+        "H25",
+        "root"
+      ],
+      "kind": "finding",
+      "reference": "H25/CVE-2021-3156",
+      "rate": 0.218978102189781,
+      "impact": 1.6800000000000002,
+      "port": 0
+    },
+    {
+      "id": "B163",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B164",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B165",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B166",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B167",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B168",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B169",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B170",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B171",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B172",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B173",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B174",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H26/CVE-2018-15473",
+      "rate": 0.4744525547445255,
+      "impact": 0.22,
+      "port": 22
+    },
+    {
+      "id": "B175",
+      "source": [
+        "H07",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B176",
+      "source": [
+        "H07",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B177",
+      "source": [
+        "H08",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B178",
+      "source": [
+        "H08",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B179",
+      "source": [
+        "H09",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B180",
+      "source": [
+        "H09",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B181",
+      "source": [
+        "H10",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B182",
+      "source": [
+        "H10",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B183",
+      "source": [
+        "H11",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B184",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B185",
+      "source": [
+        "H12",
+        "user"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B186",
+      "source": [
+        "H12",
+        "root"
+      ],
+      "target": [
+        "H26",
+        "user"
+      ],
+      "kind": "configuration",
+      "reference": "MC2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B187",
+      "source": [
+        "H13",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B188",
+      "source": [
+        "H13",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B189",
+      "source": [
+        "H14",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B190",
+      "source": [
+        "H14",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B191",
+      "source": [
+        "H15",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B192",
+      "source": [
+        "H15",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B193",
+      "source": [
+        "H16",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B194",
+      "source": [
+        "H16",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B195",
+      "source": [
+        "H17",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B196",
+      "source": [
+        "H17",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B197",
+      "source": [
+        "H18",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B198",
+      "source": [
+        "H18",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B199",
+      "source": [
+        "H19",
+        "user"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B200",
+      "source": [
+        "H19",
+        "root"
+      ],
+      "target": [
+        "H27",
+        "information"
+      ],
+      "kind": "finding",
+      "reference": "H27/CVE-2021-43798",
+      "rate": 0.4744525547445255,
+      "impact": 0.56,
+      "port": 3000
+    },
+    {
+      "id": "B201",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H18",
+        "user"
+      ],
+      "kind": "trust",
+      "reference": "T1",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B202",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H18",
+        "user"
+      ],
+      "kind": "trust",
+      "reference": "T1",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 22
+    },
+    {
+      "id": "B203",
+      "source": [
+        "H25",
+        "user"
+      ],
+      "target": [
+        "H16",
+        "information"
+      ],
+      "kind": "trust",
+      "reference": "T5",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 443
+    },
+    {
+      "id": "B204",
+      "source": [
+        "H25",
+        "root"
+      ],
+      "target": [
+        "H16",
+        "information"
+      ],
+      "kind": "trust",
+      "reference": "T5",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 443
+    },
+    {
+      "id": "B205",
+      "source": [
+        "H11",
+        "root"
+      ],
+      "target": [
+        "H13",
+        "root"
+      ],
+      "kind": "trust",
+      "reference": "T6",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 389
+    },
+    {
+      "id": "B206",
+      "source": [
+        "H17",
+        "user"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "trust",
+      "reference": "T9",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B207",
+      "source": [
+        "H17",
+        "root"
+      ],
+      "target": [
+        "H20",
+        "read"
+      ],
+      "kind": "trust",
+      "reference": "T9",
+      "rate": 0.25,
+      "impact": 0.56,
+      "port": 3306
+    },
+    {
+      "id": "B208",
+      "source": [
+        "H17",
+        "user"
+      ],
+      "target": [
+        "H21",
+        "read"
+      ],
+      "kind": "authorization",
+      "reference": "A1",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 5432
+    },
+    {
+      "id": "B209",
+      "source": [
+        "H17",
+        "root"
+      ],
+      "target": [
+        "H21",
+        "read"
+      ],
+      "kind": "authorization",
+      "reference": "A1",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 5432
+    },
+    {
+      "id": "B210",
+      "source": [
+        "H26",
+        "user"
+      ],
+      "target": [
+        "H21",
+        "read"
+      ],
+      "kind": "authorization",
+      "reference": "A2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 5432
+    },
+    {
+      "id": "B211",
+      "source": [
+        "H26",
+        "root"
+      ],
+      "target": [
+        "H21",
+        "read"
+      ],
+      "kind": "authorization",
+      "reference": "A2",
+      "rate": 0.2,
+      "impact": 0.56,
+      "port": 5432
+    }
+  ],
+  "paths": [
+    {
+      "id": "P007",
+      "scenario": "S2",
+      "goal": "G2",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B070"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P001",
+      "scenario": "S1",
+      "goal": "G2",
+      "states": [
+        [
+          "EXT",
+          "outside"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B014",
+        "B076"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P006",
+      "scenario": "S2",
+      "goal": "G2",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B021",
+        "B076"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P011",
+      "scenario": "S2",
+      "goal": "G2",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B050",
+        "B066"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P009",
+      "scenario": "S2",
+      "goal": "G2",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B042",
+        "B064"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P010",
+      "scenario": "S2",
+      "goal": "G2",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B050",
+        "B017",
+        "B076"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P008",
+      "scenario": "S2",
+      "goal": "G2",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B042",
+        "B015",
+        "B076"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ]
+      ],
+      "impact": 1.6800000000000002
+    },
+    {
+      "id": "P018",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B133",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P023",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B210"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P015",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B070",
+        "B049",
+        "B129",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P002",
+      "scenario": "S1",
+      "goal": "G3",
+      "states": [
+        [
+          "EXT",
+          "outside"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B014",
+        "B076",
+        "B049",
+        "B129",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P012",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B021",
+        "B076",
+        "B049",
+        "B129",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P017",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B070",
+        "B049",
+        "B177",
+        "B210"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P022",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B050",
+        "B129",
+        "B208"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P021",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B042",
+        "B127",
+        "B208"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P005",
+      "scenario": "S1",
+      "goal": "G3",
+      "states": [
+        [
+          "EXT",
+          "outside"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B014",
+        "B076",
+        "B049",
+        "B177",
+        "B210"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P014",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B021",
+        "B076",
+        "B049",
+        "B177",
+        "B210"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P016",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B070",
+        "B049",
+        "B177",
+        "B042",
+        "B127",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P020",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B042",
+        "B064",
+        "B049",
+        "B129",
+        "B208"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P003",
+      "scenario": "S1",
+      "goal": "G3",
+      "states": [
+        [
+          "EXT",
+          "outside"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B014",
+        "B076",
+        "B049",
+        "B177",
+        "B042",
+        "B127",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P004",
+      "scenario": "S1",
+      "goal": "G3",
+      "states": [
+        [
+          "EXT",
+          "outside"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B014",
+        "B076",
+        "B049",
+        "B177",
+        "B057",
+        "B133",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P013",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B021",
+        "B076",
+        "B049",
+        "B177",
+        "B042",
+        "B127",
+        "B208"
+      ],
+      "score_times": [
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    },
+    {
+      "id": "P019",
+      "scenario": "S2",
+      "goal": "G3",
+      "states": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H26",
+          "user"
+        ],
+        [
+          "H07",
+          "user"
+        ],
+        [
+          "H03",
+          "relay"
+        ],
+        [
+          "H13",
+          "root"
+        ],
+        [
+          "H08",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H21",
+          "read"
+        ]
+      ],
+      "edges": [
+        "B181",
+        "B042",
+        "B015",
+        "B076",
+        "B049",
+        "B129",
+        "B208"
+      ],
+      "score_times": [
+        [
+          5.0,
+          false
+        ],
+        [
+          2.935714285714286,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          2.1076923076923078,
+          true
+        ],
+        [
+          5.0,
+          false
+        ]
+      ],
+      "impact": 0.56
+    }
+  ],
+  "effort_floor": 1.0
+}

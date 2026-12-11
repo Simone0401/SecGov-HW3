@@ -1,6 +1,6 @@
 # HW3 · ACME Retail threat model
 
-**Argento Simone** · Tasks 1 and 2
+**Argento Simone** · Tasks 1, 2, 4 and 5 and final report
 
 **Christian Capitani** · Task 3
 
@@ -11,6 +11,8 @@ Run the commands below from `Homeworks/H3`. The core analysis uses the Python st
 | 1 · System model | [Shared network configuration](network.json) | [script/task1/](script/task1/) | [output/task1/](output/task1/) |
 | 2 · STRIDE | [Shared network configuration](network.json) and [Task 1 system model](output/task1/System_Model.json) | [script/task2/](script/task2/) | [output/task2/](output/task2/) |
 | 3 · Mapping | [NVD snapshot and scenario review](data/task3/) and three pinned MITRE catalogues | [mapper.py](script/mapper.py) | [output/task3/](output/task3/) |
+| 4 · Risk graph | [Network configuration](network.json), [model assumptions and NVD scores](data/task4/) | [script/task4/](script/task4/) | [output/task4/](output/task4/) |
+| 5 · Mitigations | [Task 4 assumptions](data/task4/), mitigation inventory in [network.json](network.json), [STRIDE table](output/task2/STRIDE_Threats.csv) and [residual review](data/task5/residual_review.csv) | [script/task5/](script/task5/) | [output/task5/](output/task5/) |
 
 The shared input is kept at the project root. Task 2 checks that the Task 1 graph still matches that input.
 
@@ -66,8 +68,34 @@ The inputs are ATT&CK Enterprise STIX 2.1 v20.1, CAPEC 3.9, CWE 5.0 and the vers
 Build the [LaTeX report](report/task3.tex) from the repository root with `latexmk -pdf -outdir=/tmp report/task3.tex` after regenerating the heatmap.
 
 
-## Sanity checks
+## Task 4 · Attack graph and risk
 
 ```bash
+python3 -m pip install matplotlib==3.10.8
+python3 -B -m script.task4.ag
+python3 -B -m script.task4.risk_view
+```
+
+[Interactive risk graph](output/task4/Attack_Graph_Explorer.html) opens offline. Filter by scenario and goal, inspect hypotheses in the full model, and select any path for its four risk metrics. The top-three highlight follows the selected filters.
+
+[Goal risk and timing](output/task4/Goal_Risk.csv), [ranked paths](output/task4/Paths.csv), [goal-relevant graph](output/task4/Attack_Graph.png), [full graph](output/task4/Full_Control_Graph.png), [complete graph data](output/task4/Risk_Graph.json) and [assumption review](output/task4/Model_Assumptions.csv). The graph is an offline model of the fictional inventory. Its edges represent conditional control failures.
+
+## Task 5 · Mitigation selection
+
+```bash
+python3 -B -m script.task5.mitigate
+python3 -B -m script.task5.mitigate --portfolio M06 M07 M17
+```
+
+[Budget comparison](output/task5/Budget_Comparison.csv), [search times](output/task5/Search_Time.csv), [critical edges and findings](output/task5/Critical_Controls.csv), [individual mitigation effects](output/task5/Single_Mitigation_Effects.csv), [sensitivity checks](output/task5/Sensitivity.csv) and [residual STRIDE review](output/task5/Residual_STRIDE.csv).
+
+## Final report and checks
+
+The [submission PDF](output/HW3_ACME_Retail.pdf) contains all five tasks. Rebuild it after generating the figures. From the repository root:
+
+```bash
+report_dir=$(mktemp -d)
+latexmk -pdf -outdir="$report_dir" report/hw3.tex
+cp "$report_dir/hw3.pdf" output/HW3_ACME_Retail.pdf
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s test -v
 ```
