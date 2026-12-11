@@ -1,0 +1,23 @@
+cve,hosts,mapped_occurrences,occurrences,status,technique_ids,unmapped_reason
+CVE-2011-2523,H05,0,1,unmapped,,"The NVD record concerns a tampered distribution of vsftpd. The ACME version alone does not establish that build, and the CAPEC entries for CWE-78 have no Enterprise ATT&CK reference."
+CVE-2012-2122,H20,0,1,unmapped,,"CAPEC-115 fits the authentication bypass, but its T1548 reference describes elevation control mechanisms. No sufficiently specific Enterprise technique was selected for the database login behavior."
+CVE-2016-5195,H20,1,1,mapped,T1068,
+CVE-2017-0144,H07,1,1,mapped,T1210,
+CVE-2017-5638,H17,1,1,mapped,T1210,
+CVE-2017-7494,H14,1,1,mapped,T1210,
+CVE-2018-15473,H26,1,1,mapped,T1087,
+CVE-2018-7600,H24,0,1,unmapped,,"The CAPEC patterns linked to CWE-20 that reference ATT&CK concern different mechanisms. ACME lists no inbound allow for the affected Drupal service, so an exposure-based alternative was left open."
+CVE-2019-0708,H08,1,1,mapped,T1210,
+CVE-2019-11510,H04,1,1,mapped,T1190,
+CVE-2020-1472,H13,1,1,mapped,T1210,
+CVE-2021-22205,H16,1,1,mapped,T1210,
+CVE-2021-26855,H03,1,1,mapped,T1190,
+CVE-2021-3156,H11; H25,2,2,mapped,T1068,
+CVE-2021-34527,H10,1,1,mapped,T1210,
+CVE-2021-4034,H09; H21,2,2,mapped,T1068,
+CVE-2021-41773,H01,1,1,mapped,T1190,
+CVE-2021-43798,H27,1,1,mapped,T1005,
+CVE-2021-44228,H19,1,1,mapped,T1210,
+CVE-2022-0847,H18,1,1,mapped,T1068,
+CVE-2022-22965,H23,0,1,unmapped,,CAPEC-35's linked artifact-concealment techniques are distinct from the Spring behavior described by NVD. The affected H23 service has no inbound allow and the required deployment configuration is unspecified.
+CVE-2022-26134,H15,1,1,mapped,T1210,

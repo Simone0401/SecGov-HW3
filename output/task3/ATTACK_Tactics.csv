@@ -1,0 +1,16 @@
+tactic_id,tactic,cve_count,inventory_count,cve_techniques,inventory_techniques
+TA0043,Reconnaissance,0,0,,
+TA0042,Resource Development,0,0,,
+TA0001,Initial Access,1,2,T1190,T1078.001; T1190
+TA0002,Execution,0,0,,
+TA0003,Persistence,0,1,,T1078.001
+TA0004,Privilege Escalation,1,2,T1068,T1068; T1078.001
+TA0005,Stealth,0,1,,T1078.001
+TA0112,Defense Impairment,0,0,,
+TA0006,Credential Access,0,1,,T1110.001
+TA0007,Discovery,1,1,T1087,T1087
+TA0008,Lateral Movement,1,1,T1210,T1210
+TA0009,Collection,1,1,T1005,T1005
+TA0011,Command and Control,0,0,,
+TA0010,Exfiltration,0,0,,
+TA0040,Impact,0,0,,

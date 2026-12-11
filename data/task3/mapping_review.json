@@ -1,0 +1,102 @@
+{
+  "CVE-2011-2523": {
+    "reason": "The NVD record concerns a tampered distribution of vsftpd. The ACME version alone does not establish that build, and the CAPEC entries for CWE-78 have no Enterprise ATT&CK reference."
+  },
+  "CVE-2012-2122": {
+    "reason": "CAPEC-115 fits the authentication bypass, but its T1548 reference describes elevation control mechanisms. No sufficiently specific Enterprise technique was selected for the database login behavior."
+  },
+  "CVE-2016-5195": {
+    "technique": "T1068", "scope": "local", "stride": "Elevation of privilege",
+    "reason": "The NVD record describes a local kernel weakness that can increase the caller's privileges."
+  },
+  "CVE-2017-0144": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "procedure": "relationship--a14c0cae-f7da-42d6-ab3c-f11746233e06",
+    "reason": "ATT&CK explicitly associates this SMB CVE with T1210. ACME allows internal access to the inventoried SMB service."
+  },
+  "CVE-2017-5638": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "reason": "NVD describes remote code execution in Struts. The affected HTTP service in ACME is reachable from internal hosts."
+  },
+  "CVE-2017-7494": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "reason": "NVD describes remote code execution in Samba given a writable share. ACME allows internal SMB access. Share permissions remain a condition."
+  },
+  "CVE-2018-15473": {
+    "technique": "T1087", "scope": "internal", "stride": "Information disclosure",
+    "reason": "NVD describes disclosure of whether usernames exist. The SSH service accepts internal connections and the type of accounts exposed is unspecified."
+  },
+  "CVE-2018-7600": {
+    "reason": "The CAPEC patterns linked to CWE-20 that reference ATT&CK concern different mechanisms. ACME lists no inbound allow for the affected Drupal service, so an exposure-based alternative was left open."
+  },
+  "CVE-2019-0708": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "procedure": "relationship--a14c0cae-f7da-42d6-ab3c-f11746233e06",
+    "reason": "ATT&CK explicitly associates this RDP CVE with T1210. ACME allows internal access to the inventoried RDP service."
+  },
+  "CVE-2019-11510": {
+    "technique": "T1190", "scope": "public", "stride": "Information disclosure",
+    "procedure": "relationship--bf0ff6f3-51a5-4718-af3f-8f75b1eb507c",
+    "reason": "ATT&CK names this CVE in its public VPN example. NVD describes unauthenticated file disclosure on the publicly reachable service."
+  },
+  "CVE-2020-1472": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "procedure": "relationship--495db551-b69c-482e-b242-831011c054f7",
+    "reason": "ATT&CK directly associates this Netlogon CVE with T1210. ACME allows internal traffic to the modeled service port."
+  },
+  "CVE-2021-22205": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "reason": "NVD describes remote execution through GitLab's file processing. The affected GitLab HTTPS service has internal reachability in ACME."
+  },
+  "CVE-2021-26855": {
+    "technique": "T1190", "scope": "public", "stride": "Spoofing",
+    "procedure": "relationship--a2a5e505-b957-430e-9bbd-75e6d9e34532",
+    "sources": ["https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/"],
+    "reason": "ATT&CK cites this CVE for public Exchange compromise. The tag reflects SSRF abusing the trusted identity of the Exchange server."
+  },
+  "CVE-2021-3156": {
+    "technique": "T1068", "scope": "local", "stride": "Elevation of privilege",
+    "reason": "The NVD record describes local privilege elevation in sudo. ACME models sudo as a local service on both affected hosts."
+  },
+  "CVE-2021-34527": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "reason": "NVD describes unauthorized execution with SYSTEM privileges through Print Spooler. The affected service has an internal allow on its modeled port."
+  },
+  "CVE-2021-4034": {
+    "technique": "T1068", "scope": "local", "stride": "Elevation of privilege",
+    "reason": "NVD describes elevation from an unprivileged user in polkit. ACME inventories polkit as local on both affected hosts."
+  },
+  "CVE-2021-41773": {
+    "technique": "T1190", "scope": "public", "stride": "Information disclosure",
+    "reason": "NVD describes path traversal and file disclosure. ACME exposes Apache to the Internet and leaves the CGI condition for code execution unspecified."
+  },
+  "CVE-2021-43798": {
+    "technique": "T1005", "scope": "internal", "stride": "Information disclosure",
+    "capec": "CAPEC-545",
+    "reason": "NVD describes reading local files through Grafana. CAPEC-545 describes collection from system resources and explicitly references T1005 as one such behavior."
+  },
+  "CVE-2021-44228": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "reason": "NVD describes remote code execution when attacker-controlled input reaches the affected logging component. ACME inventories Logstash as an internal service. The public-facing ATT&CK examples concern other deployments."
+  },
+  "CVE-2022-0847": {
+    "technique": "T1068", "scope": "local", "stride": "Elevation of privilege",
+    "sources": ["https://attack.mitre.org/detectionstrategies/DET0514/"],
+    "reason": "NVD describes local privilege elevation through a kernel flaw. ATT&CK also names this CVE in a detection analytic associated with T1068."
+  },
+  "CVE-2022-22965": {
+    "reason": "CAPEC-35's linked artifact-concealment techniques are distinct from the Spring behavior described by NVD. The affected H23 service has no inbound allow and the required deployment configuration is unspecified."
+  },
+  "CVE-2022-26134": {
+    "technique": "T1210", "scope": "internal", "stride": "Elevation of privilege",
+    "reason": "NVD describes remote execution in Confluence. ACME models the vulnerable wiki's HTTP service as internally reachable."
+  },
+  "MC1": {
+    "cwe": "CWE-1392", "capec": "CAPEC-70", "technique": "T1078.001", "stride": "Spoofing",
+    "reason": "The printer keeps its default administrator credentials. CAPEC-70 explicitly references Default Accounts. Classification follows the configuration even though the current policy has no inbound allow to the web UI."
+  },
+  "MC2": {
+    "cwe": "CWE-307", "capec": "CAPEC-49", "technique": "T1110.001", "stride": "Spoofing",
+    "reason": "The jump host allows password authentication without a lockout. CWE-307 and CAPEC-49 cover repeated guessing against the password check. A successful guess would permit impersonation."
+  }
+}

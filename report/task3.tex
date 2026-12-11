@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,graphicx}
+\usepackage[margin=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\graphicspath{{output/task3/}{../output/task3/}}
+\hypersetup{pdftitle={ACME Retail Ltd. | HW3 Task 3},pdfauthor={Argento Simone}}
+\begin{document}
+{\Large\bfseries ACME Retail Ltd.\par}
+{\large HW3 Threat Modeling --- Task 3: Mapping to Attack Libraries\par}
+Argento Simone \hfill Security Governance, AY 2026--27
+
+\section{Mapping and evidence}
+The review covers 22 distinct CVEs on 24 host--CVE pairs and two configuration weaknesses. NVD provides the CVE-to-CWE assertions, including the identity of the source for each assertion. CAPEC's related-weakness and ATT\&CK cross-references supply candidate chains. I checked the candidates against the documented behavior and the service in ACME. For example, a generic CWE match can associate an internal application weakness with an unrelated concealment technique.
+
+The review uses an alternative when the direct chain is incomplete or too broad. An ATT\&CK procedure that names the CVE supports an observed use only when its context fits ACME. Where the source describes a recognizable behavior, a scenario-specific classification uses the affected service and its directional firewall permissions. Local services are classified at the host. For Grafana, CAPEC-545 provides a documented bridge to T1005 for file collection, independent of the CAPEC entries linked directly to CWE-22. These labels support comparison of defensive coverage and leave service configuration and operating prerequisites explicit.
+
+\section{Coverage and open mappings}
+\textbf{18 of 22 distinct CVEs (81.8\%)} have a technique assignment, covering \textbf{20 of 24 host--CVE pairs (83.3\%)}. Six CVEs yielded direct catalogue candidates, which are preserved in the mapping table. The accepted CVE assignments use five ATT\&CK procedure mappings, one CAPEC alternative and twelve contextual alternatives. NVD supplies no specific CWE for CVE-2017-0144, CVE-2020-1472 or CVE-2021-34527. These three have alternative ATT\&CK assignments, with the CWE gap retained.
+
+\begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}X@{}}
+\toprule CVE & Reason the technique mapping remains open \\\midrule
+CVE-2011-2523 & The FTP version alone does not establish that the specific tampered distribution is installed. CAPEC provides no direct ATT\&CK reference for the CWE-78 candidates. \\[2pt]
+CVE-2012-2122 & CAPEC-115 fits the authentication bypass. Its T1548 reference concerns elevation controls, while the affected behavior is at database login. \\[2pt]
+CVE-2018-7600 & The ATT\&CK references reached from CWE-20 concern other mechanisms. The modeled Drupal service has no inbound allow. \\[2pt]
+CVE-2022-22965 & CAPEC-35's references concern artifact concealment. The modeled Spring service has no inbound allow and its deployment prerequisites are unspecified. \\
+\bottomrule
+\end{tabularx}
+
+\section{STRIDE rule}
+I assign one tag to each technique in the context of its inventory finding, according to the security property directly affected. Unauthorized execution or local privilege gain maps to \emph{Elevation of privilege} (authorization). Access to files or account existence maps to \emph{Information disclosure} (confidentiality). Acceptance of a borrowed, guessed or default identity maps to \emph{Spoofing} (authenticity). For example, T1190 takes \emph{Information disclosure} for the VPN file-read case and \emph{Spoofing} for Exchange's use of the trusted server identity.
+
+\newpage
+\section{ATT\&CK tactic coverage}
+\begin{center}
+\includegraphics[height=129mm]{ATTACK_Tactic_Heatmap.png}
+\end{center}
+
+Each cell counts distinct technique IDs with that tactic in the Enterprise matrix. Both host occurrences of a CVE can support the same technique without increasing its count. A technique can contribute to multiple tactics. The CVE mappings represent five distinct techniques and the two configuration findings bring the inventory total to seven. The nine host--CVE rows assigned to T1210 contribute one technique to Lateral Movement. A zero records the absence of a selected taxonomy association for that tactic.
+
+\textbf{Configuration weaknesses.} MC1's default credentials support CWE-1392 and a reviewed CAPEC-70 to T1078.001 mapping. ACME's current firewall policy lists no inbound allow for that web UI. MC2's absent SSH lockout supports CWE-307, CAPEC-49 and T1110.001. ACME allows internal SSH to the jump host. The chart includes these as inventory associations and excludes them from CVE coverage.
+
+\small
+\textbf{Sources.} ACME Retail network configuration v1.0, Task 1 firewall policy and HW3 instructions slide 8. \href{https://nvd.nist.gov/developers/vulnerabilities}{NIST NVD CVE API 2.0}, response dated 11 December 2026 at 15:44 UTC. \href{https://cwe.mitre.org/data/downloads.html}{MITRE CWE 5.0}, \href{https://capec.mitre.org/data/archive.html}{MITRE CAPEC 3.9} and \href{https://github.com/mitre-attack/attack-stix-data/blob/master/index.md}{MITRE ATT\&CK Enterprise v20.1, STIX 2.1}. \href{https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/}{Microsoft's Exchange advisory} supports the identity analysis. The mapping table retains the per-finding source links. Heatmap generated with Matplotlib 3.10.8 and Python 3.14.0.
+
+\textbf{Use of AI.} AI assistance was used to implement and test the mapper, review candidate mappings against the cited sources, generate the heatmap and draft this report.
+\end{document}
